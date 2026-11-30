@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Piper engine virtualenv (piper-tts pip package; recreate per CLAUDE.md, not committed)
+/piper1/
+
+# Phonon engine virtualenv + Hugging Face model cache (ptts pip package; see CLAUDE.md)
+/phonon/
+
+# Build output
+.svelte-kit/
+build/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Database
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test
+coverage/
+test-results/
+playwright-report/
+
+# Misc
+*.log
+*.tgz
+/media/
+.claude
+deploy.sh
+
+# Extra accounts (passwords + per-account MEDIA_ROOT / keys) — see src/server/accounts.ts
+/accounts.toml

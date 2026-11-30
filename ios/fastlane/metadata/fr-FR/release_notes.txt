@@ -1,0 +1,5 @@
+Nouveautés d'Ecobox 4.1.1 :
+
+• Lorsque vous importez un fichier ZIP contenant un seul dossier (le cas habituel pour les livres audio et les livres DAISY), les fichiers se trouvent désormais directement dans le dossier du livre, au lieu de créer un dossier qui ne contenait qu'un autre dossier.
+• Cela s'applique aussi bien au partage d'un ZIP vers Ecobox qu'à son ajout depuis l'app.
+• L'importation d'un ZIP ne copie plus les fichiers cachés ajoutés par macOS.

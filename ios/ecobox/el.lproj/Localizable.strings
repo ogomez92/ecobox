@@ -1,0 +1,474 @@
+/* Greek translations for Spanish base strings */
+"Añadir Contenido" = "Προσθήκη περιεχομένου";
+"Selecciona el origen del contenido" = "Επιλογή πηγής περιεχομένου";
+"Desde Archivos" = "Από αρχεία";
+"Crear Carpeta" = "Δημιουργία φακέλου";
+"Cancelar" = "Ματαίωση";
+"Añadir radio a esta carpeta" = "Προσθήκη ραδιοφώνου σε αυτόν τον φάκελο";
+"Añadir radio" = "Προσθήκη ραδιοφώνου";
+"URL de la radio" = "URL ραδιοφώνου";
+"Nombre del archivo" = "Όνομα αρχείου";
+"Radio creada" = "Δημιουργήθηκε ραδιόφωνο";
+"No se pudo crear el archivo" = "Η δημιουργία αρχείου απέτυχε";
+"Error: Introduce una URL válida" = "Σφάλμα: Εισαγάγετε μια έγκυρη διεύθυνση URL";
+"Error: Nombre inválido" = "Σφάλμα: Μη έγκυρο όνομα";
+"Error: Ya existe un archivo con ese nombre" = "Σφάλμα: Υπάρχει ήδη ένα αρχείο με αυτό το όνομα";
+"Introduce la URL del stream y un nombre de archivo. Opcionalmente, añade Usuario y Contraseña para autenticación HTTP básica. Se creará un archivo .radio que podrás abrir para reproducir la emisora." = "Εισαγάγετε τη διεύθυνση URL ροής και ένα όνομα αρχείου. Προαιρετικά, δώστε Όνομα Χρήστη και Κωδικό Πρόσβασης για Βασικό Έλεγχο HTTP. Θα δημιουργηθεί ένα αρχείο .radio που μπορείτε να ανοίξετε για να αναπαράγετε τον σταθμό.";
+"Radio por Internet" = "Ροή Διαδικτύου";
+"Usuario" = "Όνομα χρήστη";
+"Contraseña" = "Κωδικός";
+
+"No se puede abrir este archivo" = "Δεν είναι δυνατό το άνοιγμα αυτού του αρχείου";
+"Abrir marcadores" = "Άνοιγμα σελιδοδεικτών";
+"Pausar" = "Παύση";
+"Reproducir" = "Αναπαραγωγή";
+"Añadir marcador" = "Προσθήκη σελιδοδείκτη";
+"Marcadores" = "Σελιδοδείκτες";
+"Hecho" = "Έγινε";
+"Intervalo de salto" = "Διάστημα αναζήτησης";
+
+"Has alcanzado el inicio" = "Έφτασε η αρχή";
+"Has alcanzado el final" = "Έφτασε στο τέλος";
+
+"Espacio usado" = "Χρησιμοποιημένος χώρος";
+" 🟥 %.1f GB usado" = " 🟥 %.1f GB used";
+"Carpeta" = "Φάκελος";
+"no reproducido" = "δεν έχει παιχτεί ακόμα";
+"posición actual" = "τρέχουσα θέση";
+
+"Retroceder" = "Επαναφορά";
+"Avanzar" = "Προς τα εμπρός";
+"segundos" = "δευτερόλεπτα";
+"minutos" = "Λεπτά";
+
+/* New English translations for previous English literals converted to Spanish base */
+"No se puede cargar" = "Δεν είναι δυνατή η φόρτωση";
+"¿Eliminar elemento?" = "Διαγραφή στοιχείου;";
+"Eliminar" = "Διαγράφω";
+"Importando…" = "Εισαγωγή…";
+"Importación en curso" = "Εισαγωγή σε εξέλιξη";
+"Error de importación" = "Σφάλμα εισαγωγής";
+"Vista previa próximamente" = "Η προεπισκόπηση έρχεται σύντομα";
+"Marcador de archivo para %@" = "Άνοιγμα αρχείου κράτησης θέσης για %@";
+"Nueva carpeta" = "Νέος φάκελος";
+"Nombre de la carpeta" = "Όνομα φακέλου";
+"Crear" = "Δημιουργία";
+"Creado: %@" = "Δημιουργήθηκε: %@";
+"Carpeta creada" = "Ο φάκελος δημιουργήθηκε";
+"Error: %@" = "Σφάλμα: %@";
+"No se pudo crear la carpeta" = "Η δημιουργία φακέλου απέτυχε";
+"Los archivos que importes desde la vista Compartir se pueden colocar en esta carpeta para reflejar tu organización." = "Τα αρχεία που εισάγετε μέσω της προβολής Κοινή χρήση μπορούν να τοποθετηθούν σε αυτόν τον φάκελο για να αντικατοπτρίζουν την εταιρεία σας.";
+"Contenido no compatible o no disponible." = "Μη υποστηριζόμενο ή μη διαθέσιμο μέσο.";
+
+/* Custom VoiceOver rotor name */
+"Búsqueda de audio" = "Αναζήτηση ήχου";
+
+/* Missing keys added */
+" 🟥 %.1f GB usado   🟩 %.1f GB libre" = " 🟥 %.1f GB χρησιμοποιημένο 🟩 %0,1f GB ελεύθερο";
+"Auditorio mediano" = "Μεσαία Αίθουσα";
+"Borrar todos" = "Εκκαθάριση όλων";
+"El compresor reduce el rango dinámico: baja el volumen de los pasajes más fuertes para que todo suene más uniforme. Umbral: nivel (dB) a partir del cual empieza a comprimir. Headroom: margen por encima del umbral antes de aplicar una compresión intensa (más alto preserva transitorios). Ataque: qué tan rápido actúa (más corto = reacción más rápida). Relajación: cuánto tarda en dejar de comprimir. Recomendado: Umbral −18 dB, Headroom 6 dB, Ataque 10 ms, Relajación 100 ms." = "Ο συμπιεστής μειώνει το δυναμικό εύρος: μειώνει την ένταση των πιο δυνατών περασμάτων, ώστε όλα να ακούγονται πιο ομοιόμορφα. Threshold: επίπεδο (dB) όπου ξεκινά η συμπίεση. Headroom: περιθώριο πάνω από το κατώφλι πριν από τη βαριά συμπίεση (το υψηλότερο διατηρεί τα μεταβατικά φαινόμενα). Attack: πόσο γρήγορα αποκρίνεται (μικρότερη = ταχύτερη αντίδραση). Release: πόσο χρόνο χρειάζεται για να σταματήσει η συμπίεση. Συνιστώμενο: Threshold −18 dB, Headroom 6 dB, Attack 10 ms, Release 100 ms.";
+"El corte bajo (pasa-altos) elimina ruidos y retumbes por debajo de una frecuencia. Recomendado entre 60–100 Hz para voz/habla. Actívalo si notas ruido de fondo grave o vibraciones." = "Η λειτουργία χαμηλών συχνοτήτων (υψιπερατότητα) αφαιρεί τους θορύβους και τους θορύβους χαμηλών συχνοτήτων κάτω από μια καθορισμένη συχνότητα. Συνιστάται μεταξύ 60–100 Hz για φωνή/ομιλία. Ενεργοποιήστε την εάν ακούτε χαμηλό θόρυβο υποβάθρου ή δονήσεις.";
+"El ecualizador ajusta el balance de frecuencias. Usa estantes bajos/altos para reforzar graves o agudos y bandas paramétricas para modelar zonas específicas (p. ej., 1–3 kHz para voces). Ajusta ‘Ganancia’ en dB: positivo aumenta, negativo reduce. Mantén cambios sutiles (±2–4 dB) para resultados naturales." = "Ο ισοσταθμιστής διαμορφώνει την ισορροπία συχνοτήτων. Χρησιμοποιήστε χαμηλά/υψηλά ράφια για να ενισχύσετε τα μπάσα ή τα πρίμα και παραμετρικές ζώνες για να σμιλεύσετε συγκεκριμένες περιοχές (π.χ., 1–3 kHz για φωνή). Προσαρμόστε το κέρδος σε dB: θετικές ενισχύσεις, αρνητικές περικοπές. Διατηρήστε τις αλλαγές διακριτικές (±2–4 dB) για φυσικά αποτελέσματα.";
+"Eliminar marcador" = "Διαγραφή σελιδοδείκτη";
+"Espacio libre" = "Ελεύθερος χώρος";
+"La reverberación añade sensación de espacio sin distraer. Usa preajustes sutiles (Sala pequeña, Sala mediana, Placa) y mantén la mezcla entre 10–30% para escucha agradable. Evita valores altos en voz/podcast." = "Η αντήχηση προσθέτει μια αίσθηση χώρου χωρίς περισπασμούς. Χρησιμοποιήστε διακριτικές προεπιλογές (Μικρό Δωμάτιο, Μεσαίο Δωμάτιο, Πλάκα) και διατηρήστε τη μίξη μεταξύ 10–30% για άνετη ακρόαση. Αποφύγετε τις υψηλές τιμές για φωνή/podcast.";
+"Marcador guardado en %@" = "Ο σελιδοδείκτης αποθηκεύτηκε στο %@";
+"Personalizado" = "Προσαρμοσμένο";
+"Placa" = "Πλάκα";
+"Restablecer a 1x" = "Επαναφορά σε 1x";
+"Sala grande" = "Μεγάλο Δωμάτιο";
+"Sala mediana" = "Μεσαίο δωμάτιο";
+"Sala pequeña" = "Μικρό δωμάτιο";
+"tiempo restante" = "υπόλοιπος χρόνος";
+"Toque para alternar entre tiempo restante y posición actual" = "Πατήστε για εναλλαγή μεταξύ του υπολειπόμενου χρόνου και της τρέχουσας θέσης";
+
+/* New UI labels added */
+"Configurar Efectos" = "Ρύθμιση παραμέτρων εφέ";
+"Volumen" = "Ένταση";
+"Ajustar el volumen relativo del archivo" = "Προσαρμόστε τη σχετική ένταση ήχου του αρχείου";
+"Mantener pulsado para restablecer velocidad" = "Πατήστε παρατεταμένα για επαναφορά της ταχύτητας";
+
+/* Effects Settings View */
+"General" = "Γενικά";
+"Efectos" = "Εφέ";
+"Ecualizador" = "Ισοσταθμιστής";
+"Activar EQ" = "Ενεργοποίηση ισοσταθμιστή";
+"Preajuste" = "Προεπιλογή";
+"Filtro de corte bajo" = "Φίλτρο αποκοπής χαμηλών συχνοτήτων";
+"Activar corte bajo" = "Ενεργοποίηση αποκοπής χαμηλών συχνοτήτων";
+"Frecuencia" = "Συχνότητα";
+"Compresor" = "Συμπιεστής";
+"El compresor no está disponible en este dispositivo." = "Ο συμπιεστής δεν είναι διαθέσιμος σε αυτήν τη συσκευή.";
+"Activar compresor" = "Ενεργοποίηση συμπιεστή";
+"Umbral" = "Κατώφλι";
+"Headroom" = "Χώρος για το κεφάλι";
+"Relación" = "Αναλογία";
+"Ataque" = "Επίθεση";
+"Relajación" = "Ελευθέρωση";
+"Reverberación" = "Αντήχηση";
+"Activar reverb" = "Ενεργοποίηση αντήχησης";
+"Mezcla" = "Μείγμα";
+"Restablecer" = "Επαναφορά";
+"Compresor no disponible" = "Ο συμπιεστής δεν είναι διαθέσιμος";
+"Aceptar" = "OK";
+"Este dispositivo o versión del sistema no incluye el módulo de compresión." = "Αυτή η συσκευή ή η έκδοση λειτουργικού συστήματος δεν περιλαμβάνει τη μονάδα συμπίεσης.";
+"Corte bajo" = "Χαμηλή κοπή";
+
+/* EQ band labels */
+"Baja (estante)" = "Χαμηλό (ράφι)";
+"Alta (estante)" = "Υψηλό (ράφι)";
+"Paramétrica" = "Παραμετρικό";
+"Corte alto" = "Υψηλή διέλευση";
+
+/* Transcription flow */
+"Transcribir" = "Μεταγραφή";
+"Idioma" = "Γλώσσα";
+"En el dispositivo" = "Στη συσκευή";
+"Requiere red" = "Απαιτείται δίκτυο";
+"Transcribiendo…" = "Μεταγραφή…";
+"¿Reemplazar transcripción existente?" = "Αντικατάσταση υπάρχουσας μεταγραφής;";
+"Reemplazar" = "Αντικατάσταση";
+"Ya existe un archivo .transcript para este audio. ¿Quieres volver a transcribir y sobrescribirlo?" = "Υπάρχει ήδη ένα αρχείο .transcript για αυτόν τον ήχο. Θέλετε να τον μεταγράψετε ξανά και να τον αντικαταστήσετε;";
+"Error de transcripción" = "Σφάλμα μεταγραφής";
+"No hay idiomas disponibles para transcripción." = "Δεν υπάρχουν διαθέσιμες γλώσσες για μεταγραφή.";
+"Cargando…" = "Φόρτωση…";
+
+/* Settings */
+"Configuración" = "Ρυθμίσεις";
+"Transcripción" = "Μεταγραφή";
+"Mostrar transcripción si está disponible" = "Εμφάνιση μεταγραφής όταν είναι διαθέσιμη";
+"Audio" = "Ήχος";
+"Usar Efectos de Sonido" = "Χρήση ηχητικών εφέ";
+"El volumen y la velocidad no se consideran efectos de sonido. Efectos como el compresor y el ecualizador se pueden configurar durante la reproducción." = "Η ένταση και η ταχύτητα δεν θεωρούνται ηχητικά εφέ. Εφέ όπως ο συμπιεστής και ο ισοσταθμιστής μπορούν να ρυθμιστούν κατά την αναπαραγωγή.";
+
+/* Chapters */
+"Capítulos" = "Κεφάλαια";
+"Abrir capítulos" = "Ανοιχτά κεφάλαια";
+
+// Go to time
+"Ir a tiempo" = "Πήγαινε στον χρόνο";
+"Horas" = "Ώρες";
+"Minutos" = "Λεπτά";
+"Segundos" = "Δευτερόλεπτα";
+"Ir" = "Πάω";
+"Pon cualquier tiempo (hora 1, minuto 25, segundo 30). Omitir hora, minuto o segundo se considera 0." = "Εισαγάγετε οποιαδήποτε ώρα (ώρα 1, λεπτό 25, δευτερόλεπτο 30). Η παράλειψη ώρας, λεπτού ή δευτερολέπτου μετράει ως 0.";
+"Lista de capítulos disponibles para saltar" = "Λίστα διαθέσιμων κεφαλαίων για μετάβαση";
+"Capítulo" = "Κεφάλαιο";
+"Transcripción: %@" = "Μεταγραφή: %@";
+
+/* Radio HTTP Basic Auth overlay */
+"Autenticación requerida" = "Απαιτείται έλεγχος ταυτότητας";
+"La emisora en %@ requiere usuario y contraseña." = "Ο σταθμός στο %@ απαιτεί όνομα χρήστη και κωδικό πρόσβασης.";
+"Conectar" = "Σύνδεση";
+"Introduce usuario y contraseña" = "Εισαγάγετε όνομα χρήστη και κωδικό πρόσβασης";
+"Usuario o contraseña incorrectos" = "Λανθασμένο όνομα χρήστη ή κωδικός πρόσβασης";
+"No se puede conectar. Revisa la URL o la red." = "Δεν είναι δυνατή η σύνδεση. Ελέγξτε τη διεύθυνση URL ή το δίκτυο.";
+
+/* Settings: Internet Radio */
+"Reproducción de Radio por Internet" = "Διαδικτυακό ραδιόφωνο";
+"Guardar la Posición al reanudar" = "Αποθήκευση θέσης στο βιογραφικό";
+"Guardar la posición en radio por Internet aumentará la demora de reproducción; para archivos estáticos alojados online puede ser preferible mantenerlo activado." = "Η αποθήκευση θέσης στο διαδικτυακό ραδιόφωνο αυξάνει την καθυστέρηση αναπαραγωγής. Για στατικά διαδικτυακά αρχεία, ίσως προτιμάτε να τη διατηρήσετε ενεργοποιημένη.";
+"Si está desactivado, al reanudar se vuelve a conectar al directo (comportamiento predeterminado)." = "Εάν είναι απενεργοποιημένη, η συνέχιση επανασυνδέει τη ζωντανή ροή (προεπιλογή).";
+"Cerrar" = "Κλείσιμο";
+
+/* Chaptered folders / audiobooks */
+"Libro por capítulos" = "Βιβλίο με κεφάλαια";
+"Convertir a capítulos" = "Μετατροπή σε κεφάλαια";
+"Quitar capítulos" = "Αφαίρεση Κεφαλαίων";
+"Capítulo anterior" = "Προηγούμενο Κεφάλαιο";
+"Capítulo siguiente" = "Επόμενο Κεφάλαιο";
+"No se encontraron archivos de audio en la carpeta" = "Δεν βρέθηκαν αρχεία ήχου στον φάκελο";
+"La URL no es una carpeta" = "Η διεύθυνση URL δεν είναι φάκελος";
+
+/* New strings to be localized */
+"Menú" = "Μενού";
+"Ecobox" = "EchoBox player";
+"Preparando…" = "Προετοιμασία…";
+"¿Seguro que quieres eliminar %@? Esta aplicación no tiene papelera." = "Είστε σίγουροι ότι θέλετε να διαγράψετε το %@; Αυτή η εφαρμογή δεν έχει κάδο απορριμμάτων.";
+"OK" = "OK";
+"Cancelando…" = "Ακύρωση…";
+"Velocidad" = "Ταχύτητα";
+"Archivo actual: %@" = "Τρέχον αρχείο: %@";
+"%d%% de %@" = "%d%% από %@";
+"Crear marcador al pausar" = "Δημιουργία σελιδοδείκτη σε παύση";
+
+/* Search and Sort functionality */
+"Sin resultados" = "Δεν βρέθηκαν αποτελέσματα";
+"No se encontraron archivos que coincidan con tu búsqueda" = "Δεν βρέθηκαν αρχεία που να ταιριάζουν με την αναζήτησή σας";
+"Buscar archivos..." = "Αναζήτηση αρχείων...";
+"Ordenar por:" = "Ταξινόμηση κατά:";
+"Name A-Z" = "Όνομα Α-Ω";
+"Duration" = "Διάρκεια";
+"Recently Played" = "Πρόσφατα αναπαραχθέντα";
+"Limpiar búsqueda" = "Εκκαθάριση αναζήτησης";
+
+/* Web Server */
+"Servidor Web" = "Διακομιστής Web";
+"Iniciar Servidor Web" = "Εκκίνηση διακομιστή Ιστού";
+"Detener Servidor Web" = "Διακοπή διακομιστή Ιστού";
+"Servidor iniciado en:" = "Ο διακομιστής ξεκίνησε στο:";
+"Servidor disponible en:" = "Ο διακομιστής είναι διαθέσιμος στο:";
+"Direcciones disponibles" = "Διαθέσιμες διευθύνσεις";
+"Red local" = "Τοπικό δίκτυο";
+"Toca para copiar la URL" = "Πατήστε για αντιγραφή διεύθυνσης URL";
+"URL copiada al portapapeles" = "Η διεύθυνση URL αντιγράφηκε στο πρόχειρο";
+"Abre esta URL en tu navegador para subir y descargar archivos multimedia." = "Ανοίξτε αυτήν τη διεύθυνση URL στο πρόγραμμα περιήγησής σας για να ανεβάσετε και να κατεβάσετε αρχεία πολυμέσων.";
+"El servidor se detendrá automáticamente cuando cierres esta pantalla." = "Ο διακομιστής θα σταματήσει αυτόματα όταν κλείσετε αυτήν την οθόνη.";
+"Acceso remoto" = "Απομακρυσμένη πρόσβαση";
+"Accede de forma segura desde cualquier lugar" = "Πρόσβαση με ασφάλεια από οπουδήποτε";
+"Instala Tailscale para acceder a tu servidor desde cualquier dispositivo de forma segura, sin necesidad de estar en la misma red." = "Εγκαταστήστε το Tailscale για να έχετε πρόσβαση στον διακομιστή σας από οποιαδήποτε συσκευή με ασφάλεια, χωρίς να χρειάζεται να βρίσκεστε στο ίδιο δίκτυο.";
+"Descargar Tailscale" = "Λήψη Tailscale";
+"Tailscale activo" = "Το Tailscale είναι ενεργό";
+"Inicia el servidor web para subir y descargar archivos multimedia desde tu navegador." = "Ξεκινήστε τον διακομιστή ιστού για να ανεβάσετε και να κατεβάσετε αρχεία πολυμέσων από το πρόγραμμα περιήγησής σας.";
+
+/* Time-related strings */
+"hace %d segundos" = "πριν από %d δευτερόλεπτα";
+"hace %d minutos" = "πριν από %d λεπτά";
+"hace %d horas" = "πριν από %d ώρες";
+"hace %d días" = "πριν από %d ημέρες";
+"hace 1 segundo" = "πριν από 1 δευτερόλεπτο";
+"hace 1 minuto" = "πριν από 1 λεπτό";
+"hace 1 hora" = "πριν από 1 ώρα";
+"hace 1 día" = "πριν από 1 ημέρα";
+"ahora mismo" = "μόλις τώρα";
+
+/* Time format strings for player */
+"0 segundos" = "0 δευτερόλεπτα";
+"1 segundo" = "1 δευτερόλεπτο";
+"%d segundos" = "%d δευτερόλεπτα";
+"%d horas, %02d minutos %02d segundos" = "%d ώρες, %02d λεπτά %02d δευτερόλεπτα";
+"%d minutos %02d segundos" = "%d λεπτά %02d δευτερόλεπτα";
+
+/* EQ presets */
+"Plano" = "Επίπεδο";
+"Realzar diálogos" = "Ενίσχυση διαλόγου";
+"Aumentar graves" = "Ενίσχυση μπάσων";
+"Aumentar agudos" = "Ενίσχυση υψηλών";
+
+/* Seek options - file/chapter mode */
+"Archivo" = "Αρχείο";
+"Archivo anterior" = "Προηγούμενο αρχείο";
+"Archivo siguiente" = "Επόμενο αρχείο";
+"Archivo/Capítulo" = "Αρχείο/Κεφάλαιο";
+"Ajustar el intervalo de salto" = "Προσαρμογή διαστήματος αναζήτησης";
+
+/* Remote control settings */
+"Control remoto" = "Τηλεχειριστήριο";
+"Salto con botones remotos" = "Αναζήτηση με τηλεχειριστήριο";
+"Intervalo de salto cuando usas los botones de avance/retroceso del control remoto, auriculares o pantalla de bloqueo. 'Archivo/Capítulo' salta al siguiente o anterior archivo o capítulo." = "Διάστημα αναζήτησης κατά τη χρήση των κουμπιών εμπρός/πίσω στο τηλεχειριστήριο, τα ακουστικά ή την οθόνη κλειδώματος. Το 'Αρχείο/Κεφάλαιο' μεταβαίνει στο επόμενο ή προηγούμενο αρχείο ή κεφάλαιο.";
+
+/* Sleep Timer */
+"Temporizador de sueño" = "Χρονοδιακόπτης ύπνου";
+"Desactivar temporizador" = "Απενεργοποίηση χρονοδιακόπτη";
+"Abrir menú de temporizador de sueño" = "Άνοιγμα μενού χρονοδιακόπτη";
+"%d seg" = "%d δευτ";
+"%d min" = "%d λεπτά";
+"%d hora" = "%d ώρα";
+"%d minutos %d segundos" = "%d λεπτά %d δευτερόλεπτα";
+"%d minutos" = "%d λεπτά";
+"Temporizador de sueño configurado a %@" = "Χρονοδιακόπτης ρυθμισμένος σε %@";
+"Temporizador de sueño desactivado" = "Χρονοδιακόπτης απενεργοποιημένος";
+"Temporizador de sueño activado, %@" = "Χρονοδιακόπτης ενεργοποιήθηκε, %@";
+"Toca para desactivar el temporizador" = "Πατήστε για απενεργοποίηση";
+
+/* Remote Library v1 — Greek */
+"Servidor remoto" = "Απομακρυσμένος διακομιστής";
+"Cambiar a la biblioteca de un servidor remoto Ecobox" = "Εναλλαγή στη βιβλιοθήκη απομακρυσμένου διακομιστή Ecobox";
+"Servidor remoto no configurado" = "Ο απομακρυσμένος διακομιστής δεν έχει ρυθμιστεί";
+"No has configurado un servidor remoto Ecobox. Configúralo para navegar y reproducir archivos desde otro dispositivo." = "Δεν έχετε ρυθμίσει έναν απομακρυσμένο διακομιστή Ecobox. Ρυθμίστε έναν για να περιηγηθείτε και να αναπαράγετε αρχεία από άλλη συσκευή.";
+"Configurar" = "Ρύθμιση";
+"Biblioteca local" = "Τοπική βιβλιοθήκη";
+"Volver a la biblioteca local" = "Επιστροφή στην τοπική βιβλιοθήκη";
+"Conectar al servidor" = "Σύνδεση στον διακομιστή";
+"URL del servidor" = "URL διακομιστή";
+"Probar conexión" = "Δοκιμή σύνδεσης";
+"Conexión correcta" = "Επιτυχής σύνδεση";
+"Credenciales incorrectas" = "Λανθασμένα διαπιστευτήρια";
+"No se puede conectar al servidor" = "Αδυναμία σύνδεσης με τον διακομιστή";
+"URL inválida" = "Μη έγκυρο URL";
+"Cerrar sesión" = "Αποσύνδεση";
+"Servidores anteriores" = "Προηγούμενοι διακομιστές";
+"Conecta con la contraseña guardada" = "Σύνδεση με τον αποθηκευμένο κωδικό πρόσβασης";
+"Editar servidor" = "Επεξεργασία διακομιστή";
+"Usuario (opcional)" = "Όνομα χρήστη (προαιρετικά)";
+"Contraseña (opcional)" = "Κωδικός (προαιρετικά)";
+"Más acciones" = "Περισσότερες ενέργειες";
+"No disponible para biblioteca remota" = "Μη διαθέσιμο για την απομακρυσμένη βιβλιοθήκη";
+"Carpeta protegida" = "Προστατευμένος φάκελος";
+"Sin archivos" = "Δεν υπάρχουν αρχεία";
+"No encontrado" = "Δεν βρέθηκε";
+"Acceso denegado" = "Απαγορεύεται η πρόσβαση";
+"Respuesta inesperada del servidor (%d)" = "Μη αναμενόμενη απάντηση διακομιστή (%d)";
+"Operación no disponible para biblioteca remota" = "Η λειτουργία δεν είναι διαθέσιμη για την απομακρυσμένη βιβλιοθήκη";
+"Desbloquear contenido protegido" = "Ξεκλείδωμα προστατευμένου περιεχομένου";
+"Bloquear contenido protegido" = "Κλείδωμα προστατευμένου περιεχομένου";
+"Desbloquear" = "Ξεκλείδωμα";
+"Clave de desbloqueo" = "Κλειδί ξεκλειδώματος";
+"La clave se olvida al cerrar la app." = "Το κλειδί ξεχνιέται όταν η εφαρμογή κλείνει.";
+"Clave incorrecta" = "Λανθασμένο κλειδί";
+"Toca para desbloquear" = "Πατήστε για ξεκλείδωμα";
+"protegida" = "προστατευμένος";
+"Crea tu propio servidor en github.com/ogomez92/ecobox-web" = "Φιλοξενήστε τον δικό σας διακομιστή: github.com/ogomez92/ecobox-web";
+"Abre el repositorio en el navegador" = "Ανοίγει το αποθετήριο στον περιηγητή";
+
+"Descargar al dispositivo" = "Λήψη στη συσκευή";
+"Descargando…" = "Λήψη…";
+"Error de descarga" = "Σφάλμα λήψης";
+/* Book reading (TTS) */
+"Buscar en el libro" = "Buscar en el libro";
+"%d resultados" = "%d resultados";
+"Frase anterior" = "Frase anterior";
+"Frase siguiente" = "Frase siguiente";
+"Frase %d de %d" = "Frase %d de %d";
+"Voz" = "Voz";
+"Progreso" = "Progreso";
+"Libro" = "Libro";
+"%@ · %d%%" = "%@ · %d%%";
+"Convirtiendo…" = "Convirtiendo…";
+"Libro sin convertir" = "Libro sin convertir";
+"Convertir a libro" = "Convertir a libro";
+"Convertir" = "Μετατροπή";
+"Conversión incompleta" = "Ατελής μετατροπή";
+"Idioma del libro" = "Γλώσσα βιβλίου";
+"Detectar automáticamente" = "Αυτόματη ανίχνευση";
+"Se usa para la voz y, en los PDF escaneados, para el reconocimiento de texto (OCR)." = "Se usa para la voz y, en los PDF escaneados, para el reconocimiento de texto (OCR).";
+"Libro listo: %@" = "Libro listo: %@";
+"No se pudo convertir %@" = "No se pudo convertir %@";
+"No se pudo convertir el libro" = "No se pudo convertir el libro";
+"Conversión incompleta; original conservado" = "Conversión incompleta; original conservado";
+"No se pudo cargar el libro" = "No se pudo cargar el libro";
+"Esta es la voz seleccionada." = "Esta es la voz seleccionada.";
+/* Book reading — voice selector & bookmarks */
+"Seleccionar voz" = "Seleccionar voz";
+"Escuchar" = "Escuchar";
+"Seleccionada" = "Seleccionada";
+"Mejorada" = "Mejorada";
+"Premium" = "Premium";
+"Frase" = "Frase";
+"Párrafo" = "Párrafo";
+"Quitar marcador" = "Quitar marcador";
+"Sin marcadores" = "Sin marcadores";
+"Añade un marcador desde el lector" = "Añade un marcador desde el lector";
+"Frase %d" = "Frase %d";
+"Marcador añadido" = "Marcador añadido";
+"Marcador eliminado" = "Marcador eliminado";
+
+/* Recording, iCloud backup & misc (added) */
+"Acciones" = "Ενέργειες";
+"Ajustar la velocidad de reproducción" = "Ρύθμιση ταχύτητας αναπαραγωγής";
+"Anunciar transcripción con voz" = "Εκφώνηση μεταγραφής με φωνή";
+"Aún no se ha creado ninguna copia de seguridad." = "Δεν έχει δημιουργηθεί ακόμη αντίγραφο ασφαλείας.";
+"Calculando hash…" = "Υπολογισμός hash…";
+"Comienza a grabar audio estéreo. Toque dos veces con dos dedos (magic tap) para detener." = "Ξεκινά την εγγραφή ήχου στερεοφωνικά. Αγγίξτε δύο φορές με δύο δάχτυλα (magic tap) για διακοπή.";
+"Comienza a grabar audio mono. Toque dos veces con dos dedos (magic tap) para detener." = "Ξεκινά την εγγραφή ήχου μονοφωνικά. Αγγίξτε δύο φορές με δύο δάχτυλα (magic tap) για διακοπή.";
+"Conectando con iCloud…" = "Σύνδεση με το iCloud…";
+"Copia completada. %d archivos nuevos, %d ya estaban al día." = "Το αντίγραφο ασφαλείας ολοκληρώθηκε. %d νέα αρχεία, %d ήδη ενημερωμένα.";
+"Copia completada. %d archivos nuevos, %d ya estaban al día. iCloud está sincronizando %d archivos en segundo plano." = "Το αντίγραφο ασφαλείας ολοκληρώθηκε. %d νέα αρχεία, %d ήδη ενημερωμένα. Το iCloud συγχρονίζει %d αρχεία στο παρασκήνιο.";
+"Copia de seguridad" = "Αντίγραφο ασφαλείας";
+"Copia de seguridad eliminada de iCloud." = "Το αντίγραφο ασφαλείας διαγράφηκε από το iCloud.";
+"Crear copia de seguridad" = "Δημιουργία αντιγράφου ασφαλείας";
+"Descargando" = "Λήψη";
+"Duración" = "Διάρκεια";
+"Efectos de Sonido" = "Ηχητικά εφέ";
+"Eliminando copia de seguridad…" = "Διαγραφή αντιγράφου ασφαλείας…";
+"Eliminar copia de iCloud" = "Διαγραφή αντιγράφου iCloud";
+"Eliminar de iCloud" = "Διαγραφή από το iCloud";
+"Error de grabación" = "Σφάλμα εγγραφής";
+"Espera a que termine la operación actual." = "Περιμένετε να ολοκληρωθεί η τρέχουσα λειτουργία.";
+"Grabando" = "Εγγραφή";
+"Grabando audio" = "Εγγραφή ήχου";
+"Grabando en estéreo" = "Εγγραφή σε στέρεο";
+"Grabar" = "Εγγραφή";
+"Grabar en estéreo" = "Εγγραφή σε στέρεο";
+"Guardando progreso de escucha…" = "Αποθήκευση προόδου ακρόασης…";
+"Guardando índice…" = "Αποθήκευση ευρετηρίου…";
+"Información" = "Πληροφορίες";
+"La copia de seguridad no contiene archivos." = "Το αντίγραφο ασφαλείας δεν περιέχει αρχεία.";
+"La descarga desde iCloud está tardando demasiado. Comprueba tu conexión a internet e inténtalo de nuevo." = "Η λήψη από το iCloud καθυστερεί υπερβολικά. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά.";
+"La transcripción siempre se envía a la pantalla braille. Activa esta opción para que VoiceOver también la lea en voz alta." = "Η μεταγραφή αποστέλλεται πάντα στην οθόνη Μπράιγ. Ενεργοποιήστε αυτήν την επιλογή ώστε το VoiceOver να τη διαβάζει και φωναχτά.";
+"Micrófono no disponible" = "Το μικρόφωνο δεν είναι διαθέσιμο";
+"No hay ninguna copia de seguridad en iCloud. Crea una primero desde otro dispositivo o desde esta misma app." = "Δεν υπάρχει αντίγραφο ασφαλείας στο iCloud. Δημιουργήστε πρώτα ένα από άλλη συσκευή ή από αυτήν την εφαρμογή.";
+"No se encontraron archivos de audio." = "Δεν βρέθηκαν αρχεία ήχου.";
+"No se encontró el archivo «%@» en iCloud. Es posible que la copia de seguridad esté incompleta." = "Το αρχείο «%@» δεν βρέθηκε στο iCloud. Το αντίγραφο ασφαλείας ίσως είναι ελλιπές.";
+"No se pudo acceder a los datos de la app. Cierra y vuelve a abrir la app e inténtalo de nuevo." = "Δεν ήταν δυνατή η πρόσβαση στα δεδομένα της εφαρμογής. Κλείστε και ανοίξτε ξανά την εφαρμογή και δοκιμάστε πάλι.";
+"No se pudo iniciar la grabación." = "Δεν ήταν δυνατή η έναρξη της εγγραφής.";
+"No se puede conectar con iCloud. Comprueba que has iniciado sesión en Ajustes > iCloud y que tienes conexión a internet." = "Δεν είναι δυνατή η σύνδεση με το iCloud. Βεβαιωθείτε ότι έχετε συνδεθεί στις Ρυθμίσεις > iCloud και ότι έχετε σύνδεση στο διαδίκτυο.";
+"Permite el acceso al micrófono en Ajustes para grabar audio." = "Επιτρέψτε την πρόσβαση στο μικρόφωνο στις Ρυθμίσεις για να εγγράφετε ήχο.";
+"Restauración completada. %d archivos recuperados, %d ya estaban al día." = "Η επαναφορά ολοκληρώθηκε. %d αρχεία ανακτήθηκαν, %d ήδη ενημερωμένα.";
+"Restaurando" = "Επαναφορά";
+"Restaurando progreso de escucha…" = "Επαναφορά προόδου ακρόασης…";
+"Restaurar" = "Επαναφορά";
+"Restaurar copia de seguridad" = "Επαναφορά αντιγράφου ασφαλείας";
+"Saltar a este capítulo" = "Μετάβαση σε αυτό το κεφάλαιο";
+"Se copiarán todos tus archivos de audio y tu progreso de escucha a iCloud. Los archivos que ya estén respaldados no se volverán a subir." = "Όλα τα αρχεία ήχου και η πρόοδος ακρόασης θα αντιγραφούν στο iCloud. Τα αρχεία που έχουν ήδη αντίγραφο ασφαλείας δεν θα ανέβουν ξανά.";
+"Se descargarán los archivos de audio y el progreso de escucha desde iCloud. Los archivos que ya tengas no se duplicarán." = "Τα αρχεία ήχου και η πρόοδος ακρόασης θα ληφθούν από το iCloud. Τα αρχεία που έχετε ήδη δεν θα διπλασιαστούν.";
+"Se eliminará toda la copia de seguridad de iCloud. Tus archivos locales no se verán afectados. Esta acción no se puede deshacer." = "Ολόκληρο το αντίγραφο ασφαλείας iCloud θα διαγραφεί. Τα τοπικά αρχεία σας δεν θα επηρεαστούν. Αυτή η ενέργεια δεν αναιρείται.";
+"Subiendo" = "Μεταφόρτωση";
+"Toca en cualquier lugar para detener" = "Αγγίξτε οπουδήποτε για διακοπή";
+"Toque dos veces con dos dedos (magic tap) o toque una vez para detener la grabación" = "Αγγίξτε δύο φορές με δύο δάχτυλα (magic tap) ή αγγίξτε μία φορά για να σταματήσετε την εγγραφή";
+"iCloud está sincronizando %d archivos…" = "Το iCloud συγχρονίζει %d αρχεία…";
+"Última copia de seguridad" = "Τελευταίο αντίγραφο ασφαλείας";
+"🟥 %.1f GB   🟩 %.1f GB" = "🟥 %.1f GB   🟩 %.1f GB";
+
+/* iCloud backup explanations (added) */
+"Crea una copia de seguridad de tus archivos de audio y tu progreso de escucha en iCloud. Tus datos se almacenan de forma privada en tu cuenta de iCloud y solo tú puedes acceder a ellos. La información viaja directamente a los servidores de Apple y no pasa por ningún otro servidor." = "Δημιουργήστε αντίγραφο ασφαλείας των αρχείων ήχου και της προόδου ακρόασης στο iCloud. Τα δεδομένα σας αποθηκεύονται ιδιωτικά στον λογαριασμό σας iCloud και μόνο εσείς έχετε πρόσβαση σε αυτά. Οι πληροφορίες μεταφέρονται απευθείας στους διακομιστές της Apple και δεν περνούν από κανέναν άλλο διακομιστή.";
+"La copia de seguridad incluye todos tus archivos de audio, posiciones de reproducción, marcadores y favoritos. Solo se suben los archivos nuevos o modificados, por lo que las copias siguientes son más rápidas. Puedes usar esta función para transferir tu biblioteca a otro dispositivo o recuperarla si reinstalas la app." = "Το αντίγραφο ασφαλείας περιλαμβάνει όλα τα αρχεία ήχου, τις θέσεις αναπαραγωγής, τους σελιδοδείκτες και τα αγαπημένα. Ανεβαίνουν μόνο τα νέα ή τροποποιημένα αρχεία, οπότε τα επόμενα αντίγραφα είναι ταχύτερα. Μπορείτε να χρησιμοποιήσετε αυτήν τη λειτουργία για να μεταφέρετε τη βιβλιοθήκη σας σε άλλη συσκευή ή να την ανακτήσετε αν επανεγκαταστήσετε την εφαρμογή.";
+
+/* Export file action */
+"Exportar" = "Εξαγωγή";
+
+/* First-time tutorial tips */
+"Entendido" = "Κατανοητό";
+"Grabación de audio" = "Εγγραφή ήχου";
+"Reproductor" = "Αναπαραγωγή";
+"Biblioteca remota" = "Απομακρυσμένη βιβλιοθήκη";
+"La grabación empezará al cerrar este aviso. Para detenerla, toca una vez en cualquier lugar de la pantalla. Con VoiceOver, toca dos veces con dos dedos (magic tap) o toca dos veces sobre la pantalla." = "Η εγγραφή θα ξεκινήσει όταν κλείσετε αυτήν την ειδοποίηση. Για να τη σταματήσετε, αγγίξτε μία φορά οπουδήποτε στην οθόνη. Με το VoiceOver, αγγίξτε δύο φορές με δύο δάχτυλα (magic tap) ή αγγίξτε δύο φορές την οθόνη.";
+"Tu posición se guarda automáticamente y se retoma al volver a abrir el archivo. Con VoiceOver, desliza con tres dedos a la izquierda o a la derecha para retroceder o avanzar, y hacia arriba o abajo para cambiar el intervalo de salto. El botón de marcador guarda la posición actual y el temporizador de sueño detiene la reproducción automáticamente tras el tiempo que elijas." = "Η θέση σας αποθηκεύεται αυτόματα και συνεχίζει όταν ξανανοίξετε το αρχείο. Με το VoiceOver, σαρώστε με τρία δάχτυλα αριστερά ή δεξιά για μετακίνηση πίσω ή μπροστά, και πάνω ή κάτω για να αλλάξετε το διάστημα μετακίνησης. Το κουμπί σελιδοδείκτη αποθηκεύει την τρέχουσα θέση και ο χρονοδιακόπτης ύπνου σταματά αυτόματα την αναπαραγωγή μετά από τον χρόνο που επιλέγετε.";
+"Estás explorando los archivos de tu servidor Ecobox. Se reproducen por streaming sin ocupar espacio en el dispositivo y tu posición de escucha se sincroniza con el servidor. Desde el menú contextual de un archivo puedes descargarlo al dispositivo, y con el botón de la esquina superior puedes desbloquear el contenido protegido." = "Περιηγείστε στα αρχεία του διακομιστή σας Ecobox. Αναπαράγονται μέσω ροής χωρίς να καταλαμβάνουν χώρο στη συσκευή και η θέση ακρόασης συγχρονίζεται με τον διακομιστή. Από το μενού περιβάλλοντος ενός αρχείου μπορείτε να το κατεβάσετε στη συσκευή, και με το κουμπί στην επάνω γωνία ξεκλειδώνετε το προστατευμένο περιεχόμενο.";
+"Los efectos (ecualizador, filtro de corte bajo, reverberación y compresor) se aplican a la reproducción de archivos locales; no afectan a la radio ni a los archivos remotos. Cada sección tiene un botón de información con más detalles. Puedes cambiar los efectos durante la reproducción: el audio continúa en la misma posición." = "Τα εφέ (ισοσταθμιστής, φίλτρο αποκοπής χαμηλών συχνοτήτων, αντήχηση και συμπιεστής) εφαρμόζονται στην αναπαραγωγή τοπικών αρχείων· δεν επηρεάζουν το ραδιόφωνο ούτε τα απομακρυσμένα αρχεία. Κάθε ενότητα έχει κουμπί πληροφοριών με περισσότερες λεπτομέρειες. Μπορείτε να αλλάζετε τα εφέ κατά την αναπαραγωγή: ο ήχος συνεχίζει από την ίδια θέση.";
+"La copia guarda tus archivos de audio, posiciones de reproducción, marcadores y favoritos de forma privada en tu iCloud. Solo se suben los archivos nuevos o modificados. Para pasar tu biblioteca a otro dispositivo, crea aquí una copia y restáurala en el otro dispositivo con la misma cuenta de iCloud." = "Το αντίγραφο ασφαλείας αποθηκεύει τα αρχεία ήχου, τις θέσεις αναπαραγωγής, τους σελιδοδείκτες και τα αγαπημένα σας ιδιωτικά στο iCloud σας. Ανεβαίνουν μόνο τα νέα ή τροποποιημένα αρχεία. Για να μεταφέρετε τη βιβλιοθήκη σας σε άλλη συσκευή, δημιουργήστε εδώ ένα αντίγραφο και επαναφέρετέ το στην άλλη συσκευή με τον ίδιο λογαριασμό iCloud.";
+"Puedes importar audio en formato MP3, M4A, M4B, WAV, AAC, FLAC, AIFF, CAF y ALAC, y libros en formato EPUB, DOCX, PDF y TXT, que Ecobox convierte y lee en voz alta. También puedes crear carpetas y emisoras de radio por Internet, enviar archivos a Ecobox desde otras apps con el menú de compartir, o copiarlos en la carpeta de Ecobox de la app Archivos." = "Μπορείτε να εισαγάγετε ήχο σε μορφή MP3, M4A, M4B, WAV, AAC, FLAC, AIFF, CAF και ALAC, καθώς και βιβλία σε μορφή EPUB, DOCX, PDF και TXT, τα οποία το Ecobox μετατρέπει και διαβάζει δυνατά. Μπορείτε επίσης να δημιουργήσετε φακέλους και διαδικτυακούς ραδιοφωνικούς σταθμούς, να στείλετε αρχεία στο Ecobox από άλλες εφαρμογές μέσω του μενού κοινής χρήσης, ή να τα αντιγράψετε στον φάκελο Ecobox της εφαρμογής Αρχεία.";
+"Al iniciar el servidor web podrás subir y descargar archivos desde el navegador de cualquier dispositivo de tu red local (o mediante Tailscale), abriendo la dirección que se muestra en pantalla. Mantén la app abierta mientras lo usas." = "Όταν ξεκινήσετε τον διακομιστή ιστού, μπορείτε να ανεβάζετε και να κατεβάζετε αρχεία από το πρόγραμμα περιήγησης οποιασδήποτε συσκευής στο τοπικό σας δίκτυο (ή μέσω Tailscale), ανοίγοντας τη διεύθυνση που εμφανίζεται στην οθόνη. Κρατήστε την εφαρμογή ανοιχτή όσο τον χρησιμοποιείτε.";
+
+/* Book reading beta notice */
+"Lectura de libros (beta)" = "Ανάγνωση βιβλίων (beta)";
+"La conversión de libros a voz todavía está en fase beta. Si el contenido del libro no coincide con el original, por favor informa al desarrollador, Oriol Gómez." = "Η μετατροπή βιβλίων σε ομιλία βρίσκεται ακόμη σε φάση beta. Αν το περιεχόμενο του βιβλίου δεν ταιριάζει με το πρωτότυπο, παρακαλούμε ενημερώστε τον προγραμματιστή, Oriol Gómez.";
+
+/* Books settings */
+"Libros" = "Βιβλία";
+"Convertir libros automáticamente" = "Αυτόματη μετατροπή βιβλίων";
+"Si está activado, los archivos EPUB, DOCX y TXT se convierten en libros en cuanto aparecen en la biblioteca y el archivo original se elimina. Si está desactivado, toca un libro para convertirlo cuando quieras." = "Όταν είναι ενεργό, τα αρχεία EPUB, DOCX και TXT μετατρέπονται σε βιβλία μόλις εμφανιστούν στη βιβλιοθήκη και το αρχικό αρχείο διαγράφεται. Όταν είναι ανενεργό, πατήστε ένα βιβλίο για να το μετατρέψετε όποτε θέλετε.";
+
+/* Recents, remote search, remote folders, rewind on pause */
+"Recientes" = "Πρόσφατα";
+"Ver archivos abiertos recientemente" = "Δείτε τα αρχεία που ανοίξατε πρόσφατα";
+"Archivo de audio" = "Αρχείο ήχου";
+"Libro DAISY" = "Βιβλίο DAISY";
+"Inicio" = "Αρχική";
+"en %@" = "σε %@";
+"Ya no está disponible" = "Δεν είναι πλέον διαθέσιμο";
+"se abre %@" = "ανοίγει %@ στη θέση του";
+"se abre la carpeta de inicio" = "ανοίγει ο αρχικός φάκελος στη θέση του";
+"Nada reciente todavía" = "Τίποτα πρόσφατο ακόμη";
+"Los archivos que reproduzcas o leas aparecerán aquí, los más recientes primero." = "Τα αρχεία που αναπαράγετε ή διαβάζετε εμφανίζονται εδώ, τα πιο πρόσφατα πρώτα.";
+"Quitar de recientes" = "Αφαίρεση από τα πρόσφατα";
+"Vaciar recientes" = "Εκκαθάριση πρόσφατων";
+"¿Vaciar la lista de recientes?" = "Εκκαθάριση της λίστας πρόσφατων;";
+"Tus archivos y posiciones de reproducción no se tocan; solo se borra esta lista." = "Τα αρχεία και οι θέσεις αναπαραγωγής σας δεν επηρεάζονται· διαγράφεται μόνο αυτή η λίστα.";
+"No se pudieron cargar los recientes" = "Δεν ήταν δυνατή η φόρτωση των πρόσφατων";
+"Reintentar" = "Επανάληψη";
+"Se creará en %@" = "Θα δημιουργηθεί στο %@";
+"Ya existe una carpeta con ese nombre" = "Υπάρχει ήδη φάκελος με αυτό το όνομα";
+"Nombre de carpeta no válido" = "Μη έγκυρο όνομα φακέλου";
+"Proteger" = "Προστασία";
+"Desproteger" = "Άρση προστασίας";
+"Buscando en subcarpetas…" = "Αναζήτηση σε υποφακέλους…";
+"Mostrando los primeros %d de %d" = "Εμφάνιση των πρώτων %d από %d";
+"Retroceder al pausar" = "Επαναφορά κατά την παύση";
+"Desactivado" = "Απενεργοποιημένο";
+"Al pausar, la reproducción retrocede este tiempo para que al reanudar escuches un poco de contexto." = "Κατά την παύση, η αναπαραγωγή γυρίζει πίσω κατά αυτόν τον χρόνο, ώστε στη συνέχιση να ακούσετε λίγο από τα προηγούμενα.";
+"Retroceder al pausar un libro" = "Επαναφορά κατά την παύση (βιβλία)";
+"1 frase" = "1 πρόταση";
+"1 párrafo" = "1 παράγραφος";
+"Al pausar un libro, la lectura retrocede una frase o al principio del párrafo para que al reanudar escuches un poco de contexto." = "Όταν κάνετε παύση σε ένα βιβλίο, η ανάγνωση γυρίζει πίσω μία πρόταση ή στην αρχή της παραγράφου, ώστε να ακούσετε λίγο από τα συμφραζόμενα όταν συνεχίσετε.";

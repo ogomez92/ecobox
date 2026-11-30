@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="{{APP_LANGUAGE}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ecobox</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --bg: #f4f4f7; --surface: #fff; --text: #1d1d1f; --muted: #555;
+  --accent: #1E5631; --accent-text: #fff; --link: #1E5631; --border: #ddd; --row-hover: #f2f6f3;
+  --ok-bg: #e3f3e6; --ok-text: #14451f; --err-bg: #fbe4e6; --err-text: #7a1620; --info-bg: #e6eef7; --info-text: #10385c;
+  --focus: #0b5fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212; --surface: #1e1e1e; --text: #ececec; --muted: #b5b5b5;
+    --accent: #3f9b5c; --accent-text: #fff; --link: #8fd19e; --border: #3a3a3a; --row-hover: #252a26;
+    --ok-bg: #173a20; --ok-text: #c8efd2; --err-bg: #4a1a1f; --err-text: #ffd5d9; --info-bg: #17304a; --info-text: #d3e6fb;
+    --focus: #8ab4ff;
+  }
+}
+* { box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif; line-height: 1.5;
+  margin: 0; background: var(--bg); color: var(--text); }
+header { background: var(--accent); color: var(--accent-text); padding: 14px 20px; }
+header h1 { margin: 0; font-size: 1.4rem; }
+main { max-width: 1000px; margin: 20px auto; padding: 0 16px; }
+section { background: var(--surface); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+h2 { font-size: 1.15rem; margin: 0 0 10px; }
+h2:focus { outline: none; }
+h2:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+button { font: inherit; background: var(--accent); color: var(--accent-text); border: 0; border-radius: 6px;
+  padding: 9px 16px; cursor: pointer; }
+button:hover { filter: brightness(1.1); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button.secondary { background: transparent; color: var(--link); border: 1px solid var(--border); }
+fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px 10px; margin: 0 0 12px; }
+legend { font-weight: 600; padding: 0 4px; }
+fieldset label { margin-right: 18px; cursor: pointer; }
+.help { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+input[type="file"] { display: none; }
+.status-message { padding: 10px 14px; margin: 12px 0 0; border-radius: 6px; }
+.status-message:empty { display: none; }
+.status-success { background: var(--ok-bg); color: var(--ok-text); }
+.status-error { background: var(--err-bg); color: var(--err-text); }
+.status-info { background: var(--info-bg); color: var(--info-text); }
+.status-message ul { margin: 6px 0 0; padding-left: 20px; }
+progress { width: 100%; height: 18px; margin-top: 6px; accent-color: var(--accent); }
+.progress-details { font-size: .9rem; margin-top: 4px; }
+nav ol { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; }
+nav li + li::before { content: "/"; padding: 0 6px; color: var(--muted); }
+.folder-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+#summary { color: var(--muted); margin: 0 0 6px; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; }
+tbody tr:hover { background: var(--row-hover); }
+td.size { white-space: nowrap; }
+.icon { margin-right: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+[aria-busy="true"] { opacity: .6; }
+@media (max-width: 560px) {
+  th.size, td.size { display: none; }
+}
+</style>
+</head>
+<body>
+<header><h1 id="app-title">Ecobox</h1></header>
+<main>
+  <section aria-labelledby="upload-heading">
+    <h2 id="upload-heading"></h2>
+    <fieldset aria-describedby="mode-help">
+      <legend id="mode-legend"></legend>
+      <label><input type="radio" name="upload-mode" value="copy" checked> <span id="copy-label"></span></label>
+      <label><input type="radio" name="upload-mode" value="sync"> <span id="sync-label"></span></label>
+      <p class="help" id="mode-help"></p>
+    </fieldset>
+    <div class="actions">
+      <button type="button" id="upload-files-btn"></button>
+      <button type="button" id="upload-folder-btn"></button>
+    </div>
+    <input type="file" id="file-upload" multiple>
+    <input type="file" id="folder-upload" webkitdirectory directory multiple>
+    <!-- Polite live region: one message per file, never per progress tick. -->
+    <div id="upload-status" class="status-message" role="status" aria-live="polite"></div>
+    <div id="upload-progress-box" hidden>
+      <progress id="upload-progress" value="0" max="100"></progress>
+      <div class="progress-details" id="progress-details" aria-hidden="true"></div>
+    </div>
+    <div id="upload-alert" role="alert"></div>
+  </section>
+
+  <section aria-labelledby="folder-heading">
+    <nav id="breadcrumb-nav"><ol id="breadcrumb"></ol></nav>
+    <div class="folder-header">
+      <h2 id="folder-heading" tabindex="-1" aria-describedby="summary"></h2>
+      <div class="actions">
+        <button type="button" class="secondary" id="parent-btn" hidden></button>
+        <button type="button" id="download-folder-btn"></button>
+      </div>
+    </div>
+    <p id="summary"></p>
+    <div id="file-list-container" aria-live="off"></div>
+  </section>
+</main>
+
+<script>
+const translations = {
+  en: {
+    title: 'Media Server', home: 'Home', name: 'Name', size: 'Size', action: 'Action',
+    downloadZip: 'Download ZIP', download: 'Download',
+    downloadFolderAs: 'Download {name} folder as ZIP', downloadFile: 'Download file {name}',
+    emptyFolder: 'This folder is empty.', loadError: 'Failed to load files: {error}',
+    uploadFiles: 'Upload Files', uploadFolder: 'Upload Folder',
+    negotiating: 'Negotiating uploads...', uploadingProgress: 'Uploading {current}/{total}: {filename}',
+    progressDetail: '{percent}% ({uploaded} / {totalSize})',
+    uploadSuccess: 'Successfully uploaded {count} file(s).',
+    uploadSuccessWithSkipped: 'Uploaded {count} file(s), skipped {skipped} unchanged.',
+    uploadSkippedAll: 'All {skipped} file(s) are unchanged, nothing to upload.',
+    uploadWithDeleted: 'Uploaded {count}, skipped {skipped}, deleted {deleted} file(s).',
+    syncNoChanges: 'No changes. Deleted {deleted} file(s).',
+    uploadErrors: 'Upload completed with errors:', uploadFailed: 'Upload failed: {error}',
+    copyMode: 'Copy', syncMode: 'Sync',
+    uploadHeading: 'Upload to this folder', modeLegend: 'Upload mode',
+    modeHelp: 'Copy never replaces files that are already on the device. Sync replaces files whose size changed and, when uploading a folder, deletes files that are no longer in it.',
+    breadcrumb: 'Folder path', parentFolder: 'Parent folder',
+    folder: 'folder', file: 'file', loading: 'Loading…',
+    itemsOne: '1 item', itemsMany: '{count} items',
+    contentsOf: 'Contents of {name}', notFound: 'This folder no longer exists.'
+  },
+  es: {
+    title: 'Servidor de Medios', home: 'Inicio', name: 'Nombre', size: 'Tamaño', action: 'Acción',
+    downloadZip: 'Descargar ZIP', download: 'Descargar',
+    downloadFolderAs: 'Descargar carpeta {name} como ZIP', downloadFile: 'Descargar archivo {name}',
+    emptyFolder: 'Esta carpeta está vacía.', loadError: 'Error al cargar archivos: {error}',
+    uploadFiles: 'Subir Archivos', uploadFolder: 'Subir Carpeta',
+    negotiating: 'Negociando subidas...', uploadingProgress: 'Subiendo {current}/{total}: {filename}',
+    progressDetail: '{percent}% ({uploaded} / {totalSize})',
+    uploadSuccess: 'Se subieron {count} archivo(s) exitosamente.',
+    uploadSuccessWithSkipped: 'Se subieron {count} archivo(s), se omitieron {skipped} sin cambios.',
+    uploadSkippedAll: 'Los {skipped} archivo(s) no han cambiado, nada que subir.',
+    uploadWithDeleted: 'Subidos {count}, omitidos {skipped}, eliminados {deleted} archivo(s).',
+    syncNoChanges: 'Sin cambios. Se eliminaron {deleted} archivo(s).',
+    uploadErrors: 'Subida completada con errores:', uploadFailed: 'Error en la subida: {error}',
+    copyMode: 'Copiar', syncMode: 'Sincronizar',
+    uploadHeading: 'Subir a esta carpeta', modeLegend: 'Modo de subida',
+    modeHelp: 'Copiar nunca reemplaza archivos que ya están en el dispositivo. Sincronizar reemplaza los archivos cuyo tamaño ha cambiado y, al subir una carpeta, elimina los archivos que ya no están en ella.',
+    breadcrumb: 'Ruta de la carpeta', parentFolder: 'Carpeta superior',
+    folder: 'carpeta', file: 'archivo', loading: 'Cargando…',
+    itemsOne: '1 elemento', itemsMany: '{count} elementos',
+    contentsOf: 'Contenido de {name}', notFound: 'Esta carpeta ya no existe.'
+  },
+  fr: {
+    title: 'Serveur multimédia', home: 'Accueil', name: 'Nom', size: 'Taille', action: 'Action',
+    downloadZip: 'Télécharger le ZIP', download: 'Télécharger',
+    downloadFolderAs: 'Télécharger le dossier {name} en ZIP', downloadFile: 'Télécharger le fichier {name}',
+    emptyFolder: 'Ce dossier est vide.', loadError: 'Impossible de charger les fichiers : {error}',
+    uploadFiles: 'Envoyer des fichiers', uploadFolder: 'Envoyer un dossier',
+    negotiating: 'Préparation de l’envoi...', uploadingProgress: 'Envoi {current}/{total} : {filename}',
+    progressDetail: '{percent} % ({uploaded} / {totalSize})',
+    uploadSuccess: '{count} fichier(s) envoyé(s) avec succès.',
+    uploadSuccessWithSkipped: '{count} fichier(s) envoyé(s), {skipped} inchangé(s) ignoré(s).',
+    uploadSkippedAll: 'Les {skipped} fichier(s) sont inchangés, rien à envoyer.',
+    uploadWithDeleted: '{count} envoyé(s), {skipped} ignoré(s), {deleted} fichier(s) supprimé(s).',
+    syncNoChanges: 'Aucun changement. {deleted} fichier(s) supprimé(s).',
+    uploadErrors: 'Envoi terminé avec des erreurs :', uploadFailed: 'Échec de l’envoi : {error}',
+    copyMode: 'Copier', syncMode: 'Synchroniser',
+    uploadHeading: 'Envoyer dans ce dossier', modeLegend: 'Mode d’envoi',
+    modeHelp: 'Copier ne remplace jamais les fichiers déjà présents sur l’appareil. Synchroniser remplace les fichiers dont la taille a changé et, lors de l’envoi d’un dossier, supprime les fichiers qui n’y sont plus.',
+    breadcrumb: 'Chemin du dossier', parentFolder: 'Dossier parent',
+    folder: 'dossier', file: 'fichier', loading: 'Chargement…',
+    itemsOne: '1 élément', itemsMany: '{count} éléments',
+    contentsOf: 'Contenu de {name}', notFound: 'Ce dossier n’existe plus.'
+  },
+  el: {
+    title: 'Διακομιστής Πολυμέσων', home: 'Αρχική', name: 'Όνομα', size: 'Μέγεθος', action: 'Ενέργεια',
+    downloadZip: 'Λήψη ZIP', download: 'Λήψη',
+    downloadFolderAs: 'Λήψη φακέλου {name} ως ZIP', downloadFile: 'Λήψη αρχείου {name}',
+    emptyFolder: 'Αυτός ο φάκελος είναι κενός.', loadError: 'Αποτυχία φόρτωσης αρχείων: {error}',
+    uploadFiles: 'Μεταφόρτωση Αρχείων', uploadFolder: 'Μεταφόρτωση Φακέλου',
+    negotiating: 'Διαπραγμάτευση μεταφορτώσεων...', uploadingProgress: 'Μεταφόρτωση {current}/{total}: {filename}',
+    progressDetail: '{percent}% ({uploaded} / {totalSize})',
+    uploadSuccess: 'Μεταφορτώθηκαν επιτυχώς {count} αρχείο(α).',
+    uploadSuccessWithSkipped: 'Μεταφορτώθηκαν {count} αρχείο(α), παραλείφθηκαν {skipped} αμετάβλητα.',
+    uploadSkippedAll: 'Όλα τα {skipped} αρχεία είναι αμετάβλητα, τίποτα για μεταφόρτωση.',
+    uploadWithDeleted: 'Μεταφορτώθηκαν {count}, παραλείφθηκαν {skipped}, διαγράφηκαν {deleted} αρχείο(α).',
+    syncNoChanges: 'Χωρίς αλλαγές. Διαγράφηκαν {deleted} αρχείο(α).',
+    uploadErrors: 'Η μεταφόρτωση ολοκληρώθηκε με σφάλματα:', uploadFailed: 'Αποτυχία μεταφόρτωσης: {error}',
+    copyMode: 'Αντιγραφή', syncMode: 'Συγχρονισμός',
+    uploadHeading: 'Μεταφόρτωση σε αυτόν τον φάκελο', modeLegend: 'Τρόπος μεταφόρτωσης',
+    modeHelp: 'Η αντιγραφή δεν αντικαθιστά ποτέ αρχεία που υπάρχουν ήδη στη συσκευή. Ο συγχρονισμός αντικαθιστά τα αρχεία των οποίων άλλαξε το μέγεθος και, κατά τη μεταφόρτωση φακέλου, διαγράφει τα αρχεία που δεν υπάρχουν πλέον σε αυτόν.',
+    breadcrumb: 'Διαδρομή φακέλου', parentFolder: 'Γονικός φάκελος',
+    folder: 'φάκελος', file: 'αρχείο', loading: 'Φόρτωση…',
+    itemsOne: '1 στοιχείο', itemsMany: '{count} στοιχεία',
+    contentsOf: 'Περιεχόμενα του {name}', notFound: 'Αυτός ο φάκελος δεν υπάρχει πλέον.'
+  },
+  pl: {
+    title: 'Serwer multimediów', home: 'Główna', name: 'Nazwa', size: 'Rozmiar', action: 'Akcja',
+    downloadZip: 'Pobierz ZIP', download: 'Pobierz',
+    downloadFolderAs: 'Pobierz folder {name} jako ZIP', downloadFile: 'Pobierz plik {name}',
+    emptyFolder: 'Ten folder jest pusty.', loadError: 'Nie udało się załadować plików: {error}',
+    uploadFiles: 'Prześlij pliki', uploadFolder: 'Prześlij folder',
+    negotiating: 'Negocjowanie przesyłania...', uploadingProgress: 'Przesyłanie {current}/{total}: {filename}',
+    progressDetail: '{percent}% ({uploaded} / {totalSize})',
+    uploadSuccess: 'Pomyślnie przesłano {count} plik(ów).',
+    uploadSuccessWithSkipped: 'Przesłano {count} plik(ów), pominięto {skipped} bez zmian.',
+    uploadSkippedAll: 'Wszystkie {skipped} plik(ów) są bez zmian, nic do przesłania.',
+    uploadWithDeleted: 'Przesłano {count}, pominięto {skipped}, usunięto {deleted} plik(ów).',
+    syncNoChanges: 'Brak zmian. Usunięto {deleted} plik(ów).',
+    uploadErrors: 'Przesyłanie zakończone z błędami:', uploadFailed: 'Przesyłanie nie powiodło się: {error}',
+    copyMode: 'Kopiuj', syncMode: 'Synchronizuj',
+    uploadHeading: 'Prześlij do tego folderu', modeLegend: 'Tryb przesyłania',
+    modeHelp: 'Kopiowanie nigdy nie zastępuje plików, które są już na urządzeniu. Synchronizacja zastępuje pliki, których rozmiar się zmienił, a przy przesyłaniu folderu usuwa pliki, których już w nim nie ma.',
+    breadcrumb: 'Ścieżka folderu', parentFolder: 'Folder nadrzędny',
+    folder: 'folder', file: 'plik', loading: 'Ładowanie…',
+    itemsOne: '1 element', itemsMany: 'Elementy: {count}',
+    contentsOf: 'Zawartość: {name}', notFound: 'Ten folder już nie istnieje.'
+  }
+};
+
+const appLang = '{{APP_LANGUAGE}}';
+const lang = translations[appLang] ? appLang : 'en';
+const t = translations[lang];
+document.documentElement.lang = lang;
+
+function localize(key, replacements = {}) {
+  let str = t[key] || translations.en[key] || key;
+  for (const [k, v] of Object.entries(replacements)) str = str.split(`{${k}}`).join(String(v));
+  return str;
+}
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function formatSize(bytes) {
+  if (!bytes) return '0 B';
+  const k = 1024, sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+  const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1);
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)).toLocaleString(lang) + ' ' + sizes[i];
+}
+
+const $ = id => document.getElementById(id);
+let currentPath = '';
+
+function applyTranslations() {
+  document.title = t.title;
+  $('app-title').textContent = t.title;
+  $('upload-heading').textContent = t.uploadHeading;
+  $('mode-legend').textContent = t.modeLegend;
+  $('copy-label').textContent = t.copyMode;
+  $('sync-label').textContent = t.syncMode;
+  $('mode-help').textContent = t.modeHelp;
+  $('upload-files-btn').textContent = t.uploadFiles;
+  $('upload-folder-btn').textContent = t.uploadFolder;
+  $('download-folder-btn').textContent = t.downloadZip;
+  $('parent-btn').textContent = t.parentFolder;
+  $('breadcrumb-nav').setAttribute('aria-label', t.breadcrumb);
+}
+
+// --- Navigation: the folder lives in the URL hash, so browser Back/Forward and
+// bookmarks work, and folder rows are real links. ---
+function pathToHash(path) {
+  return '#/' + (path ? path.split('/').map(encodeURIComponent).join('/') : '');
+}
+function hashToPath() {
+  const h = location.hash.replace(/^#\/?/, '');
+  if (!h) return '';
+  try { return h.split('/').filter(Boolean).map(decodeURIComponent).join('/'); } catch (e) { return ''; }
+}
+function folderName(path) { return path ? path.split('/').pop() : t.home; }
+function parentOf(path) { const p = path.split('/').filter(Boolean); p.pop(); return p.join('/'); }
+
+let loadSeq = 0;
+async function loadFiles(path, moveFocus) {
+  const seq = ++loadSeq;
+  const container = $('file-list-container');
+  container.setAttribute('aria-busy', 'true');
+  try {
+    const response = await fetch(`/api/files?path=${encodeURIComponent(path)}`);
+    if (seq !== loadSeq) return;
+    if (response.status === 404) throw new Error(t.notFound);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    if (seq !== loadSeq) return;
+    currentPath = data.path || '';
+    renderHeader(currentPath, (data.items || []).length);
+    renderFileTable(data.items || []);
+  } catch (error) {
+    if (seq !== loadSeq) return;
+    currentPath = path;
+    renderHeader(path, null);
+    container.innerHTML = `<p class="status-message status-error" role="alert">${esc(localize('loadError', { error: error.message }))}</p>`;
+  } finally {
+    if (seq === loadSeq) container.removeAttribute('aria-busy');
+  }
+  if (moveFocus && seq === loadSeq) $('folder-heading').focus();
+}
+
+function renderHeader(path, count) {
+  const parts = path ? path.split('/').filter(Boolean) : [];
+  let html = parts.length
+    ? `<li><a href="#/">${esc(t.home)}</a></li>`
+    : `<li><span aria-current="page">${esc(t.home)}</span></li>`;
+  let acc = '';
+  parts.forEach((part, i) => {
+    acc = acc ? acc + '/' + part : part;
+    html += i === parts.length - 1
+      ? `<li><span aria-current="page">${esc(part)}</span></li>`
+      : `<li><a href="${esc(pathToHash(acc))}">${esc(part)}</a></li>`;
+  });
+  $('breadcrumb').innerHTML = html;
+
+  const name = folderName(path);
+  $('folder-heading').textContent = name;
+  $('summary').textContent = count == null ? '' : (count === 1 ? t.itemsOne : localize('itemsMany', { count }));
+  $('download-folder-btn').setAttribute('aria-label', localize('downloadFolderAs', { name }));
+  $('parent-btn').hidden = !path;
+}
+
+function renderFileTable(items) {
+  const container = $('file-list-container');
+  if (items.length === 0) {
+    container.innerHTML = `<p class="status-message status-info">${esc(t.emptyFolder)}</p>`;
+    return;
+  }
+  let html = `<table><caption class="sr-only">${esc(localize('contentsOf', { name: folderName(currentPath) }))}</caption>
+    <thead><tr><th scope="col">${esc(t.name)}</th><th scope="col" class="size">${esc(t.size)}</th><th scope="col">${esc(t.action)}</th></tr></thead><tbody>`;
+  for (const item of items) {
+    const name = esc(item.name);
+    const size = esc(formatSize(item.size));
+    if (item.isDirectory) {
+      html += `<tr>
+        <th scope="row"><a href="${esc(pathToHash(item.path))}"><span aria-hidden="true" class="icon">📁</span>${name}<span class="sr-only">, ${esc(t.folder)}</span></a></th>
+        <td class="size">${size}</td>
+        <td><a href="/api/download-zip?path=${encodeURIComponent(item.path)}" download="${name}.zip">${esc(localize('downloadFolderAs', { name: item.name }))}</a></td>
+      </tr>`;
+    } else {
+      html += `<tr>
+        <th scope="row"><span aria-hidden="true" class="icon">📄</span>${name}<span class="sr-only">, ${esc(t.file)}</span></th>
+        <td class="size">${size}</td>
+        <td><a href="/api/download?path=${encodeURIComponent(item.path)}" download="${name}" aria-label="${esc(localize('downloadFile', { name: item.name }))}">${esc(t.download)}</a></td>
+      </tr>`;
+    }
+  }
+  container.innerHTML = html + '</tbody></table>';
+}
+
+function goTo(path) {
+  const h = pathToHash(path);
+  if (location.hash === h || (!location.hash && !path)) loadFiles(path, true);
+  else location.hash = h;
+}
+
+window.addEventListener('hashchange', () => loadFiles(hashToPath(), true));
+$('parent-btn').addEventListener('click', () => goTo(parentOf(currentPath)));
+$('download-folder-btn').addEventListener('click', () => {
+  window.location.href = `/api/download-zip?path=${encodeURIComponent(currentPath)}`;
+});
+document.addEventListener('keydown', e => {
+  const tag = (e.target && e.target.tagName) || '';
+  if (e.key === 'Escape' && currentPath && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+    e.preventDefault();
+    goTo(parentOf(currentPath));
+  }
+});
+
+// --- Upload: negotiate, then stream each file's raw bytes (same protocol as iOS). ---
+$('upload-files-btn').addEventListener('click', () => $('file-upload').click());
+$('upload-folder-btn').addEventListener('click', () => $('folder-upload').click());
+$('file-upload').addEventListener('change', () => uploadFiles(false));
+$('folder-upload').addEventListener('change', () => uploadFiles(true));
+
+function uploadFileWithProgress(url, file, onProgress) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', url);
+    xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+    xhr.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded, e.total); };
+    xhr.onload = () => (xhr.status >= 200 && xhr.status < 300) ? resolve(xhr.status)
+      : reject(new Error('HTTP ' + xhr.status));
+    xhr.onerror = () => reject(new Error('Network error'));
+    xhr.send(file);
+  });
+}
+
+function setStatus(text, kind) {
+  const s = $('upload-status');
+  s.className = 'status-message' + (text ? ' status-' + kind : '');
+  s.textContent = text;
+}
+
+async function uploadFiles(isFolder) {
+  const fileInput = $(isFolder ? 'folder-upload' : 'file-upload');
+  if (!fileInput.files || fileInput.files.length === 0) return;
+  const mode = document.querySelector('input[name="upload-mode"]:checked').value;
+  const filesBtn = $('upload-files-btn'), folderBtn = $('upload-folder-btn');
+  const box = $('upload-progress-box'), bar = $('upload-progress'), details = $('progress-details');
+  $('upload-alert').innerHTML = '';
+  filesBtn.disabled = folderBtn.disabled = true;
+
+  const uploadRoot = currentPath;
+  let checkPath = uploadRoot;
+  if (isFolder) {
+    const top = fileInput.files[0].webkitRelativePath.split('/')[0];
+    checkPath = uploadRoot ? uploadRoot + '/' + top : top;
+  }
+  const fileList = [], fileMap = new Map();
+  for (const file of fileInput.files) {
+    let p = file.webkitRelativePath || file.name;
+    if (isFolder) p = p.split('/').slice(1).join('/');
+    fileList.push({ path: p, size: file.size, lastModified: file.lastModified });
+    fileMap.set(p, file);
+  }
+
+  setStatus(t.negotiating, 'info');
+  const errors = [];
+  let uploaded = 0, deleted = 0, skipped = 0;
+  try {
+    const resp = await fetch('/api/upload/negotiate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rootPath: checkPath, mode, files: fileList, isFolder })
+    });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const negotiation = await resp.json();
+    deleted = (negotiation.deleted || []).length;
+    const toUpload = negotiation.upload || [];
+    skipped = fileList.length - toUpload.length;
+
+    if (toUpload.length) box.hidden = false;
+    for (let i = 0; i < toUpload.length; i++) {
+      const path = toUpload[i];
+      const file = fileMap.get(path);
+      if (!file) continue;
+      const dest = checkPath ? checkPath + '/' + path : path;
+      const url = `/api/upload-stream?path=${encodeURIComponent(dest)}&mode=${mode}&lastModified=${file.lastModified}`;
+      const label = localize('uploadingProgress', { current: i + 1, total: toUpload.length, filename: file.name });
+      setStatus(label, 'info');            // announced once per file
+      bar.setAttribute('aria-label', label);
+      const onProgress = (loaded, total) => {
+        const percent = total ? Math.round(loaded / total * 100) : 100;
+        bar.max = total || 1; bar.value = loaded;
+        details.textContent = localize('progressDetail', { percent, uploaded: formatSize(loaded), totalSize: formatSize(total) });
+      };
+      onProgress(0, file.size);
+      try { await uploadFileWithProgress(url, file, onProgress); uploaded++; }
+      catch (e) { errors.push(`${file.name}: ${e.message}`); }
+    }
+
+    if (errors.length) {
+      setStatus('', 'info');
+      $('upload-alert').innerHTML = `<div class="status-message status-error">${esc(t.uploadErrors)}<ul>${errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`;
+    } else {
+      let msg;
+      if (uploaded === 0 && deleted === 0 && skipped > 0) msg = localize('uploadSkippedAll', { skipped });
+      else if (uploaded === 0 && skipped > 0 && deleted > 0) msg = localize('syncNoChanges', { deleted });
+      else if (deleted > 0) msg = localize('uploadWithDeleted', { count: uploaded, skipped, deleted });
+      else if (skipped > 0) msg = localize('uploadSuccessWithSkipped', { count: uploaded, skipped });
+      else msg = localize('uploadSuccess', { count: uploaded });
+      setStatus(msg, 'success');
+    }
+    if (currentPath === uploadRoot) loadFiles(currentPath, false);
+  } catch (error) {
+    setStatus('', 'info');
+    $('upload-alert').innerHTML = `<div class="status-message status-error">${esc(localize('uploadFailed', { error: error.message }))}</div>`;
+  } finally {
+    box.hidden = true;
+    fileInput.value = '';
+    filesBtn.disabled = folderBtn.disabled = false;
+  }
+}
+
+applyTranslations();
+loadFiles(hashToPath(), false);
+</script>
+</body>
+</html>

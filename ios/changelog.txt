@@ -1,0 +1,6 @@
+Novedades de Ecobox 4.1:
+
+• La reproducción responde ahora correctamente a las interrupciones: tras una llamada, Siri o una alarma, el audio se reanuda solo cuando corresponde, y el botón de reproducir/pausar muestra siempre el estado real, sin tener que pulsar pausa y luego reproducir.
+• Al desconectar los auriculares, los AirPods, un dispositivo Bluetooth o CarPlay, la reproducción se pausa en lugar de seguir sonando por el altavoz.
+• Estas mejoras se aplican a los archivos locales, la biblioteca remota, la radio, la reproducción con efectos y la lectura de libros.
+• Con los efectos activados, la posición de escucha se conserva tras una interrupción o un cambio de salida de audio.

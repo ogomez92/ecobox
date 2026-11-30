@@ -1,0 +1,17 @@
+# pnpm 11.4+ gates native build scripts behind an explicit allow-list and exits 1
+# (ERR_PNPM_IGNORED_BUILDS) on any install/run until each is decided. These are
+# trusted and MUST build, so they're set true here:
+#   better-sqlite3 — native SQLite binding (node-gyp)
+#   esbuild        — platform bundler binary
+#   msedge-tts     — Edge read-aloud TTS postinstall
+# Keep them true after a pnpm bump — if pnpm rewrites these to "set this to true
+# or false", just set them back.
+allowBuilds:
+  better-sqlite3: true
+  esbuild: true
+  msedge-tts: true
+
+onlyBuiltDependencies:
+  - better-sqlite3
+  - esbuild
+  - msedge-tts

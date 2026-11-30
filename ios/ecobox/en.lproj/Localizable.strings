@@ -1,0 +1,474 @@
+/* English translations for Spanish base strings */
+"Añadir Contenido" = "Add Content";
+"Selecciona el origen del contenido" = "Select content source";
+"Desde Archivos" = "From Files";
+"Crear Carpeta" = "Create Folder";
+"Cancelar" = "Cancel";
+"Añadir radio a esta carpeta" = "Add radio to this folder";
+"Añadir radio" = "Add Radio";
+"URL de la radio" = "Radio URL";
+"Nombre del archivo" = "File name";
+"Radio creada" = "Radio created";
+"No se pudo crear el archivo" = "Failed to create file";
+"Error: Introduce una URL válida" = "Error: Enter a valid URL";
+"Error: Nombre inválido" = "Error: Invalid name";
+"Error: Ya existe un archivo con ese nombre" = "Error: A file with that name already exists";
+"Introduce la URL del stream y un nombre de archivo. Opcionalmente, añade Usuario y Contraseña para autenticación HTTP básica. Se creará un archivo .radio que podrás abrir para reproducir la emisora." = "Enter the stream URL and a file name. Optionally provide Username and Password for Basic HTTP authentication. A .radio file will be created that you can open to play the station.";
+"Radio por Internet" = "Internet Stream";
+"Usuario" = "Username";
+"Contraseña" = "Password";
+
+"No se puede abrir este archivo" = "Cannot open this file";
+"Abrir marcadores" = "Open bookmarks";
+"Pausar" = "Pause";
+"Reproducir" = "Play";
+"Añadir marcador" = "Add bookmark";
+"Marcadores" = "Bookmarks";
+"Hecho" = "Done";
+"Intervalo de salto" = "Seek interval";
+
+"Has alcanzado el inicio" = "Reached start";
+"Has alcanzado el final" = "Reached end";
+
+"Espacio usado" = "Used space";
+" 🟥 %.1f GB usado" = " 🟥 %.1f GB used";
+"Carpeta" = "Folder";
+"no reproducido" = "not yet played";
+"posición actual" = "current position";
+
+"Retroceder" = "Rewind";
+"Avanzar" = "Forward";
+"segundos" = "seconds";
+"minutos" = "minutes";
+
+/* New English translations for previous English literals converted to Spanish base */
+"No se puede cargar" = "Unable to load";
+"¿Eliminar elemento?" = "Delete item?";
+"Eliminar" = "Delete";
+"Importando…" = "Importing…";
+"Importación en curso" = "Import in progress";
+"Error de importación" = "Import error";
+"Vista previa próximamente" = "Preview coming soon";
+"Marcador de archivo para %@" = "Open file placeholder for %@";
+"Nueva carpeta" = "New Folder";
+"Nombre de la carpeta" = "Folder name";
+"Crear" = "Create";
+"Creado: %@" = "Created: %@";
+"Carpeta creada" = "Folder created";
+"Error: %@" = "Error: %@";
+"No se pudo crear la carpeta" = "Failed to create folder";
+"Los archivos que importes desde la vista Compartir se pueden colocar en esta carpeta para reflejar tu organización." = "Files you import via the Share view can be placed into this folder to mirror your organization.";
+"Contenido no compatible o no disponible." = "Unsupported or unavailable media.";
+
+/* Custom VoiceOver rotor name */
+"Búsqueda de audio" = "Audio seek";
+
+/* Missing keys added */
+" 🟥 %.1f GB usado   🟩 %.1f GB libre" = " 🟥 %.1f GB used   🟩 %.1f GB free";
+"Auditorio mediano" = "Medium Hall";
+"Borrar todos" = "Clear All";
+"El compresor reduce el rango dinámico: baja el volumen de los pasajes más fuertes para que todo suene más uniforme. Umbral: nivel (dB) a partir del cual empieza a comprimir. Headroom: margen por encima del umbral antes de aplicar una compresión intensa (más alto preserva transitorios). Ataque: qué tan rápido actúa (más corto = reacción más rápida). Relajación: cuánto tarda en dejar de comprimir. Recomendado: Umbral −18 dB, Headroom 6 dB, Ataque 10 ms, Relajación 100 ms." = "The compressor reduces dynamic range: it lowers the volume of the loudest passages so everything sounds more even. Threshold: level (dB) where compression starts. Headroom: margin above the threshold before heavy compression (higher preserves transients). Attack: how fast it responds (shorter = quicker reaction). Release: how long it takes to stop compressing. Recommended: Threshold −18 dB, Headroom 6 dB, Attack 10 ms, Release 100 ms.";
+"El corte bajo (pasa-altos) elimina ruidos y retumbes por debajo de una frecuencia. Recomendado entre 60–100 Hz para voz/habla. Actívalo si notas ruido de fondo grave o vibraciones." = "The low-cut (high-pass) removes rumble and low-end noise below a set frequency. Recommended between 60–100 Hz for voice/speech. Enable it if you hear low background noise or vibrations.";
+"El ecualizador ajusta el balance de frecuencias. Usa estantes bajos/altos para reforzar graves o agudos y bandas paramétricas para modelar zonas específicas (p. ej., 1–3 kHz para voces). Ajusta ‘Ganancia’ en dB: positivo aumenta, negativo reduce. Mantén cambios sutiles (±2–4 dB) para resultados naturales." = "The equalizer shapes the frequency balance. Use low/high shelves to boost bass or treble and parametric bands to sculpt specific areas (e.g., 1–3 kHz for voice). Adjust Gain in dB: positive boosts, negative cuts. Keep changes subtle (±2–4 dB) for natural results.";
+"Eliminar marcador" = "Delete bookmark";
+"Espacio libre" = "Free space";
+"La reverberación añade sensación de espacio sin distraer. Usa preajustes sutiles (Sala pequeña, Sala mediana, Placa) y mantén la mezcla entre 10–30% para escucha agradable. Evita valores altos en voz/podcast." = "Reverb adds a sense of space without distraction. Use subtle presets (Small Room, Medium Room, Plate) and keep the mix between 10–30% for comfortable listening. Avoid high values for voice/podcasts.";
+"Marcador guardado en %@" = "Bookmark saved at %@";
+"Personalizado" = "Custom";
+"Placa" = "Plate";
+"Restablecer a 1x" = "Reset to 1x";
+"Sala grande" = "Large Room";
+"Sala mediana" = "Medium Room";
+"Sala pequeña" = "Small Room";
+"tiempo restante" = "remaining time";
+"Toque para alternar entre tiempo restante y posición actual" = "Tap to toggle between remaining time and current position";
+
+/* New UI labels added */
+"Configurar Efectos" = "Configure Effects";
+"Volumen" = "Volume";
+"Ajustar el volumen relativo del archivo" = "Adjust the file's relative volume";
+"Mantener pulsado para restablecer velocidad" = "Long-press to reset speed";
+
+/* Effects Settings View */
+"General" = "General";
+"Efectos" = "Effects";
+"Ecualizador" = "Equalizer";
+"Activar EQ" = "Enable EQ";
+"Preajuste" = "Preset";
+"Filtro de corte bajo" = "Low-cut filter";
+"Activar corte bajo" = "Enable low-cut";
+"Frecuencia" = "Frequency";
+"Compresor" = "Compressor";
+"El compresor no está disponible en este dispositivo." = "Compressor is not available on this device.";
+"Activar compresor" = "Enable compressor";
+"Umbral" = "Threshold";
+"Headroom" = "Headroom";
+"Relación" = "Ratio";
+"Ataque" = "Attack";
+"Relajación" = "Release";
+"Reverberación" = "Reverb";
+"Activar reverb" = "Enable reverb";
+"Mezcla" = "Mix";
+"Restablecer" = "Reset";
+"Compresor no disponible" = "Compressor not available";
+"Aceptar" = "OK";
+"Este dispositivo o versión del sistema no incluye el módulo de compresión." = "This device or OS version does not include the compression module.";
+"Corte bajo" = "Low-cut";
+
+/* EQ band labels */
+"Baja (estante)" = "Low (shelf)";
+"Alta (estante)" = "High (shelf)";
+"Paramétrica" = "Parametric";
+"Corte alto" = "High-pass";
+
+/* Transcription flow */
+"Transcribir" = "Transcribe";
+"Idioma" = "Language";
+"En el dispositivo" = "On device";
+"Requiere red" = "Requires network";
+"Transcribiendo…" = "Transcribing…";
+"¿Reemplazar transcripción existente?" = "Replace existing transcription?";
+"Reemplazar" = "Replace";
+"Ya existe un archivo .transcript para este audio. ¿Quieres volver a transcribir y sobrescribirlo?" = "A .transcript file already exists for this audio. Do you want to transcribe again and overwrite it?";
+"Error de transcripción" = "Transcription error";
+"No hay idiomas disponibles para transcripción." = "No languages are available for transcription.";
+"Cargando…" = "Loading…";
+
+/* Settings */
+"Configuración" = "Settings";
+"Transcripción" = "Transcription";
+"Mostrar transcripción si está disponible" = "Show transcription when available";
+"Audio" = "Audio";
+"Usar Efectos de Sonido" = "Use Audio Effects";
+"El volumen y la velocidad no se consideran efectos de sonido. Efectos como el compresor y el ecualizador se pueden configurar durante la reproducción." = "Volume and speed are not considered sound effects. Effects like the compressor and equalizer can be configured during playback.";
+
+/* Chapters */
+"Capítulos" = "Chapters";
+"Abrir capítulos" = "Open chapters";
+
+// Go to time
+"Ir a tiempo" = "Go to time";
+"Horas" = "Hours";
+"Minutos" = "Minutes";
+"Segundos" = "Seconds";
+"Ir" = "Go";
+"Pon cualquier tiempo (hora 1, minuto 25, segundo 30). Omitir hora, minuto o segundo se considera 0." = "Enter any time (hour 1, minute 25, second 30). Omitting hour, minute, or second counts as 0.";
+"Lista de capítulos disponibles para saltar" = "List of available chapters to jump";
+"Capítulo" = "Chapter";
+"Transcripción: %@" = "Transcription: %@";
+
+/* Radio HTTP Basic Auth overlay */
+"Autenticación requerida" = "Authentication required";
+"La emisora en %@ requiere usuario y contraseña." = "The station at %@ requires a username and password.";
+"Conectar" = "Connect";
+"Introduce usuario y contraseña" = "Enter username and password";
+"Usuario o contraseña incorrectos" = "Incorrect username or password";
+"No se puede conectar. Revisa la URL o la red." = "Cannot connect. Check the URL or network.";
+
+/* Settings: Internet Radio */
+"Reproducción de Radio por Internet" = "Internet Radio";
+"Guardar la Posición al reanudar" = "Save Position on Resume";
+"Guardar la posición en radio por Internet aumentará la demora de reproducción; para archivos estáticos alojados online puede ser preferible mantenerlo activado." = "Saving position on Internet radio increases playback delay; for static online files you may prefer to keep this on.";
+"Si está desactivado, al reanudar se vuelve a conectar al directo (comportamiento predeterminado)." = "If off, resuming reconnects to the live stream (default).";
+"Cerrar" = "Close";
+
+/* Chaptered folders / audiobooks */
+"Libro por capítulos" = "Chaptered Book";
+"Convertir a capítulos" = "Convert to Chapters";
+"Quitar capítulos" = "Remove Chapters";
+"Capítulo anterior" = "Previous Chapter";
+"Capítulo siguiente" = "Next Chapter";
+"No se encontraron archivos de audio en la carpeta" = "No audio files found in folder";
+"La URL no es una carpeta" = "The URL is not a folder";
+
+/* New strings to be localized */
+"Menú" = "Menu";
+"Ecobox" = "EchoBox player";
+"Preparando…" = "Preparing…";
+"¿Seguro que quieres eliminar %@? Esta aplicación no tiene papelera." = "Are you sure you want to delete %@? This app has no trash.";
+"OK" = "OK";
+"Cancelando…" = "Canceling…";
+"Velocidad" = "Speed";
+"Archivo actual: %@" = "Current file: %@";
+"%d%% de %@" = "%d%% of %@";
+"Crear marcador al pausar" = "Create bookmark on pause";
+
+/* Search and Sort functionality */
+"Sin resultados" = "No results";
+"No se encontraron archivos que coincidan con tu búsqueda" = "No files found matching your search";
+"Buscar archivos..." = "Search files...";
+"Ordenar por:" = "Sort by:";
+"Name A-Z" = "Name A-Z";
+"Duration" = "Duration";
+"Recently Played" = "Recently Played";
+"Limpiar búsqueda" = "Clear search";
+
+/* Web Server */
+"Servidor Web" = "Web Server";
+"Iniciar Servidor Web" = "Start Web Server";
+"Detener Servidor Web" = "Stop Web Server";
+"Servidor iniciado en:" = "Server started at:";
+"Servidor disponible en:" = "Server available at:";
+"Direcciones disponibles" = "Available Addresses";
+"Red local" = "Local network";
+"Toca para copiar la URL" = "Tap to copy URL";
+"URL copiada al portapapeles" = "URL copied to clipboard";
+"Abre esta URL en tu navegador para subir y descargar archivos multimedia." = "Open this URL in your browser to upload and download media files.";
+"El servidor se detendrá automáticamente cuando cierres esta pantalla." = "The server will stop automatically when you close this screen.";
+"Acceso remoto" = "Remote Access";
+"Accede de forma segura desde cualquier lugar" = "Access securely from anywhere";
+"Instala Tailscale para acceder a tu servidor desde cualquier dispositivo de forma segura, sin necesidad de estar en la misma red." = "Install Tailscale to access your server from any device securely, without being on the same network.";
+"Descargar Tailscale" = "Download Tailscale";
+"Tailscale activo" = "Tailscale active";
+"Inicia el servidor web para subir y descargar archivos multimedia desde tu navegador." = "Start the web server to upload and download media files from your browser.";
+
+/* Time-related strings */
+"hace %d segundos" = "%d seconds ago";
+"hace %d minutos" = "%d minutes ago";
+"hace %d horas" = "%d hours ago";
+"hace %d días" = "%d days ago";
+"hace 1 segundo" = "1 second ago";
+"hace 1 minuto" = "1 minute ago";
+"hace 1 hora" = "1 hour ago";
+"hace 1 día" = "1 day ago";
+"ahora mismo" = "just now";
+
+/* Time format strings for player */
+"0 segundos" = "0 seconds";
+"1 segundo" = "1 second";
+"%d segundos" = "%d seconds";
+"%d horas, %02d minutos %02d segundos" = "%d hours, %02d minutes %02d seconds";
+"%d minutos %02d segundos" = "%d minutes %02d seconds";
+
+/* EQ presets */
+"Plano" = "Flat";
+"Realzar diálogos" = "Enhance Dialog";
+"Aumentar graves" = "Bass Boost";
+"Aumentar agudos" = "Treble Boost";
+
+/* Seek options - file/chapter mode */
+"Archivo" = "File";
+"Archivo anterior" = "Previous File";
+"Archivo siguiente" = "Next File";
+"Archivo/Capítulo" = "File/Chapter";
+"Ajustar el intervalo de salto" = "Adjust seek interval";
+
+/* Remote control settings */
+"Control remoto" = "Remote Control";
+"Salto con botones remotos" = "Remote button seek";
+"Intervalo de salto cuando usas los botones de avance/retroceso del control remoto, auriculares o pantalla de bloqueo. 'Archivo/Capítulo' salta al siguiente o anterior archivo o capítulo." = "Seek interval when using forward/backward buttons on remote control, headphones, or lock screen. 'File/Chapter' skips to the next or previous file or chapter.";
+
+/* Sleep Timer */
+"Temporizador de sueño" = "Sleep timer";
+"Desactivar temporizador" = "Disable timer";
+"Abrir menú de temporizador de sueño" = "Open sleep timer menu";
+"%d seg" = "%d sec";
+"%d min" = "%d min";
+"%d hora" = "%d hour";
+"%d minutos %d segundos" = "%d minutes %d seconds";
+"%d minutos" = "%d minutes";
+"Temporizador de sueño configurado a %@" = "Sleep timer set to %@";
+"Temporizador de sueño desactivado" = "Sleep timer off";
+"Temporizador de sueño activado, %@" = "Sleep timer enabled, %@";
+"Toca para desactivar el temporizador" = "Tap to disable timer";
+
+/* Remote Library v1 — English */
+"Servidor remoto" = "Remote server";
+"Cambiar a la biblioteca de un servidor remoto Ecobox" = "Switch to a remote Ecobox server library";
+"Servidor remoto no configurado" = "Remote server not configured";
+"No has configurado un servidor remoto Ecobox. Configúralo para navegar y reproducir archivos desde otro dispositivo." = "You haven't set up a remote Ecobox server. Set one up to browse and play files from another device.";
+"Configurar" = "Set up";
+"Biblioteca local" = "Local library";
+"Volver a la biblioteca local" = "Back to local library";
+"Conectar al servidor" = "Connect to server";
+"URL del servidor" = "Server URL";
+"Probar conexión" = "Test connection";
+"Conexión correcta" = "Connection successful";
+"Credenciales incorrectas" = "Invalid credentials";
+"No se puede conectar al servidor" = "Cannot reach server";
+"URL inválida" = "Invalid URL";
+"Cerrar sesión" = "Sign out";
+"Servidores anteriores" = "Previous servers";
+"Conecta con la contraseña guardada" = "Connects with the saved password";
+"Editar servidor" = "Edit server";
+"Usuario (opcional)" = "Username (optional)";
+"Contraseña (opcional)" = "Password (optional)";
+"Más acciones" = "More actions";
+"No disponible para biblioteca remota" = "Not available for remote library";
+"Carpeta protegida" = "Protected folder";
+"Sin archivos" = "No files";
+"No encontrado" = "Not found";
+"Acceso denegado" = "Access denied";
+"Respuesta inesperada del servidor (%d)" = "Unexpected server response (%d)";
+"Operación no disponible para biblioteca remota" = "Operation not available for remote library";
+"Desbloquear contenido protegido" = "Unlock protected content";
+"Bloquear contenido protegido" = "Lock protected content";
+"Desbloquear" = "Unlock";
+"Clave de desbloqueo" = "Unlock key";
+"La clave se olvida al cerrar la app." = "The key is forgotten when the app closes.";
+"Clave incorrecta" = "Wrong key";
+"Toca para desbloquear" = "Tap to unlock";
+"protegida" = "protected";
+"Crea tu propio servidor en github.com/ogomez92/ecobox-web" = "Run your own server: github.com/ogomez92/ecobox-web";
+"Abre el repositorio en el navegador" = "Opens the repository in your browser";
+
+"Descargar al dispositivo" = "Download to device";
+"Descargando…" = "Downloading…";
+"Error de descarga" = "Download error";
+/* Book reading (TTS) */
+"Buscar en el libro" = "Find in book";
+"%d resultados" = "%d results";
+"Frase anterior" = "Previous sentence";
+"Frase siguiente" = "Next sentence";
+"Frase %d de %d" = "Sentence %d of %d";
+"Voz" = "Voice";
+"Progreso" = "Progress";
+"Libro" = "Book";
+"%@ · %d%%" = "%@ · %d%%";
+"Convirtiendo…" = "Converting…";
+"Libro sin convertir" = "Unconverted book";
+"Convertir a libro" = "Convert to book";
+"Convertir" = "Convert";
+"Conversión incompleta" = "Incomplete conversion";
+"Idioma del libro" = "Book language";
+"Detectar automáticamente" = "Detect automatically";
+"Se usa para la voz y, en los PDF escaneados, para el reconocimiento de texto (OCR)." = "Used for the voice and, on scanned PDFs, for text recognition (OCR).";
+"Libro listo: %@" = "Book ready: %@";
+"No se pudo convertir %@" = "Couldn’t convert %@";
+"No se pudo convertir el libro" = "Couldn’t convert the book";
+"Conversión incompleta; original conservado" = "Incomplete conversion; original kept";
+"No se pudo cargar el libro" = "Couldn’t load the book";
+"Esta es la voz seleccionada." = "This is the selected voice.";
+/* Book reading — voice selector & bookmarks */
+"Seleccionar voz" = "Select voice";
+"Escuchar" = "Preview";
+"Seleccionada" = "Selected";
+"Mejorada" = "Enhanced";
+"Premium" = "Premium";
+"Frase" = "Sentence";
+"Párrafo" = "Paragraph";
+"Quitar marcador" = "Remove bookmark";
+"Sin marcadores" = "No bookmarks";
+"Añade un marcador desde el lector" = "Add a bookmark from the reader";
+"Frase %d" = "Sentence %d";
+"Marcador añadido" = "Bookmark added";
+"Marcador eliminado" = "Bookmark removed";
+
+/* Recording, iCloud backup & misc (added) */
+"Acciones" = "Actions";
+"Ajustar la velocidad de reproducción" = "Adjust playback speed";
+"Anunciar transcripción con voz" = "Announce transcription with voice";
+"Aún no se ha creado ninguna copia de seguridad." = "No backup has been created yet.";
+"Calculando hash…" = "Calculating hash…";
+"Comienza a grabar audio estéreo. Toque dos veces con dos dedos (magic tap) para detener." = "Starts recording stereo audio. Double-tap with two fingers (magic tap) to stop.";
+"Comienza a grabar audio mono. Toque dos veces con dos dedos (magic tap) para detener." = "Starts recording mono audio. Double-tap with two fingers (magic tap) to stop.";
+"Conectando con iCloud…" = "Connecting to iCloud…";
+"Copia completada. %d archivos nuevos, %d ya estaban al día." = "Backup complete. %d new files, %d already up to date.";
+"Copia completada. %d archivos nuevos, %d ya estaban al día. iCloud está sincronizando %d archivos en segundo plano." = "Backup complete. %d new files, %d already up to date. iCloud is syncing %d files in the background.";
+"Copia de seguridad" = "Backup";
+"Copia de seguridad eliminada de iCloud." = "Backup deleted from iCloud.";
+"Crear copia de seguridad" = "Create backup";
+"Descargando" = "Downloading";
+"Duración" = "Duration";
+"Efectos de Sonido" = "Sound Effects";
+"Eliminando copia de seguridad…" = "Deleting backup…";
+"Eliminar copia de iCloud" = "Delete iCloud backup";
+"Eliminar de iCloud" = "Delete from iCloud";
+"Error de grabación" = "Recording error";
+"Espera a que termine la operación actual." = "Wait for the current operation to finish.";
+"Grabando" = "Recording";
+"Grabando audio" = "Recording audio";
+"Grabando en estéreo" = "Recording in stereo";
+"Grabar" = "Record";
+"Grabar en estéreo" = "Record in stereo";
+"Guardando progreso de escucha…" = "Saving listening progress…";
+"Guardando índice…" = "Saving index…";
+"Información" = "Information";
+"La copia de seguridad no contiene archivos." = "The backup contains no files.";
+"La descarga desde iCloud está tardando demasiado. Comprueba tu conexión a internet e inténtalo de nuevo." = "The download from iCloud is taking too long. Check your internet connection and try again.";
+"La transcripción siempre se envía a la pantalla braille. Activa esta opción para que VoiceOver también la lea en voz alta." = "The transcription is always sent to the braille display. Enable this option so VoiceOver also reads it aloud.";
+"Micrófono no disponible" = "Microphone unavailable";
+"No hay ninguna copia de seguridad en iCloud. Crea una primero desde otro dispositivo o desde esta misma app." = "There is no backup in iCloud. Create one first from another device or from this app.";
+"No se encontraron archivos de audio." = "No audio files found.";
+"No se encontró el archivo «%@» en iCloud. Es posible que la copia de seguridad esté incompleta." = "The file “%@” was not found in iCloud. The backup may be incomplete.";
+"No se pudo acceder a los datos de la app. Cierra y vuelve a abrir la app e inténtalo de nuevo." = "Could not access the app’s data. Close and reopen the app, then try again.";
+"No se pudo iniciar la grabación." = "Could not start recording.";
+"No se puede conectar con iCloud. Comprueba que has iniciado sesión en Ajustes > iCloud y que tienes conexión a internet." = "Can’t connect to iCloud. Make sure you’re signed in under Settings > iCloud and have an internet connection.";
+"Permite el acceso al micrófono en Ajustes para grabar audio." = "Allow microphone access in Settings to record audio.";
+"Restauración completada. %d archivos recuperados, %d ya estaban al día." = "Restore complete. %d files recovered, %d already up to date.";
+"Restaurando" = "Restoring";
+"Restaurando progreso de escucha…" = "Restoring listening progress…";
+"Restaurar" = "Restore";
+"Restaurar copia de seguridad" = "Restore backup";
+"Saltar a este capítulo" = "Skip to this chapter";
+"Se copiarán todos tus archivos de audio y tu progreso de escucha a iCloud. Los archivos que ya estén respaldados no se volverán a subir." = "All your audio files and listening progress will be copied to iCloud. Files that are already backed up won’t be uploaded again.";
+"Se descargarán los archivos de audio y el progreso de escucha desde iCloud. Los archivos que ya tengas no se duplicarán." = "Audio files and listening progress will be downloaded from iCloud. Files you already have won’t be duplicated.";
+"Se eliminará toda la copia de seguridad de iCloud. Tus archivos locales no se verán afectados. Esta acción no se puede deshacer." = "The entire iCloud backup will be deleted. Your local files won’t be affected. This action can’t be undone.";
+"Subiendo" = "Uploading";
+"Toca en cualquier lugar para detener" = "Tap anywhere to stop";
+"Toque dos veces con dos dedos (magic tap) o toque una vez para detener la grabación" = "Double-tap with two fingers (magic tap) or tap once to stop recording";
+"iCloud está sincronizando %d archivos…" = "iCloud is syncing %d files…";
+"Última copia de seguridad" = "Last backup";
+"🟥 %.1f GB   🟩 %.1f GB" = "🟥 %.1f GB   🟩 %.1f GB";
+
+/* iCloud backup explanations (added) */
+"Crea una copia de seguridad de tus archivos de audio y tu progreso de escucha en iCloud. Tus datos se almacenan de forma privada en tu cuenta de iCloud y solo tú puedes acceder a ellos. La información viaja directamente a los servidores de Apple y no pasa por ningún otro servidor." = "Back up your audio files and listening progress to iCloud. Your data is stored privately in your iCloud account and only you can access it. The information travels directly to Apple’s servers and doesn’t pass through any other server.";
+"La copia de seguridad incluye todos tus archivos de audio, posiciones de reproducción, marcadores y favoritos. Solo se suben los archivos nuevos o modificados, por lo que las copias siguientes son más rápidas. Puedes usar esta función para transferir tu biblioteca a otro dispositivo o recuperarla si reinstalas la app." = "The backup includes all your audio files, playback positions, bookmarks and favorites. Only new or changed files are uploaded, so subsequent backups are faster. You can use this feature to transfer your library to another device or recover it if you reinstall the app.";
+
+/* Export file action */
+"Exportar" = "Export";
+
+/* First-time tutorial tips */
+"Entendido" = "Got it";
+"Grabación de audio" = "Audio Recording";
+"Reproductor" = "Player";
+"Biblioteca remota" = "Remote Library";
+"La grabación empezará al cerrar este aviso. Para detenerla, toca una vez en cualquier lugar de la pantalla. Con VoiceOver, toca dos veces con dos dedos (magic tap) o toca dos veces sobre la pantalla." = "Recording will start when you close this notice. To stop it, tap once anywhere on the screen. With VoiceOver, double-tap with two fingers (magic tap) or double-tap the screen.";
+"Tu posición se guarda automáticamente y se retoma al volver a abrir el archivo. Con VoiceOver, desliza con tres dedos a la izquierda o a la derecha para retroceder o avanzar, y hacia arriba o abajo para cambiar el intervalo de salto. El botón de marcador guarda la posición actual y el temporizador de sueño detiene la reproducción automáticamente tras el tiempo que elijas." = "Your position is saved automatically and resumes when you reopen the file. With VoiceOver, swipe left or right with three fingers to skip back or forward, and up or down to change the seek interval. The bookmark button saves the current position and the sleep timer stops playback automatically after a time you choose.";
+"Estás explorando los archivos de tu servidor Ecobox. Se reproducen por streaming sin ocupar espacio en el dispositivo y tu posición de escucha se sincroniza con el servidor. Desde el menú contextual de un archivo puedes descargarlo al dispositivo, y con el botón de la esquina superior puedes desbloquear el contenido protegido." = "You are browsing the files on your Ecobox server. They stream without taking up space on the device and your listening position syncs with the server. From a file's context menu you can download it to the device, and the button in the top corner lets you unlock protected content.";
+"Los efectos (ecualizador, filtro de corte bajo, reverberación y compresor) se aplican a la reproducción de archivos locales; no afectan a la radio ni a los archivos remotos. Cada sección tiene un botón de información con más detalles. Puedes cambiar los efectos durante la reproducción: el audio continúa en la misma posición." = "Effects (equalizer, low-cut filter, reverb and compressor) apply to local file playback; they don't affect radio or remote files. Each section has an info button with more details. You can change effects during playback: the audio continues from the same position.";
+"La copia guarda tus archivos de audio, posiciones de reproducción, marcadores y favoritos de forma privada en tu iCloud. Solo se suben los archivos nuevos o modificados. Para pasar tu biblioteca a otro dispositivo, crea aquí una copia y restáurala en el otro dispositivo con la misma cuenta de iCloud." = "The backup stores your audio files, playback positions, bookmarks and favorites privately in your iCloud. Only new or changed files are uploaded. To move your library to another device, create a backup here and restore it on the other device with the same iCloud account.";
+"Puedes importar audio en formato MP3, M4A, M4B, WAV, AAC, FLAC, AIFF, CAF y ALAC, y libros en formato EPUB, DOCX, PDF y TXT, que Ecobox convierte y lee en voz alta. También puedes crear carpetas y emisoras de radio por Internet, enviar archivos a Ecobox desde otras apps con el menú de compartir, o copiarlos en la carpeta de Ecobox de la app Archivos." = "You can import audio in MP3, M4A, M4B, WAV, AAC, FLAC, AIFF, CAF and ALAC formats, and books in EPUB, DOCX, PDF and TXT formats, which Ecobox converts and reads aloud. You can also create folders and internet radio stations, send files to Ecobox from other apps using the share menu, or copy them into the Ecobox folder in the Files app.";
+"Al iniciar el servidor web podrás subir y descargar archivos desde el navegador de cualquier dispositivo de tu red local (o mediante Tailscale), abriendo la dirección que se muestra en pantalla. Mantén la app abierta mientras lo usas." = "When you start the web server you can upload and download files from a browser on any device on your local network (or via Tailscale) by opening the address shown on screen. Keep the app open while using it.";
+
+/* Book reading beta notice */
+"Lectura de libros (beta)" = "Book reading (beta)";
+"La conversión de libros a voz todavía está en fase beta. Si el contenido del libro no coincide con el original, por favor informa al desarrollador, Oriol Gómez." = "Converting books to speech is still in beta. If the content of the book does not match the original, please report it to the developer, Oriol Gómez.";
+
+/* Books settings */
+"Libros" = "Books";
+"Convertir libros automáticamente" = "Convert books automatically";
+"Si está activado, los archivos EPUB, DOCX y TXT se convierten en libros en cuanto aparecen en la biblioteca y el archivo original se elimina. Si está desactivado, toca un libro para convertirlo cuando quieras." = "When on, EPUB, DOCX and TXT files are converted into books as soon as they appear in the library and the original file is deleted. When off, tap a book to convert it whenever you want.";
+
+/* Recents, remote search, remote folders, rewind on pause */
+"Recientes" = "Recents";
+"Ver archivos abiertos recientemente" = "See recently opened files";
+"Archivo de audio" = "Audio file";
+"Libro DAISY" = "DAISY book";
+"Inicio" = "Home";
+"en %@" = "in %@";
+"Ya no está disponible" = "No longer available";
+"se abre %@" = "opens %@ instead";
+"se abre la carpeta de inicio" = "opens the home folder instead";
+"Nada reciente todavía" = "Nothing here yet";
+"Los archivos que reproduzcas o leas aparecerán aquí, los más recientes primero." = "Files you play or read appear here, most recent first.";
+"Quitar de recientes" = "Remove from recents";
+"Vaciar recientes" = "Clear recents";
+"¿Vaciar la lista de recientes?" = "Clear the recents list?";
+"Tus archivos y posiciones de reproducción no se tocan; solo se borra esta lista." = "Your files and playback positions are untouched; only this list is cleared.";
+"No se pudieron cargar los recientes" = "Could not load recents";
+"Reintentar" = "Retry";
+"Se creará en %@" = "Will be created in %@";
+"Ya existe una carpeta con ese nombre" = "A folder with that name already exists";
+"Nombre de carpeta no válido" = "Invalid folder name";
+"Proteger" = "Protect";
+"Desproteger" = "Unprotect";
+"Buscando en subcarpetas…" = "Searching subfolders…";
+"Mostrando los primeros %d de %d" = "Showing the first %d of %d";
+"Retroceder al pausar" = "Rewind on pause";
+"Desactivado" = "Off";
+"Al pausar, la reproducción retrocede este tiempo para que al reanudar escuches un poco de contexto." = "When you pause, playback rewinds by this much so resuming replays a little context.";
+"Retroceder al pausar un libro" = "Rewind on pause (books)";
+"1 frase" = "1 sentence";
+"1 párrafo" = "1 paragraph";
+"Al pausar un libro, la lectura retrocede una frase o al principio del párrafo para que al reanudar escuches un poco de contexto." = "When you pause a book, reading goes back one sentence or to the start of the paragraph, so you hear a little context when you resume.";

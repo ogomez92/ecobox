@@ -1,0 +1,463 @@
+/* Polish translations for Spanish base strings */
+"Añadir Contenido" = "Dodaj zawartość";
+"Selecciona el origen del contenido" = "Wybierz źródło zawartości";
+"Desde Archivos" = "Z plików";
+"Crear Carpeta" = "Utwórz folder";
+"Cancelar" = "Anuluj";
+"Añadir radio a esta carpeta" = "Dodaj radio do tego folderu";
+"Añadir radio" = "Dodaj radio";
+"URL de la radio" = "URL radia";
+"Nombre del archivo" = "Nazwa pliku";
+"Radio creada" = "Radio utworzone";
+"No se pudo crear el archivo" = "Nie udało się utworzyć pliku";
+"Error: Introduce una URL válida" = "Błąd: Wprowadź prawidłowy URL";
+"Error: Nombre inválido" = "Błąd: Nieprawidłowa nazwa";
+"Error: Ya existe un archivo con ese nombre" = "Błąd: Plik o tej nazwie już istnieje";
+"Introduce la URL del stream y un nombre de archivo. Opcionalmente, añade Usuario y Contraseña para autenticación HTTP básica. Se creará un archivo .radio que podrás abrir para reproducir la emisora." = "Wprowadź URL strumienia i nazwę pliku. Opcjonalnie podaj nazwę użytkownika i hasło do podstawowego uwierzytelniania HTTP. Zostanie utworzony plik .radio, który możesz otworzyć, aby odtwarzać stację.";
+"Radio por Internet" = "Radio internetowe";
+"Usuario" = "Użytkownik";
+"Contraseña" = "Hasło";
+
+"No se puede abrir este archivo" = "Nie można otworzyć tego pliku";
+"Abrir marcadores" = "Otwórz zakładki";
+"Pausar" = "Pauza";
+"Reproducir" = "Odtwórz";
+"Añadir marcador" = "Dodaj zakładkę";
+"Marcadores" = "Zakładki";
+"Hecho" = "Gotowe";
+"Intervalo de salto" = "Interwał przewijania";
+
+"Has alcanzado el inicio" = "Osiągnięto początek";
+"Has alcanzado el final" = "Osiągnięto koniec";
+
+"Espacio usado" = "Użyte miejsce";
+" 🟥 %.1f GB usado" = " 🟥 %.1f GB użyte";
+"Carpeta" = "Folder";
+"no reproducido" = "nie odtwarzane";
+"posición actual" = "bieżąca pozycja";
+
+"Retroceder" = "Cofnij";
+"Avanzar" = "Do przodu";
+"segundos" = "sekundy";
+"minutos" = "minuty";
+
+/* New Polish translations for previous English literals converted to Spanish base */
+"No se puede cargar" = "Nie można załadować";
+"¿Eliminar elemento?" = "Usunąć element?";
+"Eliminar" = "Usuń";
+"Importando…" = "Importowanie…";
+"Importación en curso" = "Trwa importowanie";
+"Error de importación" = "Błąd importu";
+"Vista previa próximamente" = "Podgląd wkrótce";
+"Marcador de archivo para %@" = "Znacznik pliku dla %@";
+"Nueva carpeta" = "Nowy folder";
+"Nombre de la carpeta" = "Nazwa folderu";
+"Crear" = "Utwórz";
+"Creado: %@" = "Utworzono: %@";
+"Carpeta creada" = "Folder utworzony";
+"Error: %@" = "Błąd: %@";
+"No se pudo crear la carpeta" = "Nie udało się utworzyć folderu";
+"Los archivos que importes desde la vista Compartir se pueden colocar en esta carpeta para reflejar tu organización." = "Pliki importowane przez widok Udostępniania mogą być umieszczone w tym folderze, aby odzwierciedlić Twoją organizację.";
+"Contenido no compatible o no disponible." = "Nieobsługiwane lub niedostępne media.";
+
+/* Custom VoiceOver rotor name */
+"Búsqueda de audio" = "Wyszukiwanie audio";
+
+/* Missing keys added */
+" 🟥 %.1f GB usado   🟩 %.1f GB libre" = " 🟥 %.1f GB użyte   🟩 %.1f GB wolne";
+"Auditorio mediano" = "Średnia sala";
+"Borrar todos" = "Wyczyść wszystko";
+"El compresor reduce el rango dinámico: baja el volumen de los pasajes más fuertes para que todo suene más uniforme. Umbral: nivel (dB) a partir del cual empieza a comprimir. Headroom: margen por encima del umbral antes de aplicar una compresión intensa (más alto preserva transitorios). Ataque: qué tan rápido actúa (más corto = reacción más rápida). Relajación: cuánto tarda en dejar de comprimir. Recomendado: Umbral −18 dB, Headroom 6 dB, Ataque 10 ms, Relajación 100 ms." = "Kompresor redukuje zakres dynamiczny: obniża głośność najgłośniejszych fragmentów, aby wszystko brzmiało bardziej równomiernie. Próg: poziom (dB), od którego zaczyna się kompresja. Headroom: margines powyżej progu przed intensywną kompresją (wyższy zachowuje transjenty). Atak: jak szybko reaguje (krótszy = szybsza reakcja). Zwolnienie: jak długo trwa zakończenie kompresji. Zalecane: Próg −18 dB, Headroom 6 dB, Atak 10 ms, Zwolnienie 100 ms.";
+"El corte bajo (pasa-altos) elimina ruidos y retumbes por debajo de una frecuencia. Recomendado entre 60–100 Hz para voz/habla. Actívalo si notas ruido de fondo grave o vibraciones." = "Filtr dolnozaporowy (górnoprzepustowy) usuwa szumy i dudnienia poniżej określonej częstotliwości. Zalecane 60–100 Hz dla głosu/mowy. Włącz go, jeśli słyszysz niski szum tła lub wibracje.";
+"El ecualizador ajusta el balance de frecuencias. Usa estantes bajos/altos para reforzar graves o agudos y bandas paramétricas para modelar zonas específicas (p. ej., 1–3 kHz para voces). Ajusta ‘Ganancia’ en dB: positivo aumenta, negativo reduce. Mantén cambios sutiles (±2–4 dB) para resultados naturales." = "Korektor dostosowuje balans częstotliwości. Użyj półek niskich/wysokich do wzmocnienia basów lub tonów wysokich oraz pasm parametrycznych do kształtowania określonych obszarów (np. 1–3 kHz dla głosu). Dostosuj wzmocnienie w dB: dodatnie zwiększa, ujemne zmniejsza. Zachowaj subtelne zmiany (±2–4 dB) dla naturalnych rezultatów.";
+"Eliminar marcador" = "Usuń zakładkę";
+"Espacio libre" = "Wolne miejsce";
+"La reverberación añade sensación de espacio sin distraer. Usa preajustes sutiles (Sala pequeña, Sala mediana, Placa) y mantén la mezcla entre 10–30% para escucha agradable. Evita valores altos en voz/podcast." = "Pogłos dodaje poczucie przestrzeni bez rozpraszania. Używaj subtelnych ustawień (Mały pokój, Średni pokój, Płyta) i utrzymuj miks między 10–30% dla komfortowego słuchania. Unikaj wysokich wartości dla głosu/podcastów.";
+"Marcador guardado en %@" = "Zakładka zapisana o %@";
+"Personalizado" = "Niestandardowy";
+"Placa" = "Płyta";
+"Restablecer a 1x" = "Resetuj do 1x";
+"Sala grande" = "Duża sala";
+"Sala mediana" = "Średnia sala";
+"Sala pequeña" = "Mała sala";
+"tiempo restante" = "pozostały czas";
+"Toque para alternar entre tiempo restante y posición actual" = "Dotknij, aby przełączyć między pozostałym czasem a bieżącą pozycją";
+
+/* New UI labels added */
+"Configurar Efectos" = "Konfiguruj efekty";
+"Volumen" = "Głośność";
+"Ajustar el volumen relativo del archivo" = "Dostosuj względną głośność pliku";
+"Mantener pulsado para restablecer velocidad" = "Przytrzymaj, aby zresetować prędkość";
+
+/* Effects Settings View */
+"General" = "Ogólne";
+"Efectos" = "Efekty";
+"Ecualizador" = "Korektor";
+"Activar EQ" = "Włącz EQ";
+"Preajuste" = "Ustawienie";
+"Filtro de corte bajo" = "Filtr dolnozaporowy";
+"Activar corte bajo" = "Włącz filtr dolnozaporowy";
+"Frecuencia" = "Częstotliwość";
+"Compresor" = "Kompresor";
+"El compresor no está disponible en este dispositivo." = "Kompresor nie jest dostępny na tym urządzeniu.";
+"Activar compresor" = "Włącz kompresor";
+"Umbral" = "Próg";
+"Headroom" = "Headroom";
+"Relación" = "Współczynnik";
+"Ataque" = "Atak";
+"Relajación" = "Zwolnienie";
+"Reverberación" = "Pogłos";
+"Activar reverb" = "Włącz pogłos";
+"Mezcla" = "Miks";
+"Restablecer" = "Resetuj";
+"Compresor no disponible" = "Kompresor niedostępny";
+"Aceptar" = "OK";
+"Este dispositivo o versión del sistema no incluye el módulo de compresión." = "To urządzenie lub wersja systemu nie zawiera modułu kompresji.";
+"Corte bajo" = "Filtr dolnozaporowy";
+
+/* EQ band labels */
+"Baja (estante)" = "Niskie (półka)";
+"Alta (estante)" = "Wysokie (półka)";
+"Paramétrica" = "Parametryczne";
+"Corte alto" = "Górnoprzepustowy";
+
+/* Transcription flow */
+"Transcribir" = "Transkrybuj";
+"Idioma" = "Język";
+"En el dispositivo" = "Na urządzeniu";
+"Requiere red" = "Wymaga sieci";
+"Transcribiendo…" = "Transkrybowanie…";
+"¿Reemplazar transcripción existente?" = "Zastąpić istniejącą transkrypcję?";
+"Reemplazar" = "Zastąp";
+"Ya existe un archivo .transcript para este audio. ¿Quieres volver a transcribir y sobrescribirlo?" = "Plik .transcript już istnieje dla tego audio. Czy chcesz ponownie transkrybować i nadpisać go?";
+"Error de transcripción" = "Błąd transkrypcji";
+"No hay idiomas disponibles para transcripción." = "Brak dostępnych języków do transkrypcji.";
+"Cargando…" = "Ładowanie…";
+
+/* Settings */
+"Configuración" = "Ustawienia";
+"Transcripción" = "Transkrypcja";
+"Mostrar transcripción si está disponible" = "Pokaż transkrypcję, jeśli jest dostępna";
+"Audio" = "Audio";
+"Usar Efectos de Sonido" = "Użyj efektów dźwiękowych";
+"El volumen y la velocidad no se consideran efectos de sonido. Efectos como el compresor y el ecualizador se pueden configurar durante la reproducción." = "Głośność i prędkość nie są uważane za efekty dźwiękowe. Efekty takie jak kompresor i korektor można skonfigurować podczas odtwarzania.";
+
+/* Chapters */
+"Capítulos" = "Rozdziały";
+"Abrir capítulos" = "Otwórz rozdziały";
+
+// Go to time
+"Ir a tiempo" = "Idź do czasu";
+"Horas" = "Godziny";
+"Minutos" = "Minuty";
+"Segundos" = "Sekundy";
+"Ir" = "Idź";
+"Pon cualquier tiempo (hora 1, minuto 25, segundo 30). Omitir hora, minuto o segundo se considera 0." = "Wprowadź dowolny czas (godzina 1, minuta 25, sekunda 30). Pominięcie godziny, minuty lub sekundy oznacza 0.";
+"Lista de capítulos disponibles para saltar" = "Lista dostępnych rozdziałów do przeskoczenia";
+"Capítulo" = "Rozdział";
+"Transcripción: %@" = "Transkrypcja: %@";
+
+/* Radio HTTP Basic Auth overlay */
+"Autenticación requerida" = "Wymagane uwierzytelnienie";
+"La emisora en %@ requiere usuario y contraseña." = "Stacja pod adresem %@ wymaga nazwy użytkownika i hasła.";
+"Conectar" = "Połącz";
+"Introduce usuario y contraseña" = "Wprowadź nazwę użytkownika i hasło";
+"Usuario o contraseña incorrectos" = "Nieprawidłowa nazwa użytkownika lub hasło";
+"No se puede conectar. Revisa la URL o la red." = "Nie można połączyć. Sprawdź URL lub sieć.";
+
+/* Settings: Internet Radio */
+"Reproducción de Radio por Internet" = "Radio internetowe";
+"Guardar la Posición al reanudar" = "Zapisz pozycję przy wznawianiu";
+"Guardar la posición en radio por Internet aumentará la demora de reproducción; para archivos estáticos alojados online puede ser preferible mantenerlo activado." = "Zapisywanie pozycji w radiu internetowym zwiększa opóźnienie odtwarzania; dla statycznych plików online może być lepiej to włączyć.";
+"Si está desactivado, al reanudar se vuelve a conectar al directo (comportamiento predeterminado)." = "Jeśli wyłączone, wznawianie ponownie łączy się ze strumieniem na żywo (domyślnie).";
+"Cerrar" = "Zamknij";
+
+/* Chaptered folders / audiobooks */
+"Libro por capítulos" = "Książka z rozdziałami";
+"Convertir a capítulos" = "Konwertuj na rozdziały";
+"Quitar capítulos" = "Usuń rozdziały";
+"Capítulo anterior" = "Poprzedni rozdział";
+"Capítulo siguiente" = "Następny rozdział";
+"No se encontraron archivos de audio en la carpeta" = "Nie znaleziono plików audio w folderze";
+"La URL no es una carpeta" = "URL nie jest folderem";
+
+/* New strings to be localized */
+"Menú" = "Menu";
+"Ecobox" = "EchoBox player";
+"Preparando…" = "Przygotowywanie…";
+"¿Seguro que quieres eliminar %@? Esta aplicación no tiene papelera." = "Czy na pewno chcesz usunąć %@? Ta aplikacja nie ma kosza.";
+"OK" = "OK";
+"Cancelando…" = "Anulowanie…";
+"Velocidad" = "Prędkość";
+"Archivo actual: %@" = "Bieżący plik: %@";
+"%d%% de %@" = "%d%% z %@";
+"Crear marcador al pausar" = "Utwórz zakładkę przy pauzie";
+
+/* Search and Sort functionality */
+"Sin resultados" = "Brak wyników";
+"No se encontraron archivos que coincidan con tu búsqueda" = "Nie znaleziono plików pasujących do wyszukiwania";
+"Buscar archivos..." = "Szukaj plików...";
+"Ordenar por:" = "Sortuj według:";
+"Name A-Z" = "Nazwa A-Z";
+"Duration" = "Czas trwania";
+"Recently Played" = "Ostatnio odtwarzane";
+"Limpiar búsqueda" = "Wyczyść wyszukiwanie";
+
+/* Web Server */
+"Servidor Web" = "Serwer WWW";
+"Iniciar Servidor Web" = "Uruchom serwer WWW";
+"Detener Servidor Web" = "Zatrzymaj serwer WWW";
+"Servidor iniciado en:" = "Serwer uruchomiony pod:";
+"Servidor disponible en:" = "Serwer dostępny pod:";
+"Direcciones disponibles" = "Dostępne adresy";
+"Red local" = "Sieć lokalna";
+"Toca para copiar la URL" = "Dotknij, aby skopiować URL";
+"URL copiada al portapapeles" = "URL skopiowany do schowka";
+"Abre esta URL en tu navegador para subir y descargar archivos multimedia." = "Otwórz ten URL w przeglądarce, aby przesyłać i pobierać pliki multimedialne.";
+"El servidor se detendrá automáticamente cuando cierres esta pantalla." = "Serwer zostanie automatycznie zatrzymany po zamknięciu tego ekranu.";
+"Acceso remoto" = "Zdalny dostęp";
+"Accede de forma segura desde cualquier lugar" = "Bezpieczny dostęp z dowolnego miejsca";
+"Instala Tailscale para acceder a tu servidor desde cualquier dispositivo de forma segura, sin necesidad de estar en la misma red." = "Zainstaluj Tailscale, aby bezpiecznie uzyskać dostęp do serwera z dowolnego urządzenia, bez konieczności bycia w tej samej sieci.";
+"Descargar Tailscale" = "Pobierz Tailscale";
+"Tailscale activo" = "Tailscale aktywny";
+"Inicia el servidor web para subir y descargar archivos multimedia desde tu navegador." = "Uruchom serwer WWW, aby przesyłać i pobierać pliki multimedialne z przeglądarki.";
+
+/* EQ presets */
+"Plano" = "Płaski";
+"Realzar diálogos" = "Wzmocnienie dialogu";
+"Aumentar graves" = "Wzmocnienie basów";
+"Aumentar agudos" = "Wzmocnienie wysokich tonów";
+
+/* Seek options - file/chapter mode */
+"Archivo" = "Plik";
+"Archivo anterior" = "Poprzedni plik";
+"Archivo siguiente" = "Następny plik";
+"Archivo/Capítulo" = "Plik/Rozdział";
+"Ajustar el intervalo de salto" = "Dostosuj interwał przewijania";
+
+/* Remote control settings */
+"Control remoto" = "Pilot zdalny";
+"Salto con botones remotos" = "Przewijanie z pilota";
+"Intervalo de salto cuando usas los botones de avance/retroceso del control remoto, auriculares o pantalla de bloqueo. 'Archivo/Capítulo' salta al siguiente o anterior archivo o capítulo." = "Interwał przewijania przy użyciu przycisków do przodu/do tyłu na pilocie, słuchawkach lub ekranie blokady. 'Plik/Rozdział' przeskakuje do następnego lub poprzedniego pliku lub rozdziału.";
+
+/* Sleep Timer */
+"Temporizador de sueño" = "Wyłącznik czasowy";
+"Desactivar temporizador" = "Wyłącz timer";
+"Abrir menú de temporizador de sueño" = "Otwórz menu wyłącznika czasowego";
+"%d seg" = "%d sek";
+"%d min" = "%d min";
+"%d hora" = "%d godz.";
+"%d minutos %d segundos" = "%d minut %d sekund";
+"%d minutos" = "%d minut";
+"%d segundos" = "%d sekund";
+"Temporizador de sueño configurado a %@" = "Wyłącznik czasowy ustawiony na %@";
+"Temporizador de sueño desactivado" = "Wyłącznik czasowy wyłączony";
+"Temporizador de sueño activado, %@" = "Wyłącznik czasowy włączony, %@";
+"Toca para desactivar el temporizador" = "Dotknij, aby wyłączyć";
+
+/* Remote Library v1 — Polish */
+"Servidor remoto" = "Serwer zdalny";
+"Cambiar a la biblioteca de un servidor remoto Ecobox" = "Przełącz na bibliotekę zdalnego serwera Ecobox";
+"Servidor remoto no configurado" = "Serwer zdalny nieskonfigurowany";
+"No has configurado un servidor remoto Ecobox. Configúralo para navegar y reproducir archivos desde otro dispositivo." = "Nie skonfigurowano zdalnego serwera Ecobox. Skonfiguruj go, aby przeglądać i odtwarzać pliki z innego urządzenia.";
+"Configurar" = "Skonfiguruj";
+"Biblioteca local" = "Biblioteka lokalna";
+"Volver a la biblioteca local" = "Powrót do biblioteki lokalnej";
+"Conectar al servidor" = "Połącz z serwerem";
+"URL del servidor" = "Adres URL serwera";
+"Probar conexión" = "Testuj połączenie";
+"Conexión correcta" = "Połączenie udane";
+"Credenciales incorrectas" = "Nieprawidłowe poświadczenia";
+"No se puede conectar al servidor" = "Nie można połączyć z serwerem";
+"URL inválida" = "Nieprawidłowy adres URL";
+"Cerrar sesión" = "Wyloguj się";
+"Servidores anteriores" = "Poprzednie serwery";
+"Conecta con la contraseña guardada" = "Łączy z zapisanym hasłem";
+"Editar servidor" = "Edytuj serwer";
+"Usuario (opcional)" = "Nazwa użytkownika (opcjonalnie)";
+"Contraseña (opcional)" = "Hasło (opcjonalnie)";
+"Más acciones" = "Więcej akcji";
+"No disponible para biblioteca remota" = "Niedostępne dla biblioteki zdalnej";
+"Carpeta protegida" = "Folder chroniony";
+"Sin archivos" = "Brak plików";
+"No encontrado" = "Nie znaleziono";
+"Acceso denegado" = "Odmowa dostępu";
+"Respuesta inesperada del servidor (%d)" = "Nieoczekiwana odpowiedź serwera (%d)";
+"Operación no disponible para biblioteca remota" = "Operacja niedostępna dla biblioteki zdalnej";
+"Desbloquear contenido protegido" = "Odblokuj chronioną zawartość";
+"Bloquear contenido protegido" = "Zablokuj chronioną zawartość";
+"Desbloquear" = "Odblokuj";
+"Clave de desbloqueo" = "Klucz odblokowania";
+"La clave se olvida al cerrar la app." = "Klucz zostanie zapomniany po zamknięciu aplikacji.";
+"Clave incorrecta" = "Nieprawidłowy klucz";
+"Toca para desbloquear" = "Stuknij, aby odblokować";
+"protegida" = "chroniony";
+"Crea tu propio servidor en github.com/ogomez92/ecobox-web" = "Uruchom własny serwer: github.com/ogomez92/ecobox-web";
+"Abre el repositorio en el navegador" = "Otwiera repozytorium w przeglądarce";
+
+"Descargar al dispositivo" = "Pobierz na urządzenie";
+"Descargando…" = "Pobieranie…";
+"Error de descarga" = "Błąd pobierania";
+/* Book reading (TTS) */
+"Buscar en el libro" = "Buscar en el libro";
+"%d resultados" = "%d resultados";
+"Frase anterior" = "Frase anterior";
+"Frase siguiente" = "Frase siguiente";
+"Frase %d de %d" = "Frase %d de %d";
+"Voz" = "Voz";
+"Progreso" = "Progreso";
+"Libro" = "Libro";
+"%@ · %d%%" = "%@ · %d%%";
+"Convirtiendo…" = "Convirtiendo…";
+"Libro sin convertir" = "Libro sin convertir";
+"Convertir a libro" = "Convertir a libro";
+"Convertir" = "Konwertuj";
+"Conversión incompleta" = "Niepełna konwersja";
+"Idioma del libro" = "Język książki";
+"Detectar automáticamente" = "Wykryj automatycznie";
+"Se usa para la voz y, en los PDF escaneados, para el reconocimiento de texto (OCR)." = "Se usa para la voz y, en los PDF escaneados, para el reconocimiento de texto (OCR).";
+"Libro listo: %@" = "Libro listo: %@";
+"No se pudo convertir %@" = "No se pudo convertir %@";
+"No se pudo convertir el libro" = "No se pudo convertir el libro";
+"Conversión incompleta; original conservado" = "Conversión incompleta; original conservado";
+"No se pudo cargar el libro" = "No se pudo cargar el libro";
+"Esta es la voz seleccionada." = "Esta es la voz seleccionada.";
+/* Book reading — voice selector & bookmarks */
+"Seleccionar voz" = "Seleccionar voz";
+"Escuchar" = "Escuchar";
+"Seleccionada" = "Seleccionada";
+"Mejorada" = "Mejorada";
+"Premium" = "Premium";
+"Frase" = "Frase";
+"Párrafo" = "Párrafo";
+"Quitar marcador" = "Quitar marcador";
+"Sin marcadores" = "Sin marcadores";
+"Añade un marcador desde el lector" = "Añade un marcador desde el lector";
+"Frase %d" = "Frase %d";
+"Marcador añadido" = "Marcador añadido";
+"Marcador eliminado" = "Marcador eliminado";
+
+/* Recording, iCloud backup & misc (added) */
+"Acciones" = "Akcje";
+"Ajustar la velocidad de reproducción" = "Dostosuj prędkość odtwarzania";
+"Anunciar transcripción con voz" = "Odczytuj transkrypcję głosem";
+"Aún no se ha creado ninguna copia de seguridad." = "Nie utworzono jeszcze żadnej kopii zapasowej.";
+"Calculando hash…" = "Obliczanie skrótu…";
+"Comienza a grabar audio estéreo. Toque dos veces con dos dedos (magic tap) para detener." = "Rozpoczyna nagrywanie dźwięku stereo. Stuknij dwukrotnie dwoma palcami (magic tap), aby zatrzymać.";
+"Comienza a grabar audio mono. Toque dos veces con dos dedos (magic tap) para detener." = "Rozpoczyna nagrywanie dźwięku mono. Stuknij dwukrotnie dwoma palcami (magic tap), aby zatrzymać.";
+"Conectando con iCloud…" = "Łączenie z iCloud…";
+"Copia completada. %d archivos nuevos, %d ya estaban al día." = "Kopia zapasowa ukończona. %d nowych plików, %d już aktualnych.";
+"Copia completada. %d archivos nuevos, %d ya estaban al día. iCloud está sincronizando %d archivos en segundo plano." = "Kopia zapasowa ukończona. %d nowych plików, %d już aktualnych. iCloud synchronizuje %d plików w tle.";
+"Copia de seguridad" = "Kopia zapasowa";
+"Copia de seguridad eliminada de iCloud." = "Kopia zapasowa usunięta z iCloud.";
+"Crear copia de seguridad" = "Utwórz kopię zapasową";
+"Descargando" = "Pobieranie";
+"Duración" = "Czas trwania";
+"Efectos de Sonido" = "Efekty dźwiękowe";
+"Eliminando copia de seguridad…" = "Usuwanie kopii zapasowej…";
+"Eliminar copia de iCloud" = "Usuń kopię z iCloud";
+"Eliminar de iCloud" = "Usuń z iCloud";
+"Error de grabación" = "Błąd nagrywania";
+"Espera a que termine la operación actual." = "Poczekaj na zakończenie bieżącej operacji.";
+"Grabando" = "Nagrywanie";
+"Grabando audio" = "Nagrywanie dźwięku";
+"Grabando en estéreo" = "Nagrywanie w stereo";
+"Grabar" = "Nagraj";
+"Grabar en estéreo" = "Nagraj w stereo";
+"Guardando progreso de escucha…" = "Zapisywanie postępu słuchania…";
+"Guardando índice…" = "Zapisywanie indeksu…";
+"Información" = "Informacje";
+"La copia de seguridad no contiene archivos." = "Kopia zapasowa nie zawiera plików.";
+"La descarga desde iCloud está tardando demasiado. Comprueba tu conexión a internet e inténtalo de nuevo." = "Pobieranie z iCloud trwa zbyt długo. Sprawdź połączenie z internetem i spróbuj ponownie.";
+"La transcripción siempre se envía a la pantalla braille. Activa esta opción para que VoiceOver también la lea en voz alta." = "Transkrypcja jest zawsze wysyłana na monitor brajlowski. Włącz tę opcję, aby VoiceOver również czytał ją na głos.";
+"Micrófono no disponible" = "Mikrofon niedostępny";
+"No hay ninguna copia de seguridad en iCloud. Crea una primero desde otro dispositivo o desde esta misma app." = "W iCloud nie ma kopii zapasowej. Utwórz ją najpierw na innym urządzeniu lub w tej aplikacji.";
+"No se encontraron archivos de audio." = "Nie znaleziono plików audio.";
+"No se encontró el archivo «%@» en iCloud. Es posible que la copia de seguridad esté incompleta." = "Nie znaleziono pliku „%@” w iCloud. Kopia zapasowa może być niekompletna.";
+"No se pudo acceder a los datos de la app. Cierra y vuelve a abrir la app e inténtalo de nuevo." = "Nie udało się uzyskać dostępu do danych aplikacji. Zamknij i otwórz aplikację ponownie, a następnie spróbuj jeszcze raz.";
+"No se pudo iniciar la grabación." = "Nie udało się rozpocząć nagrywania.";
+"No se puede conectar con iCloud. Comprueba que has iniciado sesión en Ajustes > iCloud y que tienes conexión a internet." = "Nie można połączyć się z iCloud. Upewnij się, że jesteś zalogowany w Ustawienia > iCloud i masz połączenie z internetem.";
+"Permite el acceso al micrófono en Ajustes para grabar audio." = "Zezwól na dostęp do mikrofonu w Ustawieniach, aby nagrywać dźwięk.";
+"Restauración completada. %d archivos recuperados, %d ya estaban al día." = "Przywracanie ukończone. %d plików odzyskanych, %d już aktualnych.";
+"Restaurando" = "Przywracanie";
+"Restaurando progreso de escucha…" = "Przywracanie postępu słuchania…";
+"Restaurar" = "Przywróć";
+"Restaurar copia de seguridad" = "Przywróć kopię zapasową";
+"Saltar a este capítulo" = "Przejdź do tego rozdziału";
+"Se copiarán todos tus archivos de audio y tu progreso de escucha a iCloud. Los archivos que ya estén respaldados no se volverán a subir." = "Wszystkie pliki audio i postęp słuchania zostaną skopiowane do iCloud. Pliki już zarchiwizowane nie zostaną przesłane ponownie.";
+"Se descargarán los archivos de audio y el progreso de escucha desde iCloud. Los archivos que ya tengas no se duplicarán." = "Pliki audio i postęp słuchania zostaną pobrane z iCloud. Pliki, które już masz, nie zostaną zduplikowane.";
+"Se eliminará toda la copia de seguridad de iCloud. Tus archivos locales no se verán afectados. Esta acción no se puede deshacer." = "Cała kopia zapasowa iCloud zostanie usunięta. Twoje lokalne pliki nie zostaną naruszone. Tej operacji nie można cofnąć.";
+"Subiendo" = "Przesyłanie";
+"Toca en cualquier lugar para detener" = "Stuknij w dowolnym miejscu, aby zatrzymać";
+"Toque dos veces con dos dedos (magic tap) o toque una vez para detener la grabación" = "Stuknij dwukrotnie dwoma palcami (magic tap) lub stuknij raz, aby zatrzymać nagrywanie";
+"iCloud está sincronizando %d archivos…" = "iCloud synchronizuje %d plików…";
+"Última copia de seguridad" = "Ostatnia kopia zapasowa";
+"🟥 %.1f GB   🟩 %.1f GB" = "🟥 %.1f GB   🟩 %.1f GB";
+
+/* Time-format strings (Polish) */
+"%d horas, %02d minutos %02d segundos" = "%d godz., %02d min %02d s";
+"%d minutos %02d segundos" = "%d min %02d s";
+"0 segundos" = "0 sekund";
+"1 segundo" = "1 sekunda";
+
+/* iCloud backup explanations (added) */
+"Crea una copia de seguridad de tus archivos de audio y tu progreso de escucha en iCloud. Tus datos se almacenan de forma privada en tu cuenta de iCloud y solo tú puedes acceder a ellos. La información viaja directamente a los servidores de Apple y no pasa por ningún otro servidor." = "Utwórz kopię zapasową plików audio i postępu słuchania w iCloud. Twoje dane są przechowywane prywatnie na koncie iCloud i tylko Ty masz do nich dostęp. Informacje trafiają bezpośrednio na serwery Apple i nie przechodzą przez żaden inny serwer.";
+"La copia de seguridad incluye todos tus archivos de audio, posiciones de reproducción, marcadores y favoritos. Solo se suben los archivos nuevos o modificados, por lo que las copias siguientes son más rápidas. Puedes usar esta función para transferir tu biblioteca a otro dispositivo o recuperarla si reinstalas la app." = "Kopia zapasowa obejmuje wszystkie pliki audio, pozycje odtwarzania, zakładki i ulubione. Przesyłane są tylko nowe lub zmienione pliki, dzięki czemu kolejne kopie są szybsze. Możesz użyć tej funkcji, aby przenieść bibliotekę na inne urządzenie lub odzyskać ją po ponownej instalacji aplikacji.";
+
+/* Export file action */
+"Exportar" = "Eksportuj";
+
+/* First-time tutorial tips */
+"Entendido" = "Rozumiem";
+"Grabación de audio" = "Nagrywanie dźwięku";
+"Reproductor" = "Odtwarzacz";
+"Biblioteca remota" = "Biblioteka zdalna";
+"La grabación empezará al cerrar este aviso. Para detenerla, toca una vez en cualquier lugar de la pantalla. Con VoiceOver, toca dos veces con dos dedos (magic tap) o toca dos veces sobre la pantalla." = "Nagrywanie rozpocznie się po zamknięciu tego komunikatu. Aby je zatrzymać, stuknij raz w dowolne miejsce ekranu. Z VoiceOver stuknij dwukrotnie dwoma palcami (magic tap) albo stuknij dwukrotnie w ekran.";
+"Tu posición se guarda automáticamente y se retoma al volver a abrir el archivo. Con VoiceOver, desliza con tres dedos a la izquierda o a la derecha para retroceder o avanzar, y hacia arriba o abajo para cambiar el intervalo de salto. El botón de marcador guarda la posición actual y el temporizador de sueño detiene la reproducción automáticamente tras el tiempo que elijas." = "Twoja pozycja jest zapisywana automatycznie i wznawiana po ponownym otwarciu pliku. Z VoiceOver przesuń trzema palcami w lewo lub w prawo, aby przewinąć do tyłu lub do przodu, oraz w górę lub w dół, aby zmienić interwał przewijania. Przycisk zakładki zapisuje bieżącą pozycję, a wyłącznik czasowy automatycznie zatrzymuje odtwarzanie po wybranym czasie.";
+"Estás explorando los archivos de tu servidor Ecobox. Se reproducen por streaming sin ocupar espacio en el dispositivo y tu posición de escucha se sincroniza con el servidor. Desde el menú contextual de un archivo puedes descargarlo al dispositivo, y con el botón de la esquina superior puedes desbloquear el contenido protegido." = "Przeglądasz pliki na swoim serwerze Ecobox. Są odtwarzane strumieniowo bez zajmowania miejsca na urządzeniu, a pozycja słuchania synchronizuje się z serwerem. Z menu kontekstowego pliku możesz pobrać go na urządzenie, a przycisk w górnym rogu pozwala odblokować chronioną zawartość.";
+"Los efectos (ecualizador, filtro de corte bajo, reverberación y compresor) se aplican a la reproducción de archivos locales; no afectan a la radio ni a los archivos remotos. Cada sección tiene un botón de información con más detalles. Puedes cambiar los efectos durante la reproducción: el audio continúa en la misma posición." = "Efekty (korektor, filtr dolnozaporowy, pogłos i kompresor) działają podczas odtwarzania plików lokalnych; nie wpływają na radio ani pliki zdalne. Każda sekcja ma przycisk informacji ze szczegółami. Możesz zmieniać efekty podczas odtwarzania: dźwięk będzie kontynuowany od tej samej pozycji.";
+"La copia guarda tus archivos de audio, posiciones de reproducción, marcadores y favoritos de forma privada en tu iCloud. Solo se suben los archivos nuevos o modificados. Para pasar tu biblioteca a otro dispositivo, crea aquí una copia y restáurala en el otro dispositivo con la misma cuenta de iCloud." = "Kopia zapasowa przechowuje Twoje pliki audio, pozycje odtwarzania, zakładki i ulubione prywatnie w Twoim iCloud. Przesyłane są tylko nowe lub zmienione pliki. Aby przenieść bibliotekę na inne urządzenie, utwórz tutaj kopię i przywróć ją na drugim urządzeniu z tym samym kontem iCloud.";
+"Puedes importar audio en formato MP3, M4A, M4B, WAV, AAC, FLAC, AIFF, CAF y ALAC, y libros en formato EPUB, DOCX, PDF y TXT, que Ecobox convierte y lee en voz alta. También puedes crear carpetas y emisoras de radio por Internet, enviar archivos a Ecobox desde otras apps con el menú de compartir, o copiarlos en la carpeta de Ecobox de la app Archivos." = "Możesz importować dźwięk w formatach MP3, M4A, M4B, WAV, AAC, FLAC, AIFF, CAF i ALAC oraz książki w formatach EPUB, DOCX, PDF i TXT, które Ecobox konwertuje i czyta na głos. Możesz też tworzyć foldery i internetowe stacje radiowe, wysyłać pliki do Ecobox z innych aplikacji przez menu udostępniania albo skopiować je do folderu Ecobox w aplikacji Pliki.";
+"Al iniciar el servidor web podrás subir y descargar archivos desde el navegador de cualquier dispositivo de tu red local (o mediante Tailscale), abriendo la dirección que se muestra en pantalla. Mantén la app abierta mientras lo usas." = "Po uruchomieniu serwera WWW możesz przesyłać i pobierać pliki z przeglądarki na dowolnym urządzeniu w sieci lokalnej (lub przez Tailscale), otwierając adres wyświetlany na ekranie. Pozostaw aplikację otwartą podczas korzystania.";
+
+/* Book reading beta notice */
+"Lectura de libros (beta)" = "Czytanie książek (beta)";
+"La conversión de libros a voz todavía está en fase beta. Si el contenido del libro no coincide con el original, por favor informa al desarrollador, Oriol Gómez." = "Konwersja książek na mowę jest nadal w fazie beta. Jeśli treść książki nie zgadza się z oryginałem, zgłoś to deweloperowi, Oriolowi Gómezowi.";
+
+/* Books settings */
+"Libros" = "Książki";
+"Convertir libros automáticamente" = "Konwertuj książki automatycznie";
+"Si está activado, los archivos EPUB, DOCX y TXT se convierten en libros en cuanto aparecen en la biblioteca y el archivo original se elimina. Si está desactivado, toca un libro para convertirlo cuando quieras." = "Gdy włączone, pliki EPUB, DOCX i TXT są konwertowane na książki, gdy tylko pojawią się w bibliotece, a oryginalny plik jest usuwany. Gdy wyłączone, dotknij książki, aby ją skonwertować, kiedy zechcesz.";
+
+/* Recents, remote search, remote folders, rewind on pause */
+"Recientes" = "Ostatnie";
+"Ver archivos abiertos recientemente" = "Zobacz ostatnio otwierane pliki";
+"Archivo de audio" = "Plik audio";
+"Libro DAISY" = "Książka DAISY";
+"Inicio" = "Początek";
+"en %@" = "w %@";
+"Ya no está disponible" = "Już niedostępne";
+"se abre %@" = "zamiast tego otwiera %@";
+"se abre la carpeta de inicio" = "zamiast tego otwiera folder główny";
+"Nada reciente todavía" = "Nic ostatnio";
+"Los archivos que reproduzcas o leas aparecerán aquí, los más recientes primero." = "Pliki, które odtwarzasz lub czytasz, pojawią się tutaj, najnowsze na początku.";
+"Quitar de recientes" = "Usuń z ostatnich";
+"Vaciar recientes" = "Wyczyść ostatnie";
+"¿Vaciar la lista de recientes?" = "Wyczyścić listę ostatnich?";
+"Tus archivos y posiciones de reproducción no se tocan; solo se borra esta lista." = "Twoje pliki i pozycje odtwarzania pozostają nietknięte; usuwana jest tylko ta lista.";
+"No se pudieron cargar los recientes" = "Nie udało się wczytać ostatnich";
+"Reintentar" = "Spróbuj ponownie";
+"Se creará en %@" = "Zostanie utworzony w %@";
+"Ya existe una carpeta con ese nombre" = "Folder o tej nazwie już istnieje";
+"Nombre de carpeta no válido" = "Nieprawidłowa nazwa folderu";
+"Proteger" = "Chroń";
+"Desproteger" = "Usuń ochronę";
+"Buscando en subcarpetas…" = "Szukanie w podfolderach…";
+"Mostrando los primeros %d de %d" = "Wyświetlanie pierwszych %d z %d";
+"Retroceder al pausar" = "Cofnij przy pauzie";
+"Desactivado" = "Wyłączone";
+"Al pausar, la reproducción retrocede este tiempo para que al reanudar escuches un poco de contexto." = "Przy pauzie odtwarzanie cofa się o ten czas, aby po wznowieniu usłyszeć trochę kontekstu.";
+"Retroceder al pausar un libro" = "Cofnij przy pauzie (książki)";
+"1 frase" = "1 zdanie";
+"1 párrafo" = "1 akapit";
+"Al pausar un libro, la lectura retrocede una frase o al principio del párrafo para que al reanudar escuches un poco de contexto." = "Po wstrzymaniu książki czytanie cofa się o jedno zdanie lub na początek akapitu, aby po wznowieniu usłyszeć trochę kontekstu.";
