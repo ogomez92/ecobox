@@ -8,7 +8,14 @@ import path from 'path';
 const { mockEnv } = vi.hoisted(() => ({ mockEnv: { MEDIA_ROOT: '' } as { MEDIA_ROOT: string } }));
 vi.mock('$env/dynamic/private', () => ({ env: mockEnv }));
 
-import { resolveExistingPath, createFolder, validateFolderName } from './files';
+import {
+	resolveExistingPath,
+	resolvePath,
+	isWithinRoot,
+	deleteFile,
+	createFolder,
+	validateFolderName
+} from './files';
 
 // "cafe" + acute accent, built from escapes so the source file's own Unicode
 // normalization can't collapse the two forms into one.
@@ -17,7 +24,8 @@ const NFD = 'café'; // decomposed: e + combining acute U+0301
 
 let root: string;
 beforeAll(() => {
-	root = fs.mkdtempSync(path.join(os.tmpdir(), 'ecobox-nfd-'));
+	// realpath: on macOS os.tmpdir() sits under /var, a symlink to /private/var.
+	root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ecobox-nfd-')));
 	mockEnv.MEDIA_ROOT = root;
 	// A file stored DECOMPOSED on disk (the "Te encontraré" case).
 	fs.writeFileSync(path.join(root, `${NFD}.epub`), 'x');
@@ -138,5 +146,50 @@ describe('createFolder', () => {
 		await expect(createFolder('no-such-parent', 'child')).rejects.toMatchObject({
 			code: 'ENOENT'
 		});
+	});
+});
+
+describe('resolvePath containment', () => {
+	it('allows the root itself and paths inside it', () => {
+		expect(resolvePath('')).toBe(path.resolve(root));
+		expect(resolvePath('.')).toBe(path.resolve(root));
+		expect(resolvePath('a/b.mp3')).toBe(path.join(root, 'a', 'b.mp3'));
+		expect(resolvePath('a/../b')).toBe(path.join(root, 'b'));
+	});
+
+	it('rejects a sibling folder whose name starts with the root name', () => {
+		const sibling = `../${path.basename(root)} Old/x.mp3`;
+		expect(() => resolvePath(sibling)).toThrow(/traversal/);
+		expect(() => resolvePath(`../${path.basename(root)}x`)).toThrow(/traversal/);
+	});
+
+	it('rejects plain traversal', () => {
+		expect(() => resolvePath('../x')).toThrow(/traversal/);
+		expect(() => resolvePath('../../etc/passwd')).toThrow(/traversal/);
+		expect(() => resolvePath('/etc/passwd')).toThrow(/traversal/);
+	});
+});
+
+describe('isWithinRoot', () => {
+	it('handles a filesystem root, which already ends in a separator', () => {
+		const fsRoot = path.parse(process.cwd()).root; // '/' or 'C:\\'
+		expect(isWithinRoot(fsRoot, fsRoot)).toBe(true);
+		expect(isWithinRoot(fsRoot, path.join(fsRoot, 'anything', 'here'))).toBe(true);
+	});
+
+	it('separates a root from a prefix-sharing sibling', () => {
+		expect(isWithinRoot('/data/Books', '/data/Books')).toBe(true);
+		expect(isWithinRoot('/data/Books', '/data/Books/a')).toBe(true);
+		expect(isWithinRoot('/data/Books', '/data/Books Old/a')).toBe(false);
+		expect(isWithinRoot('/data/Books/', '/data/Books')).toBe(true);
+	});
+});
+
+describe('deleteFile', () => {
+	it('refuses to delete the media root, however it is spelled', async () => {
+		for (const p of ['', '.', './', 'x/..']) {
+			await expect(deleteFile(p)).rejects.toThrow(/traversal/);
+		}
+		expect(fs.existsSync(root)).toBe(true);
 	});
 });

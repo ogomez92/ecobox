@@ -1,7 +1,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import type { Chapter, ChapteredFile, DaisyBook, DaisyVolume } from '$lib/types';
-import { getMediaRoot, toPosixPath } from './files';
+import { getMediaRoot, isWithinRoot, toPosixPath } from './files';
 import { isPlayableMedia } from '$lib/utils/mediaTypes';
 import { getDurations } from './audioDuration';
 
@@ -327,7 +327,13 @@ async function parseVolume(volumePath: string, timelineStart: number): Promise<V
 	if (headings.length === 0) return buildPlainFolder(volumePath, timelineStart);
 
 	// Each SMIL is read once, however many headings point into it.
-	const smilNames = [...new Set(headings.map((h) => h.href))].filter((name) => /\.smil$/i.test(name));
+	// Links come from the book's own files, so they get the same containment as a
+	// user-supplied path: a SMIL or audio clip outside MEDIA_ROOT is ignored.
+	const mediaRoot = getMediaRoot();
+	const inLibrary = (name: string) => isWithinRoot(mediaRoot, path.join(volumePath, name));
+	const smilNames = [...new Set(headings.map((h) => h.href))].filter(
+		(name) => /\.smil$/i.test(name) && inLibrary(name)
+	);
 	const smils = new Map<string, SmilDocument>();
 	await Promise.all(
 		smilNames.map(async (name) => {
@@ -357,6 +363,10 @@ async function parseVolume(volumePath: string, timelineStart: number): Promise<V
 
 		for (const audio of smil.audios) {
 			starts.push(running);
+			if (!inLibrary(audio.file)) {
+				running += clipDuration(audio) ?? 0;
+				continue;
+			}
 
 			const relPath = toRelativePath(path.join(volumePath, audio.file));
 			const readUntil = audio.clipEnd ?? audio.clipBegin;
@@ -381,7 +391,7 @@ async function parseVolume(volumePath: string, timelineStart: number): Promise<V
 
 		const index = (heading.fragment ? smil.byId.get(heading.fragment) : undefined) ?? 0;
 		const audio = smil.audios[index];
-		if (!audio) continue;
+		if (!audio || !inLibrary(audio.file)) continue;
 
 		chapters.push({
 			title: heading.title,

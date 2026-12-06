@@ -10,6 +10,7 @@ import {
 	type TtsCredentialConfig
 } from '$lib/types';
 import { getAllCredentialRows, getCredentialRow } from '$server/services/tts/credentials';
+import { isValidAzureRegion } from '$server/services/tts/azure';
 import type { TtsCredential } from '$server/db/schema';
 
 function isAudioService(s: string): s is TtsAudioService {
@@ -127,7 +128,11 @@ export const PUT: RequestHandler = async ({ request }) => {
 
 		if (body.removeKey) next.apiKey = null;
 		else if (typeof body.apiKey === 'string' && body.apiKey.trim()) next.apiKey = body.apiKey.trim();
-		if (body.region !== undefined) next.region = body.region.trim();
+		if (body.region !== undefined) {
+			const region = String(body.region).trim();
+			if (region && !isValidAzureRegion(region)) throw error(400, 'Invalid Azure region');
+			next.region = region;
+		}
 		if (body.model !== undefined) next.model = body.model.trim();
 		if (body.voiceId !== undefined) next.voiceId = body.voiceId.trim();
 		if (body.enabled !== undefined) next.enabled = !!body.enabled;

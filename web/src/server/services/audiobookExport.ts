@@ -31,7 +31,7 @@ import path from 'path';
 import { accountEnv as env, currentAccount, runAs, scopedKey, unscopedKey, type Account } from '$server/accounts';
 import { db, schema } from '$server/db';
 import { eq } from 'drizzle-orm';
-import { resolveExistingPath, getRelativePath, isBookFolder } from './files';
+import { resolveExistingPath, getRelativePath, isBookFolder, getMediaRoot, isWithinRoot } from './files';
 import { TtsError, getQuota, listVoices } from './tts';
 import { resolveCredential, getCredentialRow } from './tts/credentials';
 import { synthesizeCached, isCached, type CachedSynthInput } from './tts/synthesizeCached';
@@ -156,6 +156,11 @@ async function loadBook(rawPath: string): Promise<LoadedBook> {
 		throw new AudiobookError('notBook');
 	}
 	if (!(await isBookFolder(absPath))) throw new AudiobookError('notBook');
+	// The MP3 goes into the book's parent folder. A book that IS the media root has
+	// no parent inside the library, so refuse before any synthesis is paid for.
+	if (path.resolve(absPath) === path.resolve(getMediaRoot())) {
+		throw new AudiobookError('write', 'The book is the library root: no folder beside it to save into');
+	}
 	let content: BookContent;
 	try {
 		content = JSON.parse(await fs.readFile(path.join(absPath, 'book.chunks.json'), 'utf-8'));
@@ -761,6 +766,9 @@ async function placeOutput(
 	signal: AbortSignal
 ): Promise<string> {
 	const parentAbs = path.dirname(book.absPath);
+	if (!isWithinRoot(getMediaRoot(), parentAbs)) {
+		throw new AudiobookError('write', 'Output folder is outside the library');
+	}
 	let existing: Set<string>;
 	try {
 		existing = new Set((await fs.readdir(parentAbs)).map((n) => n.normalize('NFC').toLowerCase()));

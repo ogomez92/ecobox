@@ -8,6 +8,8 @@ import {
 } from '$server/auth';
 import { defaultAccount, runAs, type Account } from '$server/accounts';
 import { clientKey, recordFailure, recordSuccess, retryAfter } from '$server/rateLimit';
+import { env as baseEnv } from '$env/dynamic/private';
+import { isHostAllowed, parseAllowedHosts } from '$server/allowedHosts';
 
 /**
  * Paths reachable WITHOUT the app password — the login page itself, the login
@@ -39,6 +41,16 @@ function tooManyAttempts(retryAfterSec: number): Response {
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const path = event.url.pathname;
+
+	// --- Host allow-list (DNS-rebinding guard) ------------------------------
+	// Read from the raw header: with ORIGIN set, event.url's host is ORIGIN's,
+	// not what the client sent. Unset ALLOWED_HOSTS = allow any Host.
+	if (!isHostAllowed(event.request.headers.get('host'), parseAllowedHosts(baseEnv.ALLOWED_HOSTS))) {
+		return new Response('Misdirected Request', {
+			status: 421,
+			headers: { 'content-type': 'text/plain', 'cache-control': 'no-store' }
+		});
+	}
 	// The account this request runs as (see `$server/accounts`): whichever
 	// password authenticated it, the default account when the gate is off or for
 	// public paths. Everything after the gate runs inside it.

@@ -17,12 +17,26 @@ export function getMediaRoot(): string {
 	return env.MEDIA_ROOT || './media';
 }
 
+/**
+ * Whether `target` is `root` itself or lies inside it. Compares against the root
+ * plus a separator, so a sibling sharing a name prefix (`/data/Books Old` next to
+ * `/data/Books`) is outside. A filesystem root (`/`, `C:\\`) already ends in a
+ * separator and must not get a second one.
+ */
+export function isWithinRoot(root: string, target: string): boolean {
+	const base = path.resolve(root);
+	const resolved = path.resolve(target);
+	if (resolved === base) return true;
+	const prefix = base.endsWith(path.sep) ? base : base + path.sep;
+	return resolved.startsWith(prefix);
+}
+
 export function resolvePath(relativePath: string): string {
 	const mediaRoot = getMediaRoot();
 	const resolved = path.resolve(mediaRoot, relativePath);
 
 	// Security: ensure the resolved path is within media root
-	if (!resolved.startsWith(path.resolve(mediaRoot))) {
+	if (!isWithinRoot(mediaRoot, resolved)) {
 		throw new Error('Invalid path: directory traversal attempt');
 	}
 
@@ -315,6 +329,11 @@ export async function getStorageInfo(): Promise<StorageInfo> {
 
 export async function deleteFile(relativePath: string): Promise<{ isDirectory: boolean }> {
 	const filePath = resolvePath(relativePath);
+	// `''`, `.`, `a/..` all resolve to the root: never delete the whole library.
+	if (filePath === path.resolve(getMediaRoot())) {
+		// Worded to hit the routes' existing 'traversal' → 403 mapping.
+		throw new Error('Invalid path: refusing to delete the media root (traversal guard)');
+	}
 	const stats = await fs.stat(filePath);
 
 	if (stats.isDirectory()) {

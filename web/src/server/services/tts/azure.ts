@@ -23,6 +23,21 @@ function escapeXml(s: string): string {
 
 // --- Key mode (Azure Cognitive Services Speech) ---
 
+/**
+ * Azure region names are plain alphanumerics (`westeurope`, `eastus2`). The
+ * region becomes the hostname the API key is sent to, so anything else — a dot,
+ * slash or `#` — could redirect the key to another host. Checked when saving the
+ * setting and again here, so a value stored before validation existed is never used.
+ */
+export function isValidAzureRegion(region: string): boolean {
+	return /^[a-z0-9]+$/i.test(region);
+}
+
+function azureHost(region: string): string {
+	if (!isValidAzureRegion(region)) throw new TtsError(400, 'Invalid Azure region');
+	return `${region.toLowerCase()}.tts.speech.microsoft.com`;
+}
+
 export async function azureSynthesize(opts: {
 	apiKey: string;
 	region: string;
@@ -36,9 +51,10 @@ export async function azureSynthesize(opts: {
 	const ssml =
 		`<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${opts.lang || 'en-US'}">` +
 		`<voice name="${opts.voiceId}">${escapeXml(opts.text)}</voice></speak>`;
+	const host = azureHost(opts.region);
 	let res: Response;
 	try {
-		res = await fetch(`https://${opts.region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+		res = await fetch(`https://${host}/cognitiveservices/v1`, {
 			method: 'POST',
 			headers: {
 				'Ocp-Apim-Subscription-Key': opts.apiKey,
@@ -59,10 +75,11 @@ export async function azureSynthesize(opts: {
 
 export async function azureVoices(opts: { apiKey: string; region: string }): Promise<TtsVoice[]> {
 	if (!opts.apiKey || !opts.region) throw new TtsError(400, 'Azure key/region not configured');
+	const host = azureHost(opts.region);
 	let res: Response;
 	try {
 		res = await fetch(
-			`https://${opts.region}.tts.speech.microsoft.com/cognitiveservices/voices/list`,
+			`https://${host}/cognitiveservices/voices/list`,
 			{ headers: { 'Ocp-Apim-Subscription-Key': opts.apiKey }, signal: AbortSignal.timeout(TIMEOUT) }
 		);
 	} catch {
