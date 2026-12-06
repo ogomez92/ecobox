@@ -109,7 +109,8 @@ const WINDOW: Record<TtsAudioService, number> = {
 	google: 3,
 	elf: 4,
 	piper: 2,
-	phonon: 1
+	phonon: 1,
+	catveu: 2
 };
 
 const SAMPLE_RATE = 44_100;

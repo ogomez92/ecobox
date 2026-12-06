@@ -6,6 +6,7 @@
  */
 import { synthesize } from './index';
 import { readCache, writeCache, unitHash } from './cache';
+import { CATVEU_AUDIO_VERSION } from './catveu';
 import { applyElfDictionary } from './elfDict';
 import { bakesRate, type TtsAudioService, type ElevenVoiceSettings, type ElfVoiceParams } from '$lib/types';
 
@@ -36,10 +37,13 @@ export async function prepareSynth(input: CachedSynthInput) {
 	const voiceSettings = input.service === 'elevenlabs' ? input.voiceSettings : undefined;
 	const elfParams = input.service === 'elf' ? input.elfParams : undefined;
 	const rate = bakesRate(input.service) ? input.rate : undefined;
+	// CatVeu has no models; its post-processing version stands in so a filter change
+	// re-synthesizes instead of serving the old audio from cache.
+	const model = input.service === 'catveu' ? CATVEU_AUDIO_VERSION : input.model;
 	const hash = unitHash({
 		service: input.service,
 		voiceId: input.voiceId,
-		model: input.model,
+		model,
 		text,
 		previousText: input.previousText,
 		nextText: input.nextText,

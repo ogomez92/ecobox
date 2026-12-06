@@ -543,6 +543,8 @@ export const de: Record<MessageKey, string> = {
 	'settings.ttsPiperDelete': 'Stimme entfernen',
 	'settings.ttsSvcPhonon': 'Phonon (auf diesem Server)',
 	'settings.ttsPhononNote': 'Eine kleine neuronale Stimme, die auf diesem Server erzeugt wird — kein API-Schlüssel, nach dem Download kein Internet. Zwei weibliche und zwei männliche Stimmen pro Sprache; Englisch funktioniert sofort, Französisch, Deutsch, Spanisch und Portugiesisch brauchen ein Hugging-Face-Token auf dem Server. Unten können Sie auch Ihre eigene (geklonte) Stimme hochladen.',
+	'settings.ttsSvcCatveu': 'CatVeu — Katalanisch (auf diesem Server)',
+	'settings.ttsCatveuNote': 'Eine neuronale katalanische Stimme (Matxa), auf diesem Server synthetisiert — kein API-Schlüssel, kein Internet. 47 Sprecher zur Auswahl; spricht nur Katalanisch.',
 	'settings.ttsPhononUpload': 'Eigene Stimme hochladen',
 	'settings.ttsPhononUploadHint': 'Eine Phonon-Stimmdatei (.safetensors), z. B. eine bei Gradium geklonte Stimme. Hier wird nur abgespielt — auf diesem Server wird nichts geklont.',
 	'settings.ttsPhononFile': 'Stimmdatei',

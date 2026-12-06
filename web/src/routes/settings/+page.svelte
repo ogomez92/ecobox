@@ -1064,6 +1064,7 @@
 							<option value="elf">{t('settings.ttsSvcElf')}</option>
 							<option value="piper">{t('settings.ttsSvcPiper')}</option>
 							<option value="phonon">{t('settings.ttsSvcPhonon')}</option>
+							<option value="catveu">{t('settings.ttsSvcCatveu')}</option>
 						</select>
 						<p id="tts-service-desc" class="mt-1 text-sm text-gray-500 dark:text-gray-400">
 							{t('settings.ttsServiceDesc')}
@@ -1079,6 +1080,8 @@
 							<p class="text-sm text-gray-500 dark:text-gray-400">{t('settings.ttsPiperNote')}</p>
 						{:else if audioService === 'phonon'}
 							<p class="text-sm text-gray-500 dark:text-gray-400">{t('settings.ttsPhononNote')}</p>
+						{:else if audioService === 'catveu'}
+							<p class="text-sm text-gray-500 dark:text-gray-400">{t('settings.ttsCatveuNote')}</p>
 						{:else}
 							<div>
 								<label for="tts-api-key" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">

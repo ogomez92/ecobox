@@ -542,6 +542,8 @@ export const ja: Record<MessageKey, string> = {
 	'settings.ttsPiperDelete': '音声を削除',
 	'settings.ttsSvcPhonon': 'Phonon（このサーバー）',
 	'settings.ttsPhononNote': 'このサーバーで合成する小型ニューラル音声です。APIキー不要、ダウンロード後はインターネット不要。各言語に女性2・男性2の音声があります。英語はすぐ使え、フランス語・ドイツ語・スペイン語・ポルトガル語はサーバーにHugging Faceトークンが必要です。下で自分の（クローンした）音声もアップロードできます。',
+	'settings.ttsSvcCatveu': 'CatVeu — カタルーニャ語（このサーバー上）',
+	'settings.ttsCatveuNote': 'このサーバーで合成するカタルーニャ語のニューラル音声（Matxa）。APIキーもインターネットも不要。47人の話者から選べます。カタルーニャ語専用です。',
 	'settings.ttsPhononUpload': '自分の音声をアップロード',
 	'settings.ttsPhononUploadHint': 'Phonon音声ファイル（.safetensors）。例：Gradiumでクローンした音声。ここでは再生のみで、サーバーでクローンは行いません。',
 	'settings.ttsPhononFile': '音声ファイル',

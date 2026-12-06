@@ -296,7 +296,8 @@ export type EffectPreset = 'flat' | 'dialog' | 'bass' | 'treble' | 'custom';
  * `elf` and `piper` are fully local engines bundled with the app (no API key, no
  * network); `piper` is neural and reads user-imported voice models; `phonon` is
  * Gradium's small neural on-device model with bundled catalog voices plus uploaded
- * (cloned) voice embeddings.
+ * (cloned) voice embeddings; `catveu` is a local Catalan neural model (Matxa)
+ * served by a loopback-only companion service.
  */
 export type TtsService =
 	| 'webspeech'
@@ -306,7 +307,8 @@ export type TtsService =
 	| 'google'
 	| 'elf'
 	| 'piper'
-	| 'phonon';
+	| 'phonon'
+	| 'catveu';
 /** Services that synthesize server-side and have a persisted credentials row. */
 export type TtsAudioService = Exclude<TtsService, 'webspeech'>;
 
@@ -415,11 +417,12 @@ export const TTS_AUDIO_SERVICES: TtsAudioService[] = [
 	'google',
 	'elf',
 	'piper',
-	'phonon'
+	'phonon',
+	'catveu'
 ];
 
 /** Audio services that need no credentials (keyless / fully local). */
-export const TTS_KEYLESS_SERVICES: TtsAudioService[] = ['azure-edge', 'elf', 'piper', 'phonon'];
+export const TTS_KEYLESS_SERVICES: TtsAudioService[] = ['azure-edge', 'elf', 'piper', 'phonon', 'catveu'];
 
 /**
  * Services that bake the reading rate into synthesis — re-synthesizing the unit when
@@ -432,7 +435,7 @@ export const TTS_KEYLESS_SERVICES: TtsAudioService[] = ['azure-edge', 'elf', 'pi
  * for these (a rate change must miss the cache); for stretch services one MP3 serves
  * every speed. Also drives the engine's `liveRate` flag (false here → reader re-speaks).
  */
-export const TTS_BAKED_RATE_SERVICES: TtsAudioService[] = ['elf', 'piper'];
+export const TTS_BAKED_RATE_SERVICES: TtsAudioService[] = ['elf', 'piper', 'catveu'];
 
 /** True when the service synthesizes at the requested rate (see TTS_BAKED_RATE_SERVICES). */
 export function bakesRate(service: TtsAudioService): boolean {

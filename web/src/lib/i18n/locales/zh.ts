@@ -539,6 +539,8 @@ export const zh: Record<MessageKey, string> = {
 	'settings.ttsPiperDelete': '删除语音',
 	'settings.ttsSvcPhonon': 'Phonon（本服务器）',
 	'settings.ttsPhononNote': '在本服务器上合成的小型神经语音——无需 API 密钥，下载后无需联网。每种语言有两个女声和两个男声；英语可直接使用，法语、德语、西班牙语和葡萄牙语需要服务器配置 Hugging Face 令牌。也可以在下方上传你自己的（克隆）语音。',
+	'settings.ttsSvcCatveu': 'CatVeu — 加泰罗尼亚语（本服务器）',
+	'settings.ttsCatveuNote': '在本服务器上合成的加泰罗尼亚语神经语音（Matxa）——无需 API 密钥，无需联网。可选 47 个说话人；仅支持加泰罗尼亚语。',
 	'settings.ttsPhononUpload': '上传你自己的语音',
 	'settings.ttsPhononUploadHint': 'Phonon 语音文件（.safetensors），例如你在 Gradium 上克隆的语音。这里只负责播放，服务器不会进行克隆。',
 	'settings.ttsPhononFile': '语音文件',

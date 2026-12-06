@@ -24,7 +24,8 @@ const SERVICE_KEYS: Record<TtsService, MessageKey> = {
 	google: 'settings.ttsSvcGoogle',
 	elf: 'settings.ttsSvcElf',
 	piper: 'settings.ttsSvcPiper',
-	phonon: 'settings.ttsSvcPhonon'
+	phonon: 'settings.ttsSvcPhonon',
+	catveu: 'settings.ttsSvcCatveu'
 };
 
 /** The localized display name of a TTS service. */

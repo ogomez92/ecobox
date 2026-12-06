@@ -541,6 +541,8 @@ export const en = {
 	'settings.ttsPiperDelete': 'Remove voice',
 	'settings.ttsSvcPhonon': 'Phonon (on this server)',
 	'settings.ttsPhononNote': 'A small neural voice synthesized on this server — no API key, no internet once downloaded. Includes two female and two male voices per language; English works out of the box, while French, German, Spanish and Portuguese need the server set up with a Hugging Face token. You can also upload your own (cloned) voice below.',
+	'settings.ttsSvcCatveu': 'CatVeu — Catalan (on this server)',
+	'settings.ttsCatveuNote': 'A Catalan neural voice (Matxa) synthesized on this server — no API key, no internet. 47 speakers to choose from; it only speaks Catalan.',
 	'settings.ttsPhononUpload': 'Upload your own voice',
 	'settings.ttsPhononUploadHint': 'A Phonon voice file (.safetensors), for example a voice you cloned on Gradium. Only playback happens here — nothing is cloned on this server.',
 	'settings.ttsPhononFile': 'Voice file',
