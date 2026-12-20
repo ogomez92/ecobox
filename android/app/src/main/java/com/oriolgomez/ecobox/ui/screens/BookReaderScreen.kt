@@ -47,6 +47,7 @@ import com.oriolgomez.ecobox.books.Chunk
 import com.oriolgomez.ecobox.books.ChunkType
 import com.oriolgomez.ecobox.books.LocalBookReadingService
 import com.oriolgomez.ecobox.books.RemoteBookReadingService
+import com.oriolgomez.ecobox.books.TtsVoiceOption
 import kotlinx.coroutines.delay
 import java.io.File
 import java.util.Locale
@@ -199,7 +200,7 @@ fun BookReaderScreen(localPath: String?, remotePath: String?, nav: NavHostContro
                     ReaderControls(
                         isPlaying = isPlaying,
                         rate = rate,
-                        voiceLabel = voices.firstOrNull { it.name == voiceName }?.let { voiceLabel(it) }
+                        voiceLabel = voices.firstOrNull { it.id == voiceName }?.let { voiceLabel(it) }
                             ?: stringResource(R.string.voice),
                         onPrevChapter = vm::prevHeading,
                         onPrevSentence = vm::prev,
@@ -307,11 +308,12 @@ private fun RateSlider(rate: Float, onRate: (Float) -> Unit) {
     }
 }
 
-/** "Name (es-ES)" — TTS voice names are engine ids, so lead with the language. */
-fun voiceLabel(v: Voice): String {
+/** "Language · name · engine" — TTS voice names are engine ids, so lead with the language. */
+fun voiceLabel(o: TtsVoiceOption): String {
+    val v = o.voice
     val lang = v.locale.getDisplayName(Locale.getDefault()).replaceFirstChar { it.titlecase() }
     val short = v.name.substringAfterLast('#').removePrefix(v.locale.toLanguageTag().lowercase() + "-")
-    return "$lang · $short"
+    return "$lang · $short · ${o.engineLabel}"
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -422,14 +424,15 @@ private fun VoiceSelectionDialog(vm: BookReaderController, onDismiss: () -> Unit
     val languages = remember(voices) { vm.availableLanguages }
     var language by remember {
         mutableStateOf(
-            voices.firstOrNull { it.name == selectedName }?.locale?.toLanguageTag()
+            voices.firstOrNull { it.id == selectedName }?.voice?.locale?.toLanguageTag()
                 ?: languages.firstOrNull { it.lowercase().startsWith(bookLocale.take(2).lowercase()) }
                 ?: languages.firstOrNull().orEmpty()
         )
     }
     var langMenu by remember { mutableStateOf(false) }
     val forLanguage = remember(voices, language) {
-        voices.filter { it.locale.toLanguageTag() == language }.sortedBy { it.name }
+        voices.filter { it.voice.locale.toLanguageTag() == language }
+            .sortedWith(compareBy({ it.engineLabel }, { it.voice.name }))
     }
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -467,29 +470,30 @@ private fun VoiceSelectionDialog(vm: BookReaderController, onDismiss: () -> Unit
                 val listenLabel = stringResource(R.string.preview_voice)
                 val selectedText = stringResource(R.string.selected_voice)
                 LazyColumn(Modifier.fillMaxSize()) {
-                    items(forLanguage, key = { it.name }) { v ->
-                        val isSel = v.name == selectedName
-                        val quality = voiceQualityLabel(v)
+                    items(forLanguage, key = { it.id }) { o ->
+                        val v = o.voice
+                        val isSel = o.id == selectedName
+                        val details = listOfNotNull(o.engineLabel, voiceQualityLabel(v)).joinToString(" · ")
                         ListItem(
                             headlineContent = { Text(v.name) },
-                            supportingContent = quality?.let { { Text(it) } },
+                            supportingContent = { Text(details) },
                             leadingContent = {
                                 Icon(Icons.Default.Check, null,
                                     tint = if (isSel) MaterialTheme.colorScheme.primary
                                     else androidx.compose.ui.graphics.Color.Transparent)
                             },
                             trailingContent = {
-                                IconButton(onClick = { vm.preview(v.name) }) {
+                                IconButton(onClick = { vm.preview(o.id) }) {
                                     Icon(Icons.Default.VolumeUp, "$listenLabel ${v.name}")
                                 }
                             },
                             modifier = Modifier
-                                .clickable(role = Role.RadioButton) { vm.setVoice(v.name) }
+                                .clickable(role = Role.RadioButton) { vm.setVoice(o.id) }
                                 .semantics {
                                     selected = isSel
                                     if (isSel) stateDescription = selectedText
                                     customActions = listOf(
-                                        CustomAccessibilityAction(listenLabel) { vm.preview(v.name); true }
+                                        CustomAccessibilityAction(listenLabel) { vm.preview(o.id); true }
                                     )
                                 }
                         )

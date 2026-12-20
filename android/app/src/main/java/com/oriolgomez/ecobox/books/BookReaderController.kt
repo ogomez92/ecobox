@@ -10,7 +10,6 @@ import android.media.AudioManager
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
-import android.speech.tts.Voice
 import androidx.core.content.ContextCompat
 import com.oriolgomez.ecobox.R
 import com.oriolgomez.ecobox.ServiceLocator
@@ -62,13 +61,23 @@ class BookReaderController(
     /** Character range being spoken within the current chunk (for highlight), or null. */
     val spokenRange = MutableStateFlow<IntRange?>(null)
     val rate = MutableStateFlow(clampRate(ServiceLocator.prefs.ttsRate.toFloat()))
+    /** Selected voice as a [TtsVoiceOption.id] ("enginePackage/voiceName"). */
     val voiceName = MutableStateFlow<String?>(null)
-    val voices = MutableStateFlow<List<Voice>>(emptyList())
+    /** Voices of every installed TTS engine, not just the default one. */
+    val voices = MutableStateFlow<List<TtsVoiceOption>>(emptyList())
     val bookmarks = MutableStateFlow<List<BookBookmark>>(emptyList())
 
     private var tts: TextToSpeech? = null
+    /** Package of the engine [tts] is bound to. */
+    private var boundEngine: String? = null
     private var ttsReady = false
     private var pendingPlayWhenReady = false
+    /** Voice to preview once an engine switch completes. */
+    private var pendingPreviewId: String? = null
+    /** Voices per engine package, filled by the bound engine and by short-lived probes. */
+    private val voicesByEngine = LinkedHashMap<String, List<TtsVoiceOption>>()
+    private val engineProbes = ArrayList<TextToSpeech>()
+    private var probesStarted = false
     /** The utterance currently being read; anything else (previews, stale) is ignored. */
     private var bookUtteranceId: String? = null
     private var utteranceSeq = 0
@@ -185,28 +194,116 @@ class BookReaderController(
         }
     }
 
-    private fun initTts() {
+    /** Installed TTS engine packages (needs the `<queries>` TTS_SERVICE entry on Android 11+). */
+    private fun installedEngines(): Set<String> = try {
+        context.packageManager
+            .queryIntentServices(Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0)
+            .mapNotNull { it.serviceInfo?.packageName }
+            .toSet()
+    } catch (_: Exception) { emptySet() }
+
+    /**
+     * Bind [tts] to [engine] (a package), or — when null — to the engine of the saved voice
+     * if it is still installed, else the system default.
+     */
+    private fun initTts(engine: String? = null) {
         if (tts != null) return
-        tts = TextToSpeech(context.applicationContext) { status ->
+        val wanted = engine ?: ServiceLocator.prefs.ttsVoice.substringBefore('/', "")
+            .takeIf { it.isNotEmpty() && it in installedEngines() }
+        lateinit var created: TextToSpeech
+        created = TextToSpeech(context.applicationContext, { status ->
             scope.launch {
+                if (tts !== created) return@launch // superseded by a later switch
                 ttsReady = status == TextToSpeech.SUCCESS
                 if (!ttsReady) {
+                    if (!wanted.isNullOrEmpty()) {
+                        // That engine wouldn't bind: drop its voices and fall back to the default
+                        // ("" = system default, so this happens at most once).
+                        voicesByEngine.remove(wanted)
+                        created.shutdown()
+                        tts = null
+                        initTts("")
+                        return@launch
+                    }
                     errorMessage.value = context.getString(R.string.tts_unavailable)
                     return@launch
                 }
-                tts?.setAudioAttributes(
+                boundEngine = wanted?.takeIf { it.isNotEmpty() } ?: created.defaultEngine
+                created.setAudioAttributes(
                     AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_MEDIA)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                         .build()
                 )
-                tts?.setOnUtteranceProgressListener(progressListener)
+                created.setOnUtteranceProgressListener(progressListener)
+                boundEngine?.let { pkg -> voicesByEngine[pkg] = readVoices(created, pkg) }
                 resolveVoices()
+                probeOtherEngines(created)
                 if (pendingPlayWhenReady) {
                     pendingPlayWhenReady = false
                     play()
+                } else {
+                    pendingPreviewId?.let { pendingPreviewId = null; previewVoice(it) }
                 }
             }
+        }, wanted?.takeIf { it.isNotEmpty() })
+        tts = created
+    }
+
+    /** Switch [tts] to another engine; play / preview resume through the pending flags. */
+    private fun switchEngine(engine: String) {
+        bookUtteranceId = null
+        ttsReady = false
+        tts?.stop()
+        tts?.shutdown()
+        tts = null
+        boundEngine = null
+        initTts(engine)
+    }
+
+    /**
+     * True when the bound engine is the one [id]'s voice belongs to (or the voice is unknown);
+     * otherwise starts switching to that engine and returns false.
+     */
+    private fun onEngineFor(id: String?): Boolean {
+        val want = voices.value.firstOrNull { it.id == id }?.engine ?: return true
+        if (want == boundEngine) return true
+        switchEngine(want)
+        return false
+    }
+
+    private fun readVoices(engine: TextToSpeech, pkg: String): List<TtsVoiceOption> {
+        val label = try {
+            engine.engines.firstOrNull { it.name == pkg }?.label
+        } catch (_: Exception) { null } ?: pkg
+        val all = try { engine.voices?.toList().orEmpty() } catch (_: Exception) { emptyList() }
+        return all.filter { v ->
+            !v.features.orEmpty().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
+        }.map { TtsVoiceOption(pkg, label, it) }
+    }
+
+    /** Briefly bind every other installed engine to list its voices, then let it go. */
+    private fun probeOtherEngines(primary: TextToSpeech) {
+        if (probesStarted) return
+        probesStarted = true
+        val others = try { primary.engines.map { it.name } } catch (_: Exception) { emptyList() }
+            .filter { it != boundEngine }
+        for (pkg in others) {
+            lateinit var probe: TextToSpeech
+            probe = TextToSpeech(context.applicationContext, { status ->
+                // Posted, never inline: a failed bind can call back from inside the constructor.
+                // If the reader is gone first, teardown() shuts the probe down.
+                scope.launch {
+                    val found = if (status == TextToSpeech.SUCCESS) readVoices(probe, pkg) else emptyList()
+                    probe.shutdown()
+                    engineProbes.remove(probe)
+                    if (found.isNotEmpty()) {
+                        voicesByEngine[pkg] = found
+                        resolveVoices()
+                    }
+                }
+            }, pkg)
+            engineProbes.add(probe)
         }
     }
 
@@ -251,39 +348,43 @@ class BookReaderController(
         }
     }
 
-    /** Populate the device voice list and resolve the saved/default voice for this locale. */
+    /** Publish the voices of all engines and resolve the saved/default voice for this locale. */
     private fun resolveVoices() {
-        val engine = tts ?: return
-        if (!ttsReady) return
-        val all = try { engine.voices?.toList().orEmpty() } catch (_: Exception) { emptyList() }
-        val usable = all.filter { v ->
-            !v.features.orEmpty().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
-        }.sortedWith(compareBy({ it.locale.toLanguageTag() }, { it.name }))
+        val usable = voicesByEngine.values.flatten()
+            .sortedWith(compareBy({ it.voice.locale.toLanguageTag() }, { it.engineLabel }, { it.voice.name }))
         voices.value = usable
+        if (usable.isEmpty()) return
         val saved = ServiceLocator.prefs.ttsVoice.ifEmpty { null }
-        if (saved != null && usable.any { it.name == saved }) {
-            voiceName.value = saved
-            return
+        if (saved != null) {
+            // Older builds saved a bare voice name; match it on the bound engine first.
+            val match = usable.firstOrNull { it.id == saved }
+                ?: usable.firstOrNull { it.voice.name == saved && it.engine == boundEngine }
+                ?: usable.firstOrNull { it.voice.name == saved }
+            if (match != null) { voiceName.value = match.id; return }
         }
         val current = voiceName.value
-        if (current != null && usable.any { it.name == current }) return
+        if (current != null && usable.any { it.id == current }) return
         val base = locale.value.lowercase()
         val lang = base.take(2)
-        // Prefer an exact locale match, then the language; offline and higher quality first.
-        val ranked = compareBy<Voice>({ it.isNetworkConnectionRequired }, { -it.quality })
+        // Prefer the bound engine, an exact locale match, then the language;
+        // offline and higher quality first.
+        val ranked = compareBy<TtsVoiceOption>(
+            { it.engine != boundEngine }, { it.voice.isNetworkConnectionRequired }, { -it.voice.quality }
+        )
+        val defaultName = tts?.takeIf { ttsReady }?.let { e -> try { e.defaultVoice?.name } catch (_: Exception) { null } }
         voiceName.value =
-            usable.filter { it.locale.toLanguageTag().lowercase().startsWith(base) }.sortedWith(ranked).firstOrNull()?.name
-                ?: usable.filter { it.locale.language.lowercase() == lang }.sortedWith(ranked).firstOrNull()?.name
-                ?: engine.defaultVoice?.name
-                ?: usable.firstOrNull()?.name
+            usable.filter { it.voice.locale.toLanguageTag().lowercase().startsWith(base) }.sortedWith(ranked).firstOrNull()?.id
+                ?: usable.filter { it.voice.locale.language.lowercase() == lang }.sortedWith(ranked).firstOrNull()?.id
+                ?: usable.firstOrNull { it.engine == boundEngine && it.voice.name == defaultName }?.id
+                ?: usable.sortedWith(ranked).firstOrNull()?.id
     }
 
     // --- Playback ----------------------------------------------------------
 
-    private fun applyVoiceAndRate(engine: TextToSpeech, name: String? = voiceName.value) {
-        val voice = voices.value.firstOrNull { it.name == name }
-        if (voice != null) {
-            engine.voice = voice
+    private fun applyVoiceAndRate(engine: TextToSpeech, id: String? = voiceName.value) {
+        val option = voices.value.firstOrNull { it.id == id }
+        if (option != null && option.engine == boundEngine) {
+            engine.voice = option.voice
         } else {
             engine.language = Locale.forLanguageTag(locale.value)
         }
@@ -295,7 +396,8 @@ class BookReaderController(
         val engine = tts
         val chunk = chunks.value.getOrNull(currentChunkIndex.value)
         if (chunk == null) { isPlaying.value = false; updateNowPlaying(); return }
-        if (engine == null || !ttsReady) {
+        // The chosen voice may live in another engine: rebind first, then speak on init.
+        if (engine == null || !ttsReady || !onEngineFor(voiceName.value)) {
             pendingPlayWhenReady = true
             isPlaying.value = true
             updateNowPlaying()
@@ -446,25 +548,30 @@ class BookReaderController(
         }
     }
 
-    fun setVoice(name: String) {
-        voiceName.value = name
-        ServiceLocator.prefs.ttsVoice = name
-        if (isPlaying.value) speakCurrent() else previewVoice(name)
+    /** Select a voice by its [TtsVoiceOption.id]; switches engine if it belongs to another one. */
+    fun setVoice(id: String) {
+        voiceName.value = id
+        ServiceLocator.prefs.ttsVoice = id
+        if (isPlaying.value) speakCurrent() else previewVoice(id)
     }
 
     /** Distinct voice languages (BCP-47), sorted — for the voice selector's language picker. */
     val availableLanguages: List<String>
-        get() = voices.value.map { it.locale.toLanguageTag() }.distinct().sorted()
+        get() = voices.value.map { it.voice.locale.toLanguageTag() }.distinct().sorted()
 
     /** Preview a voice at the current rate without changing selection or play state. */
-    fun preview(name: String) = previewVoice(name)
+    fun preview(id: String) = previewVoice(id)
 
-    private fun previewVoice(name: String?) {
-        val engine = tts ?: return
-        if (!ttsReady) return
+    private fun previewVoice(id: String?) {
+        val engine = tts
+        if (engine == null || !ttsReady || !onEngineFor(id)) {
+            // Engine still starting or switching: speak the preview once it is ready.
+            if (tts != null) pendingPreviewId = id
+            return
+        }
         bookUtteranceId = null
         engine.stop()
-        applyVoiceAndRate(engine, name)
+        applyVoiceAndRate(engine, id)
         engine.speak(context.getString(R.string.voice_preview_sample), TextToSpeech.QUEUE_FLUSH,
             Bundle(), "preview-${++utteranceSeq}")
     }
@@ -547,9 +654,12 @@ class BookReaderController(
         pendingPlayWhenReady = false
         isPlaying.value = false
         rateRestartJob?.cancel()
+        pendingPreviewId = null
         tts?.stop()
         tts?.shutdown()
         tts = null
+        engineProbes.forEach { runCatching { it.shutdown() } }
+        engineProbes.clear()
         abandonFocus()
         sessionPlayer.callbacks = null
         sessionPlayer.update("", "", 0, 0, false)
