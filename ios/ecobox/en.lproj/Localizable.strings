@@ -472,3 +472,22 @@
 "1 frase" = "1 sentence";
 "1 párrafo" = "1 paragraph";
 "Al pausar un libro, la lectura retrocede una frase o al principio del párrafo para que al reanudar escuches un poco de contexto." = "When you pause a book, reading goes back one sentence or to the start of the paragraph, so you hear a little context when you resume.";
+
+/* Apple Watch */
+"Reproduciendo" = "Now playing";
+"Posición" = "Position";
+"Capítulo %d" = "Chapter %d";
+"Abre Ecobox en el iPhone y conéctate a tu servidor. El reloj usará la misma conexión." = "Open Ecobox on your iPhone and connect to your server. The watch will use the same connection.";
+"Archivos del iPhone" = "iPhone files";
+"En el reloj" = "On the watch";
+"En el iPhone" = "On the iPhone";
+"El iPhone no está disponible" = "iPhone is not available";
+"El iPhone no ha podido responder" = "The iPhone could not respond";
+"Copiando, %d %%" = "Copying, %d%%";
+"Copiar al reloj" = "Copy to the watch";
+"No hay ninguna salida de audio. Conecta unos auriculares y vuelve a intentarlo." = "No audio output. Connect headphones and try again.";
+"Ordenar" = "Sort";
+"Estás explorando los archivos de tu servidor Ecobox, el mismo que usa el iPhone. Se reproducen por streaming y tu posición de escucha se sincroniza con el servidor. Con el botón de la esquina superior puedes cambiar el orden de la lista." = "You are browsing the files on your Ecobox server, the same one the iPhone uses. They are streamed, and your listening position syncs with the server. The button in the top corner changes the order of the list.";
+"Tu posición se guarda automáticamente. Gira la corona digital para elegir cuánto saltan los botones de retroceder y avanzar, desde 1 segundo hasta 30 minutos. Para cambiar el volumen con la corona, toca antes el control de volumen. Con VoiceOver también puedes deslizar hacia arriba o abajo sobre el intervalo de salto para cambiarlo, y sobre la posición para moverte por el audio." = "Your position is saved automatically. Turn the Digital Crown to choose how far the rewind and forward buttons jump, from 1 second to 30 minutes. To change the volume with the crown, tap the volume control first. With VoiceOver you can also swipe up or down on the skip interval to change it, and on the position to move through the audio.";
+"El reloj lee el libro en voz alta, frase a frase, y guarda por dónde vas. Puedes saltar de frase en frase o de capítulo en capítulo, añadir marcadores y cambiar la velocidad." = "The watch reads the book aloud, sentence by sentence, and keeps your place. You can move by sentence or by chapter, add bookmarks and change the speed.";
+"Toca un archivo para copiarlo al reloj. Cuando termine, podrás escucharlo aunque no lleves el iPhone, y tu posición se sincroniza con él. Para quitar un archivo del reloj, deslízalo hacia la izquierda." = "Tap a file to copy it to the watch. Once it is copied you can listen without the iPhone, and your position syncs back to it. To remove a file from the watch, swipe it to the left.";

@@ -46,8 +46,3 @@ public protocol MediaPlayerProtocol: AnyObject {
 public extension MediaPlayerProtocol {
     var isAVPlayerBacked: Bool { false }
 }
-
-// Optional capability for players that support runtime audio effects configuration
-public protocol EffectsConfigurable: AnyObject {
-    func applyEffects(_ settings: EffectsSettings)
-}

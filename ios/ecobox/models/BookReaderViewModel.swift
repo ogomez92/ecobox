@@ -188,7 +188,15 @@ final class BookReaderViewModel: NSObject {
         guard !chunks.isEmpty else { return }
         errorMessage = nil
         resumeAfterInterruption = false
+        #if os(watchOS)
+        // Long-form audio on the watch has to wait for an output (the system may put up
+        // its headphone picker), so speech starts once the session is really active.
+        Task {
+            if await WatchAudioSession.activate() { speakCurrent() }
+        }
+        #else
         speakCurrent()
+        #endif
     }
 
     /// Stop speaking and keep the index. Shared by the user's pause and by the system
@@ -481,7 +489,9 @@ final class BookReaderViewModel: NSObject {
     }
 
     private func activateAudioSession() {
+        #if !os(watchOS) // activated asynchronously in `play()`
         try? AVAudioSession.sharedInstance().setActive(true)
+        #endif
     }
 
     // MARK: - Rate mapping

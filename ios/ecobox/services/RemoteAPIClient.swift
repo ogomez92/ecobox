@@ -36,6 +36,17 @@ nonisolated struct RemoteFileEntry: Decodable, Hashable, Identifiable, Sendable 
     }
 
     var isBookFolderResolved: Bool { isBookFolder ?? false }
+
+    /// A single file the audio player can open.
+    var isAudio: Bool {
+        guard !isDirectory else { return false }
+        switch (path as NSString).pathExtension.lowercased() {
+        case "mp3", "m4b", "m4a", "wav", "aac", "flac", "aiff", "caf", "alac", "ogg", "opus":
+            return true
+        default:
+            return false
+        }
+    }
 }
 
 nonisolated struct RemoteFilesResponse: Decodable, Sendable {

@@ -472,3 +472,22 @@
 "1 frase" = "1 πρόταση";
 "1 párrafo" = "1 παράγραφος";
 "Al pausar un libro, la lectura retrocede una frase o al principio del párrafo para que al reanudar escuches un poco de contexto." = "Όταν κάνετε παύση σε ένα βιβλίο, η ανάγνωση γυρίζει πίσω μία πρόταση ή στην αρχή της παραγράφου, ώστε να ακούσετε λίγο από τα συμφραζόμενα όταν συνεχίσετε.";
+
+/* Apple Watch */
+"Reproduciendo" = "Αναπαραγωγή τώρα";
+"Posición" = "Θέση";
+"Capítulo %d" = "Κεφάλαιο %d";
+"Abre Ecobox en el iPhone y conéctate a tu servidor. El reloj usará la misma conexión." = "Ανοίξτε το Ecobox στο iPhone και συνδεθείτε στον διακομιστή σας. Το ρολόι θα χρησιμοποιήσει την ίδια σύνδεση.";
+"Archivos del iPhone" = "Αρχεία του iPhone";
+"En el reloj" = "Στο ρολόι";
+"En el iPhone" = "Στο iPhone";
+"El iPhone no está disponible" = "Το iPhone δεν είναι διαθέσιμο";
+"El iPhone no ha podido responder" = "Το iPhone δεν μπόρεσε να απαντήσει";
+"Copiando, %d %%" = "Αντιγραφή, %d%%";
+"Copiar al reloj" = "Αντιγραφή στο ρολόι";
+"No hay ninguna salida de audio. Conecta unos auriculares y vuelve a intentarlo." = "Δεν υπάρχει έξοδος ήχου. Συνδέστε ακουστικά και δοκιμάστε ξανά.";
+"Ordenar" = "Ταξινόμηση";
+"Estás explorando los archivos de tu servidor Ecobox, el mismo que usa el iPhone. Se reproducen por streaming y tu posición de escucha se sincroniza con el servidor. Con el botón de la esquina superior puedes cambiar el orden de la lista." = "Περιηγείστε στα αρχεία του διακομιστή Ecobox σας, του ίδιου που χρησιμοποιεί το iPhone. Αναπαράγονται με ροή και η θέση ακρόασης συγχρονίζεται με τον διακομιστή. Με το κουμπί στην επάνω γωνία αλλάζετε τη σειρά της λίστας.";
+"Tu posición se guarda automáticamente. Gira la corona digital para elegir cuánto saltan los botones de retroceder y avanzar, desde 1 segundo hasta 30 minutos. Para cambiar el volumen con la corona, toca antes el control de volumen. Con VoiceOver también puedes deslizar hacia arriba o abajo sobre el intervalo de salto para cambiarlo, y sobre la posición para moverte por el audio." = "Η θέση σας αποθηκεύεται αυτόματα. Γυρίστε το Digital Crown για να επιλέξετε πόσο μετακινούν τα κουμπιά πίσω και μπροστά, από 1 δευτερόλεπτο έως 30 λεπτά. Για να αλλάξετε την ένταση με το Crown, αγγίξτε πρώτα το χειριστήριο έντασης. Με το VoiceOver μπορείτε επίσης να σαρώσετε πάνω ή κάτω στο διάστημα μετακίνησης για να το αλλάξετε, και στη θέση για να μετακινηθείτε στον ήχο.";
+"El reloj lee el libro en voz alta, frase a frase, y guarda por dónde vas. Puedes saltar de frase en frase o de capítulo en capítulo, añadir marcadores y cambiar la velocidad." = "Το ρολόι διαβάζει το βιβλίο δυνατά, πρόταση προς πρόταση, και θυμάται πού βρίσκεστε. Μπορείτε να μετακινηθείτε ανά πρόταση ή ανά κεφάλαιο, να προσθέσετε σελιδοδείκτες και να αλλάξετε την ταχύτητα.";
+"Toca un archivo para copiarlo al reloj. Cuando termine, podrás escucharlo aunque no lleves el iPhone, y tu posición se sincroniza con él. Para quitar un archivo del reloj, deslízalo hacia la izquierda." = "Αγγίξτε ένα αρχείο για να το αντιγράψετε στο ρολόι. Μόλις αντιγραφεί, μπορείτε να το ακούσετε χωρίς το iPhone και η θέση σας συγχρονίζεται με αυτό. Για να αφαιρέσετε ένα αρχείο από το ρολόι, σαρώστε το προς τα αριστερά.";

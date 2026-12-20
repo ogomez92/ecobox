@@ -8,7 +8,7 @@ final class RemoteLibraryViewModel {
     var filtered: [RemoteFileEntry] = []
     var currentPath: String = ""
     var searchText: String = ""
-    var sortOption: MediaExplorer.SortOption
+    var sortOption: LibrarySortOption
     var errorMessage: String?
     var isLoading: Bool = false
 
@@ -25,12 +25,12 @@ final class RemoteLibraryViewModel {
     @ObservationIgnored private var searchTask: Task<Void, Never>?
 
     @ObservationIgnored
-    @AppStorage("sortOption") private var sortOptionRawValue: String = MediaExplorer.SortOption.name.rawValue
+    @AppStorage("sortOption") private var sortOptionRawValue: String = LibrarySortOption.name.rawValue
 
     init(client: RemoteAPIClient, currentPath: String = "") {
         self.client = client
         self.currentPath = currentPath
-        self.sortOption = MediaExplorer.SortOption(rawValue: UserDefaults.standard.string(forKey: "sortOption") ?? "")
+        self.sortOption = LibrarySortOption(rawValue: UserDefaults.standard.string(forKey: "sortOption") ?? "")
             ?? .name
     }
 
@@ -169,7 +169,7 @@ final class RemoteLibraryViewModel {
         }
     }
 
-    func setSortOption(_ option: MediaExplorer.SortOption) {
+    func setSortOption(_ option: LibrarySortOption) {
         sortOption = option
         sortOptionRawValue = option.rawValue
         applyFilter()

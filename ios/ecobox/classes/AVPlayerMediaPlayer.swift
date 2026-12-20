@@ -41,6 +41,9 @@ public final class AVPlayerMediaPlayer: NSObject, MediaPlayerProtocol {
         CMTimeGetSeconds(player.currentTime())
     }
 
+    /// Why the item can't be played (unsupported format, server error…), if it can't.
+    var failure: Error? { item.error }
+
     /// MediaPlayerProtocol-required init. Picks a `kind` from the URL scheme:
     /// file URLs → `.audiobookLocal`, http(s) URLs → `.radio` (legacy live-stream
     /// behavior). For seekable remote audiobooks, use the explicit-kind init below.
@@ -57,8 +60,11 @@ public final class AVPlayerMediaPlayer: NSObject, MediaPlayerProtocol {
         let (assetURL, assetOptions) = AVPlayerMediaPlayer.prepareAssetURLAndOptions(from: media.filePath)
         let asset = AVURLAsset(url: assetURL, options: assetOptions)
         let item = AVPlayerItem(asset: asset)
-        // Conservative buffering for better reliability on streams
+        #if !os(watchOS)
+        // Conservative buffering for better reliability on streams. The watch keeps the
+        // system's own choice: it downloads in bursts so its radio can sleep in between.
         item.preferredForwardBufferDuration = 1
+        #endif
         item.audioTimePitchAlgorithm = .spectral
         self.item = item
         self.player = AVPlayer(playerItem: item)

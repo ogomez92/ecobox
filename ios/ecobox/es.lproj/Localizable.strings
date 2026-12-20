@@ -470,3 +470,22 @@
 "1 frase" = "1 frase";
 "1 párrafo" = "1 párrafo";
 "Al pausar un libro, la lectura retrocede una frase o al principio del párrafo para que al reanudar escuches un poco de contexto." = "Al pausar un libro, la lectura retrocede una frase o al principio del párrafo para que al reanudar escuches un poco de contexto.";
+
+/* Apple Watch */
+"Reproduciendo" = "Reproduciendo";
+"Posición" = "Posición";
+"Capítulo %d" = "Capítulo %d";
+"Abre Ecobox en el iPhone y conéctate a tu servidor. El reloj usará la misma conexión." = "Abre Ecobox en el iPhone y conéctate a tu servidor. El reloj usará la misma conexión.";
+"Archivos del iPhone" = "Archivos del iPhone";
+"En el reloj" = "En el reloj";
+"En el iPhone" = "En el iPhone";
+"El iPhone no está disponible" = "El iPhone no está disponible";
+"El iPhone no ha podido responder" = "El iPhone no ha podido responder";
+"Copiando, %d %%" = "Copiando, %d %%";
+"Copiar al reloj" = "Copiar al reloj";
+"No hay ninguna salida de audio. Conecta unos auriculares y vuelve a intentarlo." = "No hay ninguna salida de audio. Conecta unos auriculares y vuelve a intentarlo.";
+"Ordenar" = "Ordenar";
+"Estás explorando los archivos de tu servidor Ecobox, el mismo que usa el iPhone. Se reproducen por streaming y tu posición de escucha se sincroniza con el servidor. Con el botón de la esquina superior puedes cambiar el orden de la lista." = "Estás explorando los archivos de tu servidor Ecobox, el mismo que usa el iPhone. Se reproducen por streaming y tu posición de escucha se sincroniza con el servidor. Con el botón de la esquina superior puedes cambiar el orden de la lista.";
+"Tu posición se guarda automáticamente. Gira la corona digital para elegir cuánto saltan los botones de retroceder y avanzar, desde 1 segundo hasta 30 minutos. Para cambiar el volumen con la corona, toca antes el control de volumen. Con VoiceOver también puedes deslizar hacia arriba o abajo sobre el intervalo de salto para cambiarlo, y sobre la posición para moverte por el audio." = "Tu posición se guarda automáticamente. Gira la corona digital para elegir cuánto saltan los botones de retroceder y avanzar, desde 1 segundo hasta 30 minutos. Para cambiar el volumen con la corona, toca antes el control de volumen. Con VoiceOver también puedes deslizar hacia arriba o abajo sobre el intervalo de salto para cambiarlo, y sobre la posición para moverte por el audio.";
+"El reloj lee el libro en voz alta, frase a frase, y guarda por dónde vas. Puedes saltar de frase en frase o de capítulo en capítulo, añadir marcadores y cambiar la velocidad." = "El reloj lee el libro en voz alta, frase a frase, y guarda por dónde vas. Puedes saltar de frase en frase o de capítulo en capítulo, añadir marcadores y cambiar la velocidad.";
+"Toca un archivo para copiarlo al reloj. Cuando termine, podrás escucharlo aunque no lleves el iPhone, y tu posición se sincroniza con él. Para quitar un archivo del reloj, deslízalo hacia la izquierda." = "Toca un archivo para copiarlo al reloj. Cuando termine, podrás escucharlo aunque no lleves el iPhone, y tu posición se sincroniza con él. Para quitar un archivo del reloj, deslízalo hacia la izquierda.";

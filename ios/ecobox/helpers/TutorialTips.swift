@@ -12,6 +12,11 @@ enum TutorialTip: String {
     case addContent
     case webServer
     case bookBeta
+    // Apple Watch app
+    case watchLibrary
+    case watchPlayback
+    case watchBook
+    case watchPhoneFiles
 
     var title: String {
         switch self {
@@ -31,6 +36,14 @@ enum TutorialTip: String {
             return NSLocalizedString("Servidor Web", comment: "web server")
         case .bookBeta:
             return NSLocalizedString("Lectura de libros (beta)", comment: "book beta notice title")
+        case .watchLibrary:
+            return NSLocalizedString("Biblioteca remota", comment: "remote library tutorial title")
+        case .watchPlayback:
+            return NSLocalizedString("Reproductor", comment: "playback tutorial title")
+        case .watchBook:
+            return NSLocalizedString("Libro", comment: "book")
+        case .watchPhoneFiles:
+            return NSLocalizedString("Archivos del iPhone", comment: "watch: the phone's local library")
         }
     }
 
@@ -52,6 +65,14 @@ enum TutorialTip: String {
             return NSLocalizedString("La conversión de libros a voz todavía está en fase beta. Si el contenido del libro no coincide con el original, por favor informa al desarrollador, Oriol Gómez.", comment: "book beta notice message")
         case .webServer:
             return NSLocalizedString("Al iniciar el servidor web podrás subir y descargar archivos desde el navegador de cualquier dispositivo de tu red local (o mediante Tailscale), abriendo la dirección que se muestra en pantalla. Mantén la app abierta mientras lo usas.", comment: "web server tutorial message")
+        case .watchLibrary:
+            return NSLocalizedString("Estás explorando los archivos de tu servidor Ecobox, el mismo que usa el iPhone. Se reproducen por streaming y tu posición de escucha se sincroniza con el servidor. Con el botón de la esquina superior puedes cambiar el orden de la lista.", comment: "watchLibrary tutorial message")
+        case .watchPlayback:
+            return NSLocalizedString("Tu posición se guarda automáticamente. Gira la corona digital para elegir cuánto saltan los botones de retroceder y avanzar, desde 1 segundo hasta 30 minutos. Para cambiar el volumen con la corona, toca antes el control de volumen. Con VoiceOver también puedes deslizar hacia arriba o abajo sobre el intervalo de salto para cambiarlo, y sobre la posición para moverte por el audio.", comment: "watchPlayback tutorial message")
+        case .watchBook:
+            return NSLocalizedString("El reloj lee el libro en voz alta, frase a frase, y guarda por dónde vas. Puedes saltar de frase en frase o de capítulo en capítulo, añadir marcadores y cambiar la velocidad.", comment: "watchBook tutorial message")
+        case .watchPhoneFiles:
+            return NSLocalizedString("Toca un archivo para copiarlo al reloj. Cuando termine, podrás escucharlo aunque no lleves el iPhone, y tu posición se sincroniza con él. Para quitar un archivo del reloj, deslízalo hacia la izquierda.", comment: "watchPhoneFiles tutorial message")
         }
     }
 
@@ -80,20 +101,23 @@ enum TutorialCenter {
 
 extension View {
     /// Presents `tip` once, the first time this view appears while `condition` is true.
-    func tutorialTip(_ tip: TutorialTip, when condition: Bool = true) -> some View {
-        modifier(TutorialTipModifier(tip: tip, condition: condition))
+    func tutorialTip(_ tip: TutorialTip, when condition: Bool = true,
+                     onDismiss: @escaping () -> Void = {}) -> some View {
+        modifier(TutorialTipModifier(tip: tip, condition: condition, onDismiss: onDismiss))
     }
 }
 
 private struct TutorialTipModifier: ViewModifier {
     let tip: TutorialTip
     let condition: Bool
+    let onDismiss: () -> Void
     @State private var isPresented = false
 
     func body(content: Content) -> some View {
         content
             .onAppear { maybePresent() }
             .onChange(of: condition) { _, _ in maybePresent() }
+            .onChange(of: isPresented) { _, shown in if !shown { onDismiss() } }
             .alert(tip.title, isPresented: $isPresented) {
                 Button(TutorialTip.dismissButtonTitle) {}
             } message: {

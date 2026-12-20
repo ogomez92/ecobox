@@ -461,3 +461,22 @@
 "1 frase" = "1 zdanie";
 "1 párrafo" = "1 akapit";
 "Al pausar un libro, la lectura retrocede una frase o al principio del párrafo para que al reanudar escuches un poco de contexto." = "Po wstrzymaniu książki czytanie cofa się o jedno zdanie lub na początek akapitu, aby po wznowieniu usłyszeć trochę kontekstu.";
+
+/* Apple Watch */
+"Reproduciendo" = "Teraz odtwarzane";
+"Posición" = "Pozycja";
+"Capítulo %d" = "Rozdział %d";
+"Abre Ecobox en el iPhone y conéctate a tu servidor. El reloj usará la misma conexión." = "Otwórz Ecobox na iPhonie i połącz się ze swoim serwerem. Zegarek użyje tego samego połączenia.";
+"Archivos del iPhone" = "Pliki z iPhone’a";
+"En el reloj" = "Na zegarku";
+"En el iPhone" = "Na iPhonie";
+"El iPhone no está disponible" = "iPhone jest niedostępny";
+"El iPhone no ha podido responder" = "iPhone nie mógł odpowiedzieć";
+"Copiando, %d %%" = "Kopiowanie, %d%%";
+"Copiar al reloj" = "Skopiuj na zegarek";
+"No hay ninguna salida de audio. Conecta unos auriculares y vuelve a intentarlo." = "Brak wyjścia audio. Podłącz słuchawki i spróbuj ponownie.";
+"Ordenar" = "Sortuj";
+"Estás explorando los archivos de tu servidor Ecobox, el mismo que usa el iPhone. Se reproducen por streaming y tu posición de escucha se sincroniza con el servidor. Con el botón de la esquina superior puedes cambiar el orden de la lista." = "Przeglądasz pliki na swoim serwerze Ecobox, tym samym, którego używa iPhone. Są odtwarzane strumieniowo, a pozycja odsłuchu synchronizuje się z serwerem. Przycisk w górnym rogu zmienia kolejność listy.";
+"Tu posición se guarda automáticamente. Gira la corona digital para elegir cuánto saltan los botones de retroceder y avanzar, desde 1 segundo hasta 30 minutos. Para cambiar el volumen con la corona, toca antes el control de volumen. Con VoiceOver también puedes deslizar hacia arriba o abajo sobre el intervalo de salto para cambiarlo, y sobre la posición para moverte por el audio." = "Pozycja jest zapisywana automatycznie. Obróć Digital Crown, aby wybrać, o ile przeskakują przyciski cofania i przewijania: od 1 sekundy do 30 minut. Aby zmienić głośność pokrętłem, najpierw stuknij regulację głośności. W VoiceOver możesz też przesunąć palcem w górę lub w dół na interwale przeskoku, aby go zmienić, oraz na pozycji, aby poruszać się po nagraniu.";
+"El reloj lee el libro en voz alta, frase a frase, y guarda por dónde vas. Puedes saltar de frase en frase o de capítulo en capítulo, añadir marcadores y cambiar la velocidad." = "Zegarek czyta książkę na głos, zdanie po zdaniu, i zapamiętuje miejsce. Możesz przechodzić między zdaniami lub rozdziałami, dodawać zakładki i zmieniać prędkość.";
+"Toca un archivo para copiarlo al reloj. Cuando termine, podrás escucharlo aunque no lleves el iPhone, y tu posición se sincroniza con él. Para quitar un archivo del reloj, deslízalo hacia la izquierda." = "Stuknij plik, aby skopiować go na zegarek. Po skopiowaniu możesz go słuchać bez iPhone’a, a pozycja zsynchronizuje się z nim. Aby usunąć plik z zegarka, przesuń go w lewo.";

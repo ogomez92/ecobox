@@ -1,11 +1,7 @@
 import SwiftUI
 
 extension MediaExplorer {
-    enum SortOption: String, CaseIterable {
-        case name = "Name A-Z"
-        case duration = "Duration"
-        case recentlyPlayed = "Recently Played"
-    }
+    typealias SortOption = LibrarySortOption
 
     @MainActor
     @Observable

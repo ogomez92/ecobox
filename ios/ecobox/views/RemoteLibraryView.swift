@@ -452,7 +452,7 @@ struct RemoteLibraryView: View {
                     ? "\(base), \(NSLocalizedString("protegida", comment: "protected adjective"))"
                     : base
             }())
-        } else if isAudio(entry) {
+        } else if entry.isAudio {
             NavigationLink {
                 if let mediaURL = RemoteServerStore.shared.authedMediaURL(for: entry.path) {
                     FilePlaybackView(
@@ -544,16 +544,6 @@ struct RemoteLibraryView: View {
         }
     }
 
-    private func isAudio(_ entry: RemoteFileEntry) -> Bool {
-        let ext = (entry.path as NSString).pathExtension.lowercased()
-        switch ext {
-        case "mp3", "m4b", "m4a", "wav", "aac", "flac", "aiff", "caf", "alac", "ogg", "opus":
-            return true
-        default:
-            return false
-        }
-    }
-
     private func signOut() {
         // Best-effort lock so the cookie is cleared on the server too.
         Task { await client.lock() }
@@ -639,7 +629,7 @@ struct RemoteLibraryView: View {
     private func canDownload(_ entry: RemoteFileEntry) -> Bool {
         // Rows rendered as "locked" (a rare state-drift case) shouldn't offer a download.
         if (entry.isProtected ?? false) && !store.isUnlocked { return false }
-        return entry.isDirectory || isAudio(entry)
+        return entry.isDirectory || entry.isAudio
     }
 
     private func startDownload(entry: RemoteFileEntry) {

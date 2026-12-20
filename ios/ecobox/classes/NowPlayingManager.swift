@@ -35,6 +35,7 @@ final class NowPlayingManager {
 
     func configure(
         fileURL: URL,
+        title: String? = nil,
         duration: TimeInterval,
         onPlay: @escaping () -> Void,
         onPause: @escaping () -> Void,
@@ -51,7 +52,7 @@ final class NowPlayingManager {
         self.onPreviousFile = onPreviousFile
 
         var info: [String: Any] = [:]
-        info[MPMediaItemPropertyTitle] = fileURL.lastPathComponent
+        info[MPMediaItemPropertyTitle] = title ?? fileURL.lastPathComponent
         info[MPMediaItemPropertyPlaybackDuration] = duration
         info[MPNowPlayingInfoPropertyIsLiveStream] = false
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
@@ -81,7 +82,7 @@ final class NowPlayingManager {
         cmd.pauseCommand.addTarget { [weak self] _ in self?.onPause?(); return .success }
         cmd.togglePlayPauseCommand.addTarget { [weak self] _ in
             guard let self else { return .commandFailed }
-            if self.lastRate > 0.5 {
+            if self.lastRate > 0 {
                 self.onPause?()
             } else {
                 self.onPlay?()
@@ -168,7 +169,7 @@ final class NowPlayingManager {
         cmd.pauseCommand.addTarget { [weak self] _ in self?.onPause?(); return .success }
         cmd.togglePlayPauseCommand.addTarget { [weak self] _ in
             guard let self else { return .commandFailed }
-            if self.lastRate > 0.5 {
+            if self.lastRate > 0 {
                 self.onPause?()
             } else {
                 self.onPlay?()
@@ -225,7 +226,7 @@ final class NowPlayingManager {
         cmd.pauseCommand.addTarget { [weak self] _ in self?.onPause?(); return .success }
         cmd.togglePlayPauseCommand.addTarget { [weak self] _ in
             guard let self else { return .commandFailed }
-            if self.lastRate > 0.5 { self.onPause?() } else { self.onPlay?() }
+            if self.lastRate > 0 { self.onPause?() } else { self.onPlay?() }
             return .success
         }
         cmd.changePlaybackPositionCommand.addTarget { [weak self] evt in
@@ -249,9 +250,11 @@ final class NowPlayingManager {
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
     }
 
-    func update(elapsed: TimeInterval, rate: Float) {
+    /// `duration` is for streams, whose length is often unknown when `configure` runs.
+    func update(elapsed: TimeInterval, rate: Float, duration: TimeInterval? = nil) {
         lastRate = rate
         guard var info = MPNowPlayingInfoCenter.default().nowPlayingInfo else { return }
+        if let duration, duration > 0 { info[MPMediaItemPropertyPlaybackDuration] = duration }
         info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = elapsed
         info[MPNowPlayingInfoPropertyPlaybackRate] = rate
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info

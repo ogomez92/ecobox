@@ -15,6 +15,8 @@ struct ecoboxApp: App {
 
     init() {
         cleanupTempZips()
+        // Here rather than in a view: the watch can launch the app in the background.
+        WatchBridge.shared.start()
     }
 
     var body: some Scene {

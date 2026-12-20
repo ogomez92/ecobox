@@ -4,10 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-iOS 18+ audiobook / audio file player. Two targets in `ecobox.xcodeproj`:
+iOS 18+ audiobook / audio file player. Three targets in `ecobox.xcodeproj`:
 
 - **ecobox** — the main app (`ecobox/` folder). Entry point: `ecobox/ecoboxApp.swift`.
 - **ShareExtension** — companion share-sheet extension (`ShareExtension/` folder) that hands incoming files off to the main app via the App Group inbox.
+- **EcoboxWatch** — watchOS 11+ companion app (`EcoboxWatch/` folder), embedded in the iPhone app. See "Apple Watch" below.
 
 Swift 6.2+, SwiftUI, Swift Concurrency, MVVM with `@Observable`. Spanish is the base/source language; the localization key IS the Spanish string.
 
@@ -95,6 +96,21 @@ Key behaviors:
 - **Unlock for protected content**: a single global keyword (`PROTECT_KEYWORD`) on the server. On iOS, `RemoteAPIClient` owns a private `HTTPCookieStorage` so the `unlocked` session cookie is isolated from `HTTPCookieStorage.shared` and dies with the app process — **deliberately not persisted across launches**.
 - **Storage footer cache**: `RemoteServerStore.storage` is fetched once on first library entry, refreshed on app foreground and pull-to-refresh — **not** on every sub-folder navigation. Cleared on sign-out.
 - **Recursive search**: typing in the remote search field filters the current listing by name at once *and* (debounced 350 ms) asks `GET /api/search?path=&q=` for everything below the folder; results replace the local filter and rows show the sub-folder they were found in. **New folder** (`POST /api/files {path,name}`, 409 = exists / 400 = bad name) is in the ⋯ menu; **Protect/Unprotect** (`POST /api/protect`, needs the unlock cookie) is in a row's context menu when unlocked.
+
+## Apple Watch
+
+`EcoboxWatch/` streams the remote library straight from the server and plays iPhone files copied to the watch. Bundle id `com.oriolgomez.ecobox.watchkitapp`, scheme `EcoboxWatch`.
+
+- **Shared code**: the watch compiles a hand-picked list of files from `ecobox/`, plus the five `Localizable.strings`. That list is the `PBXFileSystemSynchronizedBuildFileExceptionSet` for the `EcoboxWatch` target, the one case where `project.pbxproj` (or Xcode's Target Membership) has to be edited. A shared file can't use UIKit or anything else watchOS lacks; split the portable part into its own file, as `RecentKind.swift` and `LibrarySortOption.swift` do.
+- **Sign-in**: there is no login on the watch. `PhoneLink` asks the iPhone (`WatchBridge`) for the server and keeps the password in the watch's Keychain. `WatchLink.swift` is the protocol. The password only travels in a live reply, never in an application context or queued transfer.
+- **The watch always asks**: a watch message wakes the iPhone app in the background, but not the reverse. That is why `WatchBridge` starts in `ecoboxApp.init` and not in a view.
+- **Positions**: `WatchPlayer` saves on play, pause, seek, leaving the app and every 30 s, to the same endpoints as iOS. A failed save is retried. While a start position is still pending nothing is saved, so a slow load can't overwrite it with 0. For copied iPhone files the newest `updatedAt` wins.
+- **Audio session**: `.playback` + `.longFormAudio`, activated with `await activate()`; the system shows its output picker when no headphones are connected.
+- **Sorting** uses the same `sortOption` default as iOS, but each device keeps its own choice.
+- **Seek step**: `SkipIntervalControl` in `PlayerView` (1 s to 30 min) owns the Digital Crown when the player opens; tapping the volume takes it, tapping the step takes it back. Alerts and the volume control steal the crown *without* clearing `FocusState`, so use `take()` (false, then true). It is stored as `watchSkipInterval`; headphone buttons still follow the iPhone's `remoteSeekInterval`.
+- **First-use tips**: the `watch…` cases in `TutorialTips.swift`, shared with iOS. The player's tip waits until audio plays, so it never covers the system's output picker.
+- **Not on the watch**: protected content, sleep timer, effects, radio, downloads of server files, and copying books from the iPhone (single audio files only).
+- **Testing**: `transferFile` and `transferUserInfo` don't work between simulators, so phone copies need the real watch. The simulated watch may need the simulator pair rebooted before the two apps can talk.
 
 ## Recents (local + remote)
 

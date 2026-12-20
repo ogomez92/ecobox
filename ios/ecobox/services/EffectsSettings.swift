@@ -193,3 +193,8 @@ public enum EffectsSettingsStore {
         }
     }
 }
+
+// Optional capability for players that support runtime audio effects configuration
+public protocol EffectsConfigurable: AnyObject {
+    func applyEffects(_ settings: EffectsSettings)
+}
