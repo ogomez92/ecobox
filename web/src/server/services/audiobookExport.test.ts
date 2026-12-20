@@ -213,7 +213,7 @@ describe('estimateAudiobook', () => {
 		await expect(estimateAudiobook(BOOK, 'azure')).rejects.toMatchObject({ code: 'noVoice' });
 	});
 
-	it('reports the speed baked in for ELF/Piper only', async () => {
+	it('reports the speed baked in for ReLoq/Piper only', async () => {
 		expect((await estimateAudiobook(BOOK, 'piper', 1.5)).rate).toBe(1.5);
 		expect((await estimateAudiobook(BOOK, 'piper', 1.5)).billed).toBe(false);
 		expect((await estimateAudiobook(BOOK, 'google', 1.5)).rate).toBeNull();

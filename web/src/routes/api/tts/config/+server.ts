@@ -5,13 +5,13 @@ import {
 	TTS_AUDIO_SERVICES,
 	TTS_KEYLESS_SERVICES,
 	DEFAULT_ELEVEN_VOICE_SETTINGS,
-	DEFAULT_ELF_VOICE_PARAMS,
 	type TtsAudioService,
 	type TtsCredentialConfig
 } from '$lib/types';
 import { getAllCredentialRows, getCredentialRow } from '$server/services/tts/credentials';
 import { isValidAzureRegion } from '$server/services/tts/azure';
 import type { TtsCredential } from '$server/db/schema';
+import { normalizeReloqSettings, parseReloqJson } from '$lib/utils/reloqSettings';
 
 function isAudioService(s: string): s is TtsAudioService {
 	return (TTS_AUDIO_SERVICES as string[]).includes(s);
@@ -21,7 +21,7 @@ function isAudioService(s: string): s is TtsAudioService {
 function toConfig(service: TtsAudioService, row: TtsCredential | null | undefined): TtsCredentialConfig {
 	return {
 		service,
-		// Keyless services (azure-edge, elf) need no key — always "configured".
+		// Keyless services (azure-edge, reloq, …) need no key — always "configured".
 		configured: TTS_KEYLESS_SERVICES.includes(service) ? true : !!row?.apiKey,
 		region: row?.region ?? '',
 		model: row?.model ?? '',
@@ -33,15 +33,7 @@ function toConfig(service: TtsAudioService, row: TtsCredential | null | undefine
 			style: row?.style ?? DEFAULT_ELEVEN_VOICE_SETTINGS.style,
 			useSpeakerBoost: row?.useSpeakerBoost ?? DEFAULT_ELEVEN_VOICE_SETTINGS.useSpeakerBoost
 		},
-		elfCustomize: !!row?.elfCustomize,
-		elfParams: {
-			headSize: row?.elfHeadSize ?? DEFAULT_ELF_VOICE_PARAMS.headSize,
-			pitch: row?.elfPitch ?? DEFAULT_ELF_VOICE_PARAMS.pitch,
-			inflection: row?.elfInflection ?? DEFAULT_ELF_VOICE_PARAMS.inflection,
-			roughness: row?.elfRoughness ?? DEFAULT_ELF_VOICE_PARAMS.roughness,
-			breathiness: row?.elfBreathiness ?? DEFAULT_ELF_VOICE_PARAMS.breathiness,
-			volume: row?.elfVolume ?? DEFAULT_ELF_VOICE_PARAMS.volume
-		}
+		reloqSettings: normalizeReloqSettings(parseReloqJson(row?.reloqSettings))
 	};
 }
 
@@ -49,12 +41,6 @@ function toConfig(service: TtsAudioService, row: TtsCredential | null | undefine
 function clamp01(n: unknown): number | undefined {
 	if (typeof n !== 'number' || !Number.isFinite(n)) return undefined;
 	return Math.max(0, Math.min(1, n));
-}
-
-/** Clamp a 0–100 integer voice param; returns undefined for non-finite input. */
-function clamp100(n: unknown): number | undefined {
-	if (typeof n !== 'number' || !Number.isFinite(n)) return undefined;
-	return Math.max(0, Math.min(100, Math.round(n)));
 }
 
 /** GET → sanitized per-service config. The API key is NEVER returned. */
@@ -92,15 +78,8 @@ export const PUT: RequestHandler = async ({ request }) => {
 			similarityBoost?: number;
 			style?: number;
 			useSpeakerBoost?: boolean;
-			elfCustomize?: boolean;
-			elfParams?: Partial<{
-				headSize: number;
-				pitch: number;
-				inflection: number;
-				roughness: number;
-				breathiness: number;
-				volume: number;
-			}>;
+			/** Partial patch, merged over the stored settings and normalized. */
+			reloqSettings?: Record<string, unknown>;
 		};
 		const service = body.service;
 		if (!service || !isAudioService(service)) throw error(400, 'Invalid service');
@@ -117,13 +96,7 @@ export const PUT: RequestHandler = async ({ request }) => {
 			similarityBoost: existing?.similarityBoost ?? null,
 			style: existing?.style ?? null,
 			useSpeakerBoost: existing?.useSpeakerBoost ?? null,
-			elfCustomize: existing?.elfCustomize ?? null,
-			elfHeadSize: existing?.elfHeadSize ?? null,
-			elfPitch: existing?.elfPitch ?? null,
-			elfInflection: existing?.elfInflection ?? null,
-			elfRoughness: existing?.elfRoughness ?? null,
-			elfBreathiness: existing?.elfBreathiness ?? null,
-			elfVolume: existing?.elfVolume ?? null
+			reloqSettings: existing?.reloqSettings ?? null
 		};
 
 		if (body.removeKey) next.apiKey = null;
@@ -141,16 +114,9 @@ export const PUT: RequestHandler = async ({ request }) => {
 			next.similarityBoost = clamp01(body.similarityBoost) ?? next.similarityBoost;
 		if (body.style !== undefined) next.style = clamp01(body.style) ?? next.style;
 		if (body.useSpeakerBoost !== undefined) next.useSpeakerBoost = !!body.useSpeakerBoost;
-		if (body.elfCustomize !== undefined) next.elfCustomize = !!body.elfCustomize;
-		if (body.elfParams) {
-			const p = body.elfParams;
-			if (p.headSize !== undefined) next.elfHeadSize = clamp100(p.headSize) ?? next.elfHeadSize;
-			if (p.pitch !== undefined) next.elfPitch = clamp100(p.pitch) ?? next.elfPitch;
-			if (p.inflection !== undefined) next.elfInflection = clamp100(p.inflection) ?? next.elfInflection;
-			if (p.roughness !== undefined) next.elfRoughness = clamp100(p.roughness) ?? next.elfRoughness;
-			if (p.breathiness !== undefined)
-				next.elfBreathiness = clamp100(p.breathiness) ?? next.elfBreathiness;
-			if (p.volume !== undefined) next.elfVolume = clamp100(p.volume) ?? next.elfVolume;
+		if (body.reloqSettings && typeof body.reloqSettings === 'object') {
+			const current = normalizeReloqSettings(parseReloqJson(next.reloqSettings));
+			next.reloqSettings = JSON.stringify(normalizeReloqSettings(body.reloqSettings, current));
 		}
 
 		await db
@@ -168,13 +134,7 @@ export const PUT: RequestHandler = async ({ request }) => {
 					similarityBoost: next.similarityBoost,
 					style: next.style,
 					useSpeakerBoost: next.useSpeakerBoost,
-					elfCustomize: next.elfCustomize,
-					elfHeadSize: next.elfHeadSize,
-					elfPitch: next.elfPitch,
-					elfInflection: next.elfInflection,
-					elfRoughness: next.elfRoughness,
-					elfBreathiness: next.elfBreathiness,
-					elfVolume: next.elfVolume
+					reloqSettings: next.reloqSettings
 				}
 			});
 

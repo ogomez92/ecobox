@@ -71,3 +71,6 @@ Thumbs.db
 .vs/
 .build/
 .swiftpm/
+
+# ReLoq C: update.sh keeps the previous engine here until its smoke test passes
+/web/reloq/bin/*.prev

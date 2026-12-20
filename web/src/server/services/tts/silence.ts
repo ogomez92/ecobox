@@ -12,7 +12,7 @@
  * break the reader in the same way: the browser can't decode a frameless MP3, <audio>
  * fires `error`, and the reader reads any failure as "this provider is dead" and
  * silently downgrades the whole session to Web Speech until the book is closed and
- * reopened. One em-dash paragraph would end ELF playback for the rest of the book.
+ * reopened. One em-dash paragraph would end local-engine playback for the rest of the book.
  *
  * Real silence keeps the pipeline uniform instead: the element loads it, fires
  * `ended`, and the reader advances to the next unit as if the sentence had been

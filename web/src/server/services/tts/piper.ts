@@ -1,5 +1,5 @@
 /**
- * Piper TTS adapter — a second fully local, server-side engine (alongside ELF).
+ * Piper TTS adapter — a second fully local, server-side engine (alongside ReLoq C).
  * Piper is a neural (VITS) text-to-speech. The engine is the maintained
  * OHF-Voice/piper1-gpl release, installed as the `piper-tts` pip package into a
  * self-contained virtualenv under <PIPER_DIR>/venv (it bundles its own onnxruntime
@@ -11,7 +11,7 @@
  *
  * Per synthesis unit we spawn the venv's `piper` CLI once (text on stdin → WAV on
  * stdout via `-f -`) and pipe the WAV through ffmpeg to MP3, matching the audio/mpeg
- * pipeline + on-disk cache the other server-synthesized services use. Like ELF — and
+ * pipeline + on-disk cache the other server-synthesized services use. Like ReLoq C — and
  * unlike the cloud services, which time-stretch the finished MP3 via
  * <audio>.playbackRate — Piper BAKES the reading rate into synthesis through its
  * native `--length_scale` (it re-paces the waveform instead of resampling it, so
@@ -36,7 +36,7 @@ import { assertExecutable, assertFfmpeg, wavSampleBytes } from './localEngine';
 import { silentMp3 } from './silence';
 
 // Neural synthesis loads the ONNX model on every spawn, so it's slower to start than
-// ELF's formant path — give it a generous ceiling (the disk cache makes it one-time).
+// ReLoq C's formant path — give it a generous ceiling (the disk cache makes it one-time).
 const TIMEOUT_MS = 60000;
 
 /** Root of the engine install — contains the `venv/` with the `piper-tts` package. */
@@ -302,7 +302,7 @@ export async function piperSynthesize(opts: {
 	if (synth.code !== 0) {
 		throw new TtsError(502, synth.stderr || 'Piper produced no audio');
 	}
-	// Ran fine but produced no samples = nothing to pronounce; see elf.ts / silentMp3().
+	// Ran fine but produced no samples = nothing to pronounce; see reloq.ts / silentMp3().
 	if (wavSampleBytes(synth.stdout) === 0) return silentMp3();
 
 	// Transcode the WAV to MP3 to match the audio/mpeg pipeline + on-disk cache.

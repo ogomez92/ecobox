@@ -293,7 +293,7 @@ export type EffectPreset = 'flat' | 'dialog' | 'bass' | 'treble' | 'custom';
  * TTS service the reader uses. `webspeech` is the local browser engine (no server
  * config). The rest synthesize server-side and have persisted per-service config.
  * `azure-edge` is the keyless "Edge read-aloud" mode (no API key, experimental).
- * `elf` and `piper` are fully local engines bundled with the app (no API key, no
+ * `reloq` (ReLoq C) and `piper` are fully local engines bundled with the app (no API key, no
  * network); `piper` is neural and reads user-imported voice models; `phonon` is
  * Gradium's small neural on-device model with bundled catalog voices plus uploaded
  * (cloned) voice embeddings; `catveu` is a local Catalan neural model (Matxa)
@@ -305,7 +305,7 @@ export type TtsService =
 	| 'azure'
 	| 'azure-edge'
 	| 'google'
-	| 'elf'
+	| 'reloq'
 	| 'piper'
 	| 'phonon'
 	| 'catveu';
@@ -350,45 +350,80 @@ export interface TtsCredentialConfig {
 	enabled: boolean;
 	/** ElevenLabs voice_settings (ignored by other services). */
 	voiceSettings: ElevenVoiceSettings;
-	/** ELF: when true, `elfParams` override the voice preset's built-in knobs. */
-	elfCustomize: boolean;
-	/** ELF voice parameter overrides (ignored by other services). */
-	elfParams: ElfVoiceParams;
+	/** ReLoq C engine settings (ignored by other services). */
+	reloqSettings: ReloqSettings;
 }
 
+/** One of ReLoq C's five optional peaking equalizer filters. */
+export interface ReloqEqFilter {
+	enabled: boolean;
+	/** Centre frequency, 1..24000 Hz. */
+	frequency: number;
+	/** Gain, -12..+12 dB. */
+	gain: number;
+	/** Bandwidth, 10..400 percent of an octave. */
+	width: number;
+}
+
+/** Which pronunciation dictionaries ReLoq C loads (see reloq/README.md). */
+export type ReloqDictionaries = 'off' | 'community' | 'custom' | 'both';
+
 /**
- * ELF (local engine) voice parameter overrides. Each is 0–100 and maps to an ECI
- * voice knob; they override the selected voice preset's built-in values and are
- * only applied when the service's `elfCustomize` flag is on.
+ * Every setting the ReLoq C engine offers (the same set as its NVDA add-on), passed
+ * to `reloq_synth` as flags. Normalized by `normalizeReloqSettings()`
+ * ($lib/utils/reloqSettings.ts), which also supplies the defaults.
  */
-export interface ElfVoiceParams {
-	/** Vocal-tract size — lower is thinner/smaller, higher is fuller. */
+export interface ReloqSettings {
+	/** When false the voice preset's own gender/head size/pitch/… are used. */
+	customizeVoice: boolean;
+	/** 0 male, 1 female. */
+	gender: number;
 	headSize: number;
-	/** Pitch baseline — overall voice height. */
 	pitch: number;
-	/** Pitch fluctuation — intonation range (flat → expressive). */
 	inflection: number;
-	/** Rasp/gravel in the voice. */
 	roughness: number;
-	/** Aspiration/airiness in the voice. */
 	breathiness: number;
-	/** Output loudness. */
+	/** Always applied (also when customizeVoice is off). */
 	volume: number;
+	/** Exact base pitch in hertz; 0 = use the pitch slider. */
+	pitchHz: number;
+	/** Rate in words per minute at reading speed 1×; 0 = the engine's own speed scale. */
+	wpm: number;
+	/** Output sample rate in Hz: 8000, 11025, 16000, 22050, 32000, 44100 or 48000. */
+	sampleRate: number;
+	/** Mellow mode (16 kHz and above). */
+	mellow: boolean;
+	/** Shorten pauses: 0 never, 1 at the end of an utterance, 2 always. */
+	pauseMode: number;
+	/** Acoustic timing: 0 = 1 ms, 1 = original 5 ms, 2 = automatic per language. */
+	acousticClock: number;
+	abbreviations: boolean;
+	phrasePrediction: boolean;
+	wordSegmentation: boolean;
+	camelCase: boolean;
+	/** Split CamelCase before dictionary lookup (false = dictionaries win). */
+	camelIgnoreDictionary: boolean;
+	/** Interpret inline ECI tags (backquote commands) in the text. */
+	processTags: boolean;
+	/** Original Eloquence question intonation instead of ReLoq's rising questions. */
+	originalQuestions: boolean;
+	/** Maximum phrase-wide pitch fall, 0..100 %; 100 = original. */
+	pitchDeclination: number;
+	/** Limit the cumulative pitch fall (2.2.0 behaviour). */
+	pitchSmoothing: boolean;
+	/** Glide explicit pitch changes over 0..500 ms. */
+	pitchGlideMs: number;
+	/** Three-band equalizer, -12..+12 dB each. */
+	eqLow: number;
+	eqMid: number;
+	eqHigh: number;
+	eqFilters: ReloqEqFilter[];
+	/** German /ai/ glide colour, 0..100. */
+	germanGlideOpening: number;
+	germanGlideBackness: number;
+	germanGlideSoftness: number;
+	dictionaries: ReloqDictionaries;
 }
-
-/**
- * Neutral ELF starting point used to seed the sliders when a user first turns
- * customization on. Volume defaults to 100 (loudest) — the ELF adapter also
- * applies volume 100 by default even when customization is off.
- */
-export const DEFAULT_ELF_VOICE_PARAMS: ElfVoiceParams = {
-	headSize: 50,
-	pitch: 65,
-	inflection: 30,
-	roughness: 0,
-	breathiness: 0,
-	volume: 100
-};
 
 /** Per-voice ElevenLabs rendering knobs — mirror the API's `voice_settings`. */
 export interface ElevenVoiceSettings {
@@ -415,27 +450,27 @@ export const TTS_AUDIO_SERVICES: TtsAudioService[] = [
 	'azure',
 	'azure-edge',
 	'google',
-	'elf',
+	'reloq',
 	'piper',
 	'phonon',
 	'catveu'
 ];
 
 /** Audio services that need no credentials (keyless / fully local). */
-export const TTS_KEYLESS_SERVICES: TtsAudioService[] = ['azure-edge', 'elf', 'piper', 'phonon', 'catveu'];
+export const TTS_KEYLESS_SERVICES: TtsAudioService[] = ['azure-edge', 'reloq', 'piper', 'phonon', 'catveu'];
 
 /**
  * Services that bake the reading rate into synthesis — re-synthesizing the unit when
  * the rate changes — instead of time-stretching the finished MP3 via
  * `<audio>.playbackRate`. These are the fully local engines, where re-synthesis is
- * free and higher-fidelity than stretching: ELF is a formant voice (stretching smears
+ * free and higher-fidelity than stretching: ReLoq C is a formant voice (stretching smears
  * its consonants) and Piper is neural but re-paces natively via `--length_scale`. The
  * remote/cloud services (ElevenLabs/Azure/azure-edge/Google) stretch instead, because
  * re-synthesizing would re-bill or add latency. Rate is folded into the cache key only
  * for these (a rate change must miss the cache); for stretch services one MP3 serves
  * every speed. Also drives the engine's `liveRate` flag (false here → reader re-speaks).
  */
-export const TTS_BAKED_RATE_SERVICES: TtsAudioService[] = ['elf', 'piper', 'catveu'];
+export const TTS_BAKED_RATE_SERVICES: TtsAudioService[] = ['reloq', 'piper', 'catveu'];
 
 /** True when the service synthesizes at the requested rate (see TTS_BAKED_RATE_SERVICES). */
 export function bakesRate(service: TtsAudioService): boolean {
@@ -764,7 +799,7 @@ export interface AudiobookEstimate {
 	fromPosition: (AudiobookScope & { chunkIndex: number; percent: number; chapter: string | null }) | null;
 	/** Whether the service bills per character (cloud key services). */
 	billed: boolean;
-	/** Speed baked into the audio (ELF/Piper: the reading speed); null = normal speed. */
+	/** Speed baked into the audio (ReLoq/Piper: the reading speed); null = normal speed. */
 	rate: number | null;
 	/** Provider character quota, when the service exposes one (ElevenLabs). */
 	quota: TtsQuota | null;

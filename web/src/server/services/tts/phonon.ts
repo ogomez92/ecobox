@@ -1,5 +1,5 @@
 /**
- * Phonon TTS adapter — a third fully local, server-side engine (alongside ELF and
+ * Phonon TTS adapter — a third fully local, server-side engine (alongside ReLoq C and
  * Piper). Phonon is Gradium's small neural on-device model (31M/40M params,
  * GGUF weights on their own Rust runtime, no PyTorch), installed as the `ptts` pip
  * package into a virtualenv at <PHONON_DIR>/venv (default `<cwd>/phonon`).

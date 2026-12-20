@@ -4,6 +4,7 @@
  * reusable <audio> element, which is also what enables MediaSession / lock-screen
  * playback. Upcoming units are prefetched into a small bounded, content-keyed cache.
  */
+import { reloqCacheKey } from '$lib/utils/reloqSettings';
 import type { TtsEngine, SynthRequest, TtsVoice } from './types';
 import { bakesRate, type TtsAudioService } from '$lib/types';
 import { AUDIO_UNIT_MAX_CHARS } from '$lib/utils/ttsUnits';
@@ -17,7 +18,7 @@ const MAX_CACHE = 8;
 
 export class AudioEngine implements TtsEngine {
 	readonly kind = 'audio' as const;
-	// Local engines (ELF via eciSpeed, Piper via --length_scale) bake the reading rate
+	// Local engines (ReLoq C via native speed, Piper via --length_scale) bake the reading rate
 	// into synthesis, so they can't be retuned live and play at playbackRate=1; the
 	// remote audio services time-stretch the finished MP3 via playbackRate, retuning
 	// instantly. See TTS_BAKED_RATE_SERVICES / bakesRate().
@@ -75,7 +76,7 @@ export class AudioEngine implements TtsEngine {
 				if (isCurrent()) onError(new Error('audio playback error'));
 			};
 			audio.src = url;
-			// Baked-rate engines (ELF, Piper) already synthesized at the target rate, so
+			// Baked-rate engines (ReLoq C, Piper) already synthesized at the target rate, so
 			// play untouched; the remote services stretch the finished MP3 here.
 			audio.playbackRate = bakesRate(this.service) ? 1 : req.rate;
 			await audio.play();
@@ -103,7 +104,7 @@ export class AudioEngine implements TtsEngine {
 	}
 
 	setRate(rate: number): void {
-		// Baked-rate engines (ELF, Piper) have rate baked into synthesis (liveRate=false)
+		// Baked-rate engines (ReLoq C, Piper) have rate baked into synthesis (liveRate=false)
 		// — the reader re-speaks to apply a new rate, so don't touch playbackRate here.
 		if (!bakesRate(this.service) && this.audio) this.audio.playbackRate = rate;
 	}
@@ -120,14 +121,12 @@ export class AudioEngine implements TtsEngine {
 
 	private key(req: SynthRequest): string {
 		// Fold in the tuning knobs that change the audio so re-tuning doesn't hit a
-		// stale in-memory entry (voiceSettings = ElevenLabs, elfParams = ELF).
+		// stale in-memory entry (voiceSettings = ElevenLabs, reloqSettings = ReLoq C).
 		const vs = req.voiceSettings
 			? `${req.voiceSettings.stability},${req.voiceSettings.similarityBoost},${req.voiceSettings.style},${req.voiceSettings.useSpeakerBoost ? 1 : 0}`
 			: '';
-		const ep = req.elfParams
-			? `${req.elfParams.headSize},${req.elfParams.pitch},${req.elfParams.inflection},${req.elfParams.roughness},${req.elfParams.breathiness},${req.elfParams.volume}`
-			: '';
-		// Baked-rate engines (ELF, Piper) bake rate into the audio, so a rate change must
+		const ep = req.reloqSettings ? reloqCacheKey(req.reloqSettings) : '';
+		// Baked-rate engines (ReLoq C, Piper) bake rate into the audio, so a rate change must
 		// miss the cache and re-synthesize; stretch services reuse one MP3 across speeds.
 		const rt = bakesRate(this.service) ? `${req.rate}` : '';
 		return `${this.service}|${req.voiceId}|${req.model ?? ''}|${vs}|${ep}|${rt}|${hash(req.text)}`;
@@ -158,7 +157,7 @@ export class AudioEngine implements TtsEngine {
 				lang: req.lang,
 				model: req.model,
 				voiceSettings: req.voiceSettings,
-				elfParams: req.elfParams,
+				reloqSettings: req.reloqSettings,
 				rate: req.rate,
 				previousText: req.previousText,
 				nextText: req.nextText,

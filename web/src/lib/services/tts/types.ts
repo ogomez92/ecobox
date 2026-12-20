@@ -1,4 +1,4 @@
-import type { TtsVoice, ElevenVoiceSettings, ElfVoiceParams } from '$lib/types';
+import type { TtsVoice, ElevenVoiceSettings, ReloqSettings } from '$lib/types';
 export type { TtsVoice };
 
 /** One synthesis request: the text of a unit plus the voice/rate/context to render it. */
@@ -13,8 +13,8 @@ export interface SynthRequest {
 	model?: string;
 	/** ElevenLabs voice_settings (ignored by other engines). */
 	voiceSettings?: ElevenVoiceSettings;
-	/** ELF voice param overrides (ignored by other engines). */
-	elfParams?: ElfVoiceParams;
+	/** ReLoq C engine settings (ignored by other engines). */
+	reloqSettings?: ReloqSettings;
 	/** ElevenLabs context — surrounding units' text (ignored by other engines). */
 	previousText?: string;
 	nextText?: string;
@@ -38,7 +38,7 @@ export interface TtsEngine {
 	 * Whether a rate change can be applied to the *currently playing* unit live.
 	 * true  → the engine retunes in place (audio services: `<audio>.playbackRate`).
 	 * false → rate is baked into the unit, so the reader must re-speak to apply it
-	 *         (webspeech: `utterance.rate`; ELF: native `eciSpeed` synthesis).
+	 *         (webspeech: `utterance.rate`; ReLoq C: native engine speed).
 	 */
 	readonly liveRate: boolean;
 

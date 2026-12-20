@@ -7,8 +7,9 @@
 import { synthesize } from './index';
 import { readCache, writeCache, unitHash } from './cache';
 import { CATVEU_AUDIO_VERSION } from './catveu';
-import { applyElfDictionary } from './elfDict';
-import { bakesRate, type TtsAudioService, type ElevenVoiceSettings, type ElfVoiceParams } from '$lib/types';
+import { reloqDictionaryStamp, reloqEngineStamp } from './reloq';
+import { normalizeReloqSettings, reloqCacheKey } from '$lib/utils/reloqSettings';
+import { bakesRate, type TtsAudioService, type ElevenVoiceSettings, type ReloqSettings } from '$lib/types';
 
 export interface CachedSynthInput {
 	service: TtsAudioService;
@@ -17,7 +18,7 @@ export interface CachedSynthInput {
 	lang: string;
 	model?: string;
 	voiceSettings?: ElevenVoiceSettings;
-	elfParams?: ElfVoiceParams;
+	reloqSettings?: ReloqSettings;
 	rate?: number;
 	previousText?: string;
 	nextText?: string;
@@ -29,13 +30,16 @@ export interface CachedSynthInput {
 
 /** The exact key/parameters a request synthesizes with, after per-service folding. */
 export async function prepareSynth(input: CachedSynthInput) {
-	// ELF: the voice-language pronunciation dictionary is applied before hashing,
-	// so editing a .dic changes the key and re-synthesizes (see elfDict.ts).
-	const text = input.service === 'elf' ? await applyElfDictionary(input.voiceId, input.text) : input.text;
+	const text = input.text;
 	// Per-service knobs only fold into their own service's key, keeping every other
 	// service's keys stable.
 	const voiceSettings = input.service === 'elevenlabs' ? input.voiceSettings : undefined;
-	const elfParams = input.service === 'elf' ? input.elfParams : undefined;
+	// ReLoq C: every audible setting, the dictionaries' newest mtime and the engine
+	// build, so editing a setting or a .dic, or upgrading, re-synthesizes instead of serving stale audio.
+	const reloqSettings = input.service === 'reloq' ? normalizeReloqSettings(input.reloqSettings) : undefined;
+	const reloqKey = reloqSettings
+		? `${reloqCacheKey(reloqSettings)} d:${await reloqDictionaryStamp(reloqSettings.dictionaries)} e:${await reloqEngineStamp()}`
+		: undefined;
 	const rate = bakesRate(input.service) ? input.rate : undefined;
 	// CatVeu has no models; its post-processing version stands in so a filter change
 	// re-synthesizes instead of serving the old audio from cache.
@@ -48,10 +52,10 @@ export async function prepareSynth(input: CachedSynthInput) {
 		previousText: input.previousText,
 		nextText: input.nextText,
 		voiceSettings,
-		elfParams,
+		reloqKey,
 		rate
 	});
-	return { text, voiceSettings, elfParams, rate, hash };
+	return { text, voiceSettings, reloqSettings, rate, hash };
 }
 
 /** True when this unit is already in the cache (i.e. costs nothing to produce). */
@@ -78,7 +82,7 @@ export async function synthesizeCached(
 		lang: input.lang || 'en',
 		model: input.model,
 		voiceSettings: prep.voiceSettings,
-		elfParams: prep.elfParams,
+		reloqSettings: prep.reloqSettings,
 		rate: prep.rate,
 		previousText: input.previousText,
 		nextText: input.nextText

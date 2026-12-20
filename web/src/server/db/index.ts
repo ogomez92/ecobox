@@ -123,13 +123,7 @@ function initSchema(sqlite: InstanceType<typeof Database>) {
 			similarity_boost REAL,
 			style REAL,
 			use_speaker_boost INTEGER,
-			elf_customize INTEGER,
-			elf_head_size INTEGER,
-			elf_pitch INTEGER,
-			elf_inflection INTEGER,
-			elf_roughness INTEGER,
-			elf_breathiness INTEGER,
-			elf_volume INTEGER
+			reloq_settings TEXT
 		);
 
 		CREATE TABLE IF NOT EXISTS ai_credentials (
@@ -196,18 +190,65 @@ function initSchema(sqlite: InstanceType<typeof Database>) {
 		['similarity_boost', 'REAL'],
 		['style', 'REAL'],
 		['use_speaker_boost', 'INTEGER'],
-		// ELF voice parameter overrides added after tts_credentials shipped.
-		['elf_customize', 'INTEGER'],
-		['elf_head_size', 'INTEGER'],
-		['elf_pitch', 'INTEGER'],
-		['elf_inflection', 'INTEGER'],
-		['elf_roughness', 'INTEGER'],
-		['elf_breathiness', 'INTEGER'],
-		['elf_volume', 'INTEGER']
+		// ReLoq C settings (JSON), added when it replaced ELF.
+		['reloq_settings', 'TEXT']
 	] as const) {
 		if (!ttsCredentialColumns.some((c) => c.name === col)) {
 			sqlite.exec(`ALTER TABLE tts_credentials ADD COLUMN ${col} ${type}`);
 		}
+	}
+	migrateElfToReloq(sqlite);
+}
+
+/**
+ * One-time move from the removed ELF engine to ReLoq C (2026-12-09): the `elf`
+ * credentials row becomes `reloq` (voice ids are the same "<Preset>-<lang>"
+ * form), its voice knobs move into `reloq_settings`, a `ttsService` of `elf`
+ * becomes `reloq`, and the old `elf_*` columns are dropped. Idempotent.
+ */
+function migrateElfToReloq(sqlite: InstanceType<typeof Database>) {
+	const cols = (sqlite.prepare('PRAGMA table_info(tts_credentials)').all() as { name: string }[]).map(
+		(c) => c.name
+	);
+	const hasElfCols = cols.includes('elf_customize');
+	const elf = sqlite.prepare("SELECT * FROM tts_credentials WHERE service = 'elf'").get() as
+		| Record<string, unknown>
+		| undefined;
+	const tx = sqlite.transaction(() => {
+		if (elf) {
+			const has = sqlite.prepare("SELECT 1 FROM tts_credentials WHERE service = 'reloq'").get();
+			if (!has) {
+				const knobs: Record<string, unknown> = {};
+				if (hasElfCols) {
+					knobs.customizeVoice = !!elf.elf_customize;
+					for (const [k, c] of [
+						['headSize', 'elf_head_size'],
+						['pitch', 'elf_pitch'],
+						['inflection', 'elf_inflection'],
+						['roughness', 'elf_roughness'],
+						['breathiness', 'elf_breathiness'],
+						['volume', 'elf_volume']
+					])
+						if (elf[c] != null) knobs[k] = elf[c];
+				}
+				sqlite
+					.prepare(
+						"INSERT INTO tts_credentials (service, voice_id, enabled, reloq_settings) VALUES ('reloq', ?, ?, ?)"
+					)
+					.run(elf.voice_id ?? null, elf.enabled ?? 0, JSON.stringify(knobs));
+			}
+			sqlite.prepare("DELETE FROM tts_credentials WHERE service = 'elf'").run();
+		}
+		sqlite.prepare("UPDATE settings SET value = ? WHERE key = 'ttsService' AND value = ?").run(
+			JSON.stringify('reloq'),
+			JSON.stringify('elf')
+		);
+		sqlite.prepare("UPDATE settings SET value = 'reloq' WHERE key = 'ttsService' AND value = 'elf'").run();
+	});
+	tx();
+	if (hasElfCols) {
+		for (const c of cols.filter((n) => n.startsWith('elf_')))
+			sqlite.exec(`ALTER TABLE tts_credentials DROP COLUMN ${c}`);
 	}
 }
 

@@ -1,5 +1,5 @@
 /**
- * Shared dependency preflight for the fully-local TTS engines (ELF, Piper). Both
+ * Shared dependency preflight for the fully-local TTS engines (ReLoq C, Piper). Both
  * spawn a vendored binary and pipe its WAV through the system ffmpeg, so both fail
  * for the same boring reasons: the bundled binary is missing or not executable, or
  * ffmpeg isn't installed. These helpers turn those into precise, actionable

@@ -10,7 +10,7 @@
  *     audio the user already listened to is reused, and (for billed services) every
  *     new unit is cached: a run that stops half-way resumes without paying again.
  *     Every unit is cached, so units already synthesized with the same service,
- *     voice, model, settings and (for ELF/Piper) speed are reused, by the reader
+ *     voice, model, settings and (for ReLoq C/Piper) speed are reused, by the reader
  *     and by a stopped export that is started again.
  *  3. Decode each unit to PCM (s16le mono 44.1 kHz) and stream it, in order, into
  *     ONE long-running encoder. Counting PCM bytes gives every chapter its exact
@@ -47,17 +47,17 @@ import {
 	type ExportPlan,
 	type PlannedUnit
 } from '$lib/utils/audiobookPlan';
+import { normalizeReloqSettings, parseReloqJson } from '$lib/utils/reloqSettings';
 import {
 	TTS_AUDIO_SERVICES,
 	TTS_KEYLESS_SERVICES,
-	DEFAULT_ELF_VOICE_PARAMS,
 	bakesRate,
 	type AudiobookErrorCode,
 	type AudiobookEstimate,
 	type AudiobookJobStatus,
 	type AudiobookScope,
 	type BookContent,
-	type ElfVoiceParams,
+	type ReloqSettings,
 	type TtsAudioService,
 	type TtsQuota
 } from '$lib/types';
@@ -107,7 +107,7 @@ const WINDOW: Record<TtsAudioService, number> = {
 	azure: 3,
 	'azure-edge': 2,
 	google: 3,
-	elf: 4,
+	reloq: 4,
 	piper: 2,
 	phonon: 1,
 	catveu: 2
@@ -189,7 +189,7 @@ interface VoiceConfig {
 	voiceName: string | null;
 	model?: string;
 	voiceSettings?: CachedSynthInput['voiceSettings'];
-	elfParams?: ElfVoiceParams;
+	reloqSettings?: ReloqSettings;
 	rate?: number;
 }
 
@@ -218,27 +218,14 @@ async function resolveVoice(service: TtsAudioService, locale: string, rate: numb
 	}
 	const voiceName = voices.find((v) => v.id === voiceId)?.name ?? null;
 
-	let elfParams: ElfVoiceParams | undefined;
-	if (service === 'elf') {
-		const row = await getCredentialRow('elf');
-		if (row?.elfCustomize) {
-			elfParams = {
-				headSize: row.elfHeadSize ?? DEFAULT_ELF_VOICE_PARAMS.headSize,
-				pitch: row.elfPitch ?? DEFAULT_ELF_VOICE_PARAMS.pitch,
-				inflection: row.elfInflection ?? DEFAULT_ELF_VOICE_PARAMS.inflection,
-				roughness: row.elfRoughness ?? DEFAULT_ELF_VOICE_PARAMS.roughness,
-				breathiness: row.elfBreathiness ?? DEFAULT_ELF_VOICE_PARAMS.breathiness,
-				volume: row.elfVolume ?? DEFAULT_ELF_VOICE_PARAMS.volume
-			};
-		}
-	}
+	const reloqSettings = service === 'reloq' ? (await getCredentialRow('reloq'))?.reloqSettings : undefined;
 	return {
 		voiceId,
 		voiceName,
 		model: cred.model || undefined,
 		voiceSettings: service === 'elevenlabs' ? cred.voiceSettings : undefined,
-		elfParams,
-		// Baked-rate engines (ELF, Piper) synthesize AT a speed, so the export uses
+		reloqSettings: service === 'reloq' ? normalizeReloqSettings(parseReloqJson(reloqSettings)) : undefined,
+		// Baked-rate engines (ReLoq C, Piper) synthesize AT a speed, so the export uses
 		// the reading speed — the same key the reader caches under, which is what
 		// lets an export reuse audio already heard. Stretch services have no speed
 		// in their audio (the player stretches), so the file is at normal speed.
@@ -260,7 +247,7 @@ function unitInput(
 		lang: book.content.locale || 'en',
 		model: voice.model,
 		voiceSettings: voice.voiceSettings,
-		elfParams: voice.elfParams,
+		reloqSettings: voice.reloqSettings,
 		rate: voice.rate,
 		previousText: isEleven ? u.previousText : undefined,
 		nextText: isEleven ? u.nextText : undefined,

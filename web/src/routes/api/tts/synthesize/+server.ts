@@ -5,7 +5,7 @@ import {
 	TTS_AUDIO_SERVICES,
 	type TtsAudioService,
 	type ElevenVoiceSettings,
-	type ElfVoiceParams
+	type ReloqSettings
 } from '$lib/types';
 
 function isAudioService(s: unknown): s is TtsAudioService {
@@ -18,7 +18,7 @@ const AUDIO_HEADERS = { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store
  * POST { service, voiceId, text, lang, model?, previousText?, nextText?, bookPath? }
  * → audio/mpeg. Served from the on-disk cache when available; otherwise synthesized
  * and written to the cache (keyed by book + voice/model/text/context). The key
- * folding (ELF dictionary, per-service knobs, baked rate) lives in
+ * folding (ReLoq settings + dictionaries, per-service knobs, baked rate) lives in
  * synthesizeCached.ts, shared with the audiobook export.
  */
 export const POST: RequestHandler = async ({ request }) => {
@@ -29,7 +29,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		lang?: string;
 		model?: string;
 		voiceSettings?: ElevenVoiceSettings;
-		elfParams?: ElfVoiceParams;
+		reloqSettings?: ReloqSettings;
 		rate?: number;
 		previousText?: string;
 		nextText?: string;
@@ -48,7 +48,7 @@ export const POST: RequestHandler = async ({ request }) => {
 			lang: body.lang ?? 'en',
 			model: body.model,
 			voiceSettings: body.voiceSettings,
-			elfParams: body.elfParams,
+			reloqSettings: body.reloqSettings,
 			rate: body.rate,
 			previousText: body.previousText,
 			nextText: body.nextText,

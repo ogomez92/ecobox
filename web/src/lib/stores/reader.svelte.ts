@@ -303,7 +303,7 @@ class ReaderStore {
 			volume: this.volume,
 			model: cfg?.model || undefined,
 			voiceSettings: isEleven ? cfg?.voiceSettings : undefined,
-			elfParams: this.service === 'elf' && cfg?.elfCustomize ? cfg.elfParams : undefined,
+			reloqSettings: this.service === 'reloq' ? cfg?.reloqSettings : undefined,
 			previousText: isEleven ? this.units[uIdx - 1]?.text?.slice(-400) : undefined,
 			nextText: isEleven ? this.units[uIdx + 1]?.text?.slice(0, 400) : undefined,
 			bookPath: this.bookFolderPath ?? undefined
@@ -597,7 +597,7 @@ class ReaderStore {
 			this.engine.setRate(this.rate);
 			return;
 		}
-		// Engines that bake rate into the unit (Web Speech's utterance.rate, ELF's
+		// Engines that bake rate into the unit (Web Speech's utterance.rate, ReLoq C's
 		// native eciSpeed synthesis) can't retune a live unit — debounce (the slider
 		// fires rapidly), then re-speak the current sentence (if playing) or a short
 		// preview (if paused) so the new rate is always audible immediately.
@@ -660,7 +660,7 @@ class ReaderStore {
 			rate: this.rate,
 			model: cfg?.model || undefined,
 			voiceSettings: this.service === 'elevenlabs' ? cfg?.voiceSettings : undefined,
-			elfParams: this.service === 'elf' && cfg?.elfCustomize ? cfg.elfParams : undefined
+			reloqSettings: this.service === 'reloq' ? cfg?.reloqSettings : undefined
 		};
 		try {
 			await this.engine.speak(

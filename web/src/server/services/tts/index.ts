@@ -3,14 +3,14 @@
  * audio-based services (ElevenLabs, Azure key/edge, Google), keeping API keys
  * server-side. Web Speech is handled entirely in the browser and never reaches here.
  */
-import type { TtsAudioService, TtsVoice, ElevenVoiceSettings, ElfVoiceParams, TtsQuota } from '$lib/types';
+import type { TtsAudioService, TtsVoice, ElevenVoiceSettings, ReloqSettings, TtsQuota } from '$lib/types';
 import { resolveCredential } from './credentials';
 import { TtsError } from './errors';
 import { silentMp3 } from './silence';
 import { elevenSynthesize, elevenVoices, elevenSubscription } from './elevenlabs';
 import { azureSynthesize, azureVoices, edgeSynthesize, edgeVoices } from './azure';
 import { googleSynthesize, googleVoices } from './google';
-import { elfSynthesize, elfVoices, elfHealthCheck } from './elf';
+import { reloqSynthesize, reloqVoices, reloqHealthCheck } from './reloq';
 import { piperSynthesize, piperVoices, piperHealthCheck } from './piper';
 import { phononSynthesize, phononVoices, phononHealthCheck } from './phonon';
 import { catveuSynthesize, catveuVoices, catveuHealthCheck } from './catveu';
@@ -24,9 +24,9 @@ export interface SynthesizeInput {
 	lang: string;
 	model?: string;
 	voiceSettings?: ElevenVoiceSettings;
-	/** ELF voice parameter overrides (only honored by the ELF service). */
-	elfParams?: ElfVoiceParams;
-	/** Reading-speed multiplier baked into synthesis by ELF (other services stretch client-side). */
+	/** ReLoq C engine settings (only honored by the reloq service). */
+	reloqSettings?: ReloqSettings;
+	/** Reading-speed multiplier baked into synthesis by the local engines (others stretch client-side). */
 	rate?: number;
 	previousText?: string;
 	nextText?: string;
@@ -70,11 +70,13 @@ export async function synthesize(input: SynthesizeInput): Promise<ArrayBuffer> {
 			return toArrayBuffer(await edgeSynthesize({ voiceId, text }));
 		case 'google':
 			return toArrayBuffer(await googleSynthesize({ apiKey: cred.apiKey, voiceId, text, lang: input.lang }));
-		case 'elf':
-			return toArrayBuffer(await elfSynthesize({ voiceId, text, params: input.elfParams, rate: input.rate }));
+		case 'reloq':
+			return toArrayBuffer(
+				await reloqSynthesize({ voiceId, text, settings: input.reloqSettings, rate: input.rate })
+			);
 		case 'piper':
 			// Local engine — bake the reading rate into synthesis (native --length_scale),
-			// like ELF, rather than time-stretching the finished MP3 client-side.
+			// like ReLoq C, rather than time-stretching the finished MP3 client-side.
 			return toArrayBuffer(await piperSynthesize({ voiceId, text, rate: input.rate }));
 		case 'phonon':
 			// Local, but no pacing control in the model: rate is stretched client-side.
@@ -98,8 +100,8 @@ export async function listVoices(service: TtsAudioService, lang: string): Promis
 			return edgeVoices();
 		case 'google':
 			return googleVoices({ apiKey: cred.apiKey, lang });
-		case 'elf':
-			return elfVoices();
+		case 'reloq':
+			return reloqVoices();
 		case 'piper':
 			return piperVoices();
 		case 'phonon':
@@ -127,7 +129,7 @@ export async function getQuota(service: TtsAudioService): Promise<TtsQuota | nul
 /**
  * Connectivity/credential/dependency check used by the settings "Test" button.
  *
- * The keyless local engines (ELF, Piper) get a deeper preflight than a voice list:
+ * The keyless local engines (ReLoq C, Piper) get a deeper preflight than a voice list:
  * because they're always reported "configured", a missing system dependency (the
  * engine binary, ffmpeg, a shared library) would otherwise pass silently and only
  * fail mid-read. Their health checks verify those deps and return a precise,
@@ -136,7 +138,7 @@ export async function getQuota(service: TtsAudioService): Promise<TtsQuota | nul
 export async function validateService(
 	service: TtsAudioService
 ): Promise<{ ok: boolean; message: string; voiceCount?: number }> {
-	if (service === 'elf') return elfHealthCheck();
+	if (service === 'reloq') return reloqHealthCheck();
 	if (service === 'piper') return piperHealthCheck();
 	if (service === 'phonon') return phononHealthCheck();
 	if (service === 'catveu') return catveuHealthCheck();

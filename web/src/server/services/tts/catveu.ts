@@ -1,7 +1,7 @@
 /**
  * CatVeu adapter — a local Catalan neural TTS (Matxa-TTS v2 + WaveNeXt, ONNX) that
  * runs as its own long-lived HTTP service (`catveu.service`, see CLAUDE.md), not as
- * a per-unit spawn like ELF/Piper. Loading the 270 MB model takes ~2.5–3 s, which is
+ * a per-unit spawn like ReLoq C/Piper. Loading the 270 MB model takes ~2.5–3 s, which is
  * longer than synthesizing a typical sentence, so a resident server is the only way
  * to keep book reading responsive.
  *
@@ -13,7 +13,7 @@
  * audio/mpeg pipeline + on-disk cache the other server-synthesized services share.
  *
  * Rate is baked into synthesis through the server's native `speed` (>1 = faster),
- * like ELF and Piper, so it's in TTS_BAKED_RATE_SERVICES and part of the cache key.
+ * like ReLoq C and Piper, so it's in TTS_BAKED_RATE_SERVICES and part of the cache key.
  * The model is multispeaker (47 speakers); each speaker is a selectable voice.
  */
 import { spawn } from 'child_process';

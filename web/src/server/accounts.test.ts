@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 
-const mockEnv: Record<string, string | undefined> = { APP_PASSWORD: 'main', MEDIA_ROOT: '/media/main', ELF_DIR: '/elf', ANTHROPIC_API_KEY: 'sk-main' };
+const mockEnv: Record<string, string | undefined> = { APP_PASSWORD: 'main', MEDIA_ROOT: '/media/main', RELOQ_DIR: '/reloq', ANTHROPIC_API_KEY: 'sk-main' };
 vi.mock('$env/dynamic/private', () => ({ env: mockEnv }));
 
 const { parseAccountsToml, buildAccounts, runAs, accountEnv, scopedKey, unscopedKey, defaultAccount } = await import('./accounts');
@@ -61,7 +61,7 @@ describe('accountEnv', () => {
 		runAs(anna, () => {
 			expect(accountEnv.MEDIA_ROOT).toBe('/mnt/anna');
 			expect(accountEnv.ANTHROPIC_API_KEY).toBeUndefined();
-			expect(accountEnv.ELF_DIR).toBe('/elf');
+			expect(accountEnv.RELOQ_DIR).toBe('/reloq');
 		});
 	});
 

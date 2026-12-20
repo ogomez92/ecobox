@@ -8,12 +8,12 @@ import {
 	TTS_KEYLESS_SERVICES,
 	DEFAULT_ELEVEN_MODEL,
 	DEFAULT_ELEVEN_VOICE_SETTINGS,
-	DEFAULT_ELF_VOICE_PARAMS,
 	type TtsAudioService,
 	type TtsCredentialConfig,
 	type ElevenVoiceSettings,
-	type ElfVoiceParams
+	type ReloqSettings
 } from '$lib/types';
+import { DEFAULT_RELOQ_SETTINGS, normalizeReloqSettings } from '$lib/utils/reloqSettings';
 
 function blank(service: TtsAudioService): TtsCredentialConfig {
 	return {
@@ -24,8 +24,7 @@ function blank(service: TtsAudioService): TtsCredentialConfig {
 		voiceId: '',
 		enabled: false,
 		voiceSettings: { ...DEFAULT_ELEVEN_VOICE_SETTINGS },
-		elfCustomize: false,
-		elfParams: { ...DEFAULT_ELF_VOICE_PARAMS }
+		reloqSettings: structuredClone(DEFAULT_RELOQ_SETTINGS)
 	};
 }
 
@@ -100,18 +99,15 @@ class TtsConfigStore {
 		return this.put(service, patch);
 	}
 
-	/** Toggle whether ELF voice-param overrides are applied (optimistic local update). */
-	setElfCustomize(service: TtsAudioService, elfCustomize: boolean) {
-		const current = this.get(service);
-		this.replace({ ...current, elfCustomize });
-		return this.put(service, { elfCustomize });
-	}
-
-	/** Patch one or more ELF voice params (optimistic local update). */
-	setElfParams(service: TtsAudioService, patch: Partial<ElfVoiceParams>) {
-		const current = this.get(service);
-		this.replace({ ...current, elfParams: { ...current.elfParams, ...patch } });
-		return this.put(service, { elfParams: patch });
+	/**
+	 * Patch ReLoq C settings (optimistic local update). The whole normalized object
+	 * is sent, so the server ends up with exactly what the UI shows.
+	 */
+	setReloqSettings(patch: Partial<ReloqSettings>) {
+		const current = this.get('reloq');
+		const reloqSettings = normalizeReloqSettings(patch, current.reloqSettings);
+		this.replace({ ...current, reloqSettings });
+		return this.put('reloq', { reloqSettings });
 	}
 }
 

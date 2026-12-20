@@ -22,7 +22,7 @@ const SERVICE_KEYS: Record<TtsService, MessageKey> = {
 	azure: 'settings.ttsSvcAzure',
 	'azure-edge': 'settings.ttsSvcAzureEdge',
 	google: 'settings.ttsSvcGoogle',
-	elf: 'settings.ttsSvcElf',
+	reloq: 'settings.ttsSvcReloq',
 	piper: 'settings.ttsSvcPiper',
 	phonon: 'settings.ttsSvcPhonon',
 	catveu: 'settings.ttsSvcCatveu'

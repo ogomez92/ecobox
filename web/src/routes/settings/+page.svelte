@@ -14,11 +14,11 @@
 		type TtsService,
 		type TtsAudioService,
 		type TtsVoice,
-		type ElfVoiceParams,
 		type SubtitleAnnounce,
 		SEEK_BACK_ON_PAUSE_OPTIONS
 	} from '$lib/types';
 	import { goto, afterNavigate, replaceState } from '$app/navigation';
+	import ReloqSettingsPanel from '$lib/components/ReloqSettingsPanel.svelte';
 	import type { MessageKey } from '$lib/i18n/locales/en';
 	import type { ComponentProps } from 'svelte';
 
@@ -310,23 +310,6 @@
 	const serviceVoiceOptions = $derived(
 		ttsServiceVoices.map((v) => ({ id: v.id, name: v.name, lang: v.lang }))
 	);
-
-	// ELF (local engine) voice-parameter sliders — each 0..100, overriding the
-	// selected voice preset's built-in knob when "Customize voice" is on.
-	const elfParamFields = [
-		{ key: 'headSize', label: 'settings.ttsElfHeadSize' },
-		{ key: 'pitch', label: 'settings.ttsElfPitch' },
-		{ key: 'inflection', label: 'settings.ttsElfInflection' },
-		{ key: 'roughness', label: 'settings.ttsElfRoughness' },
-		{ key: 'breathiness', label: 'settings.ttsElfBreathiness' },
-		{ key: 'volume', label: 'settings.ttsElfVolume' }
-	] as const;
-
-	function setElfParam(key: keyof ElfVoiceParams, value: number) {
-		const patch: Partial<ElfVoiceParams> = {};
-		patch[key] = value;
-		ttsConfigStore.setElfParams('elf', patch);
-	}
 
 	// Voice preview ("Test voice"): speak a fixed sample at the chosen voice + the
 	// global speed. Server-synthesized services play through this hidden <audio>.
@@ -1061,7 +1044,7 @@
 							<option value="azure">{t('settings.ttsSvcAzure')}</option>
 							<option value="azure-edge">{t('settings.ttsSvcAzureEdge')}</option>
 							<option value="google">{t('settings.ttsSvcGoogle')}</option>
-							<option value="elf">{t('settings.ttsSvcElf')}</option>
+							<option value="reloq">{t('settings.ttsSvcReloq')}</option>
 							<option value="piper">{t('settings.ttsSvcPiper')}</option>
 							<option value="phonon">{t('settings.ttsSvcPhonon')}</option>
 							<option value="catveu">{t('settings.ttsSvcCatveu')}</option>
@@ -1074,8 +1057,8 @@
 					{#if audioService}
 						{#if audioService === 'azure-edge'}
 							<p class="text-sm text-amber-600 dark:text-amber-400">{t('settings.ttsEdgeNote')}</p>
-						{:else if audioService === 'elf'}
-							<p class="text-sm text-gray-500 dark:text-gray-400">{t('settings.ttsElfNote')}</p>
+						{:else if audioService === 'reloq'}
+							<p class="text-sm text-gray-500 dark:text-gray-400">{t('settings.ttsReloqNote')}</p>
 						{:else if audioService === 'piper'}
 							<p class="text-sm text-gray-500 dark:text-gray-400">{t('settings.ttsPiperNote')}</p>
 						{:else if audioService === 'phonon'}
@@ -1228,61 +1211,8 @@
 							</div>
 						{/if}
 
-						{#if audioService === 'elf'}
-							<!-- ELF voice parameters: a customize switch + per-knob sliders. -->
-							<div class="flex items-center justify-between py-2">
-								<div>
-									<span id="tts-elf-customize-label" class="text-gray-700 dark:text-gray-300">
-										{t('settings.ttsElfCustomize')}
-									</span>
-									<p id="tts-elf-customize-desc" class="text-sm text-gray-500 dark:text-gray-400">
-										{t('settings.ttsElfCustomizeDesc')}
-									</p>
-								</div>
-								<button
-									type="button"
-									onclick={() => ttsConfigStore.setElfCustomize('elf', !currentTtsConfig?.elfCustomize)}
-									class="relative w-12 h-6 rounded-full transition-colors shrink-0"
-									class:bg-primary-500={currentTtsConfig?.elfCustomize}
-									class:bg-gray-300={!currentTtsConfig?.elfCustomize}
-									class:dark:bg-gray-600={!currentTtsConfig?.elfCustomize}
-									role="switch"
-									aria-checked={currentTtsConfig?.elfCustomize ?? false}
-									aria-labelledby="tts-elf-customize-label"
-									aria-describedby="tts-elf-customize-desc"
-								>
-									<span
-										class="absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform"
-										class:translate-x-0.5={!currentTtsConfig?.elfCustomize}
-										class:translate-x-6={currentTtsConfig?.elfCustomize}
-									></span>
-								</button>
-							</div>
-
-							{#if currentTtsConfig?.elfCustomize}
-								{#each elfParamFields as field (field.key)}
-									<div>
-										<label
-											for={`tts-elf-${field.key}`}
-											class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-										>
-											{t(field.label)}: {currentTtsConfig?.elfParams[field.key] ?? 0}
-										</label>
-										<input
-											id={`tts-elf-${field.key}`}
-											type="range"
-											min="0"
-											max="100"
-											step="1"
-											value={currentTtsConfig?.elfParams[field.key] ?? 0}
-											oninput={(e) =>
-												setElfParam(field.key, parseInt((e.target as HTMLInputElement).value, 10))}
-											aria-valuetext={`${currentTtsConfig?.elfParams[field.key] ?? 0}`}
-											class="w-full"
-										/>
-									</div>
-								{/each}
-							{/if}
+						{#if audioService === 'reloq'}
+							<ReloqSettingsPanel />
 						{/if}
 
 						{#if audioService === 'piper'}
