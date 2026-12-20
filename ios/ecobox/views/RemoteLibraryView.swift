@@ -251,7 +251,7 @@ struct RemoteLibraryView: View {
                     set: { viewModel.setSortOption($0) }
                 )) {
                     ForEach(MediaExplorer.SortOption.allCases, id: \.self) { option in
-                        Text(NSLocalizedString(option.rawValue, comment: "sort option")).tag(option)
+                        Text(option.shortTitle).tag(option)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -305,32 +305,46 @@ struct RemoteLibraryView: View {
         return folder
     }
 
-    @ViewBuilder
+    /// A row, or with large text a column, so that no label is broken across lines.
     private var footer: some View {
-        HStack(spacing: 12) {
-            Button {
-                dismiss()
-            } label: {
-                Label(
-                    NSLocalizedString("Biblioteca local", comment: "local library footer button"),
-                    systemImage: "internaldrive"
-                )
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                localLibraryButton
+                Spacer(minLength: 0)
+                storageLabel
             }
-            .accessibilityHint(Text(NSLocalizedString("Volver a la biblioteca local", comment: "back to local hint")))
-
-            Spacer(minLength: 0)
-
-            if let storage = store.storage {
-                let usedGB = Double(storage.used) / 1_000_000_000.0
-                let freeGB = Double(storage.free) / 1_000_000_000.0
-                Text(String(format: NSLocalizedString("🟥 %.1f GB   🟩 %.1f GB", comment: "used and free space footer"), usedGB, freeGB))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .accessibilityLabel("\(NSLocalizedString("Espacio usado", comment: "used space")): \(String(format: "%.1f", usedGB)) GB, \(NSLocalizedString("Espacio libre", comment: "free space")): \(String(format: "%.1f", freeGB)) GB")
+            VStack(alignment: .leading, spacing: 10) {
+                localLibraryButton
+                storageLabel
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal)
         .padding(.bottom, 6)
+    }
+
+    private var localLibraryButton: some View {
+        Button {
+            dismiss()
+        } label: {
+            Label(
+                NSLocalizedString("Biblioteca local", comment: "local library footer button"),
+                systemImage: "internaldrive"
+            )
+        }
+        .accessibilityHint(Text(NSLocalizedString("Volver a la biblioteca local", comment: "back to local hint")))
+    }
+
+    @ViewBuilder
+    private var storageLabel: some View {
+        if let storage = store.storage {
+            let usedGB = Double(storage.used) / 1_000_000_000.0
+            let freeGB = Double(storage.free) / 1_000_000_000.0
+            Text(String(format: NSLocalizedString("🟥 %.1f GB   🟩 %.1f GB", comment: "used and free space footer"), usedGB, freeGB))
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .accessibilityLabel("\(NSLocalizedString("Espacio usado", comment: "used space")): \(String(format: "%.1f", usedGB)) GB, \(NSLocalizedString("Espacio libre", comment: "free space")): \(String(format: "%.1f", freeGB)) GB")
+        }
     }
 
     private var navigationTitle: String {
@@ -352,6 +366,7 @@ struct RemoteLibraryView: View {
                 HStack {
                     Image(systemName: "lock")
                         .foregroundStyle(.secondary)
+                        .frame(minWidth: 26)
                         .accessibilityHidden(true)
                     Text(entry.name)
                         .foregroundStyle(.secondary)
@@ -370,6 +385,7 @@ struct RemoteLibraryView: View {
                 HStack {
                     Image(systemName: "book.fill")
                         .foregroundStyle(.primary)
+                        .frame(minWidth: 26)
                         .accessibilityHidden(true)
                     nameLabel(entry)
                     if entry.bookVerified == false {
@@ -408,6 +424,7 @@ struct RemoteLibraryView: View {
                 HStack {
                     Image(systemName: "books.vertical")
                         .foregroundStyle(.primary)
+                        .frame(minWidth: 26)
                         .accessibilityHidden(true)
                     nameLabel(entry)
                     if entry.isProtected == true {
@@ -435,6 +452,7 @@ struct RemoteLibraryView: View {
                 HStack {
                     Image(systemName: "folder")
                         .foregroundStyle(.primary)
+                        .frame(minWidth: 26)
                         .accessibilityHidden(true)
                     nameLabel(entry)
                     if entry.isProtected == true {
@@ -471,6 +489,7 @@ struct RemoteLibraryView: View {
                 HStack {
                     Image(systemName: "waveform")
                         .foregroundStyle(.secondary)
+                        .frame(minWidth: 26)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         nameLabel(entry)
@@ -495,6 +514,7 @@ struct RemoteLibraryView: View {
                 HStack {
                     Image(systemName: "book.closed")
                         .foregroundStyle(.secondary)
+                        .frame(minWidth: 26)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         nameLabel(entry)
@@ -521,6 +541,7 @@ struct RemoteLibraryView: View {
             HStack {
                 Image(systemName: "doc")
                     .foregroundStyle(.secondary)
+                    .frame(minWidth: 26)
                     .accessibilityHidden(true)
                 Text(entry.name)
                     .foregroundStyle(.secondary)

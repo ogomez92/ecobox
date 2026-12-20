@@ -100,7 +100,7 @@ struct MediaExplorer: View {
                             .foregroundStyle(.secondary)
                         Picker("", selection: $viewModel.sortOption) {
                             ForEach(MediaExplorer.SortOption.allCases, id: \.self) { option in
-                                Text(NSLocalizedString(option.rawValue, comment: "sort option")).tag(option)
+                                Text(option.shortTitle).tag(option)
                             }
                         }
                         .pickerStyle(.segmented)
@@ -130,64 +130,9 @@ struct MediaExplorer: View {
                     .listStyle(.plain)
                 }
 
-                HStack(spacing: 12) {
-                    Button {
-                        recordingRequest = RecordingRequest(stereo: false)
-                    } label: {
-                        Label(NSLocalizedString("Grabar", comment: "record"), systemImage: "record.circle")
-                    }
-                    .accessibilityHint(NSLocalizedString("Comienza a grabar audio mono. Toque dos veces con dos dedos (magic tap) para detener.", comment: "record hint"))
-                    if AudioRecorderService.deviceSupportsStereo {
-                        Button {
-                            recordingRequest = RecordingRequest(stereo: true)
-                        } label: {
-                            Label(NSLocalizedString("Grabar en estéreo", comment: "stereo record button"), systemImage: "record.circle.fill")
-                        }
-                        .accessibilityHint(NSLocalizedString("Comienza a grabar audio estéreo. Toque dos veces con dos dedos (magic tap) para detener.", comment: "stereo record hint"))
-                    }
-                    Button {
-                        if RemoteServerStore.shared.config != nil {
-                            remoteRoute = .library
-                        } else if !RemoteServerStore.shared.savedSessions.isEmpty {
-                            // The user has connected before — skip the explainer
-                            // alert and go straight to the server list.
-                            remoteRoute = .login
-                        } else {
-                            showRemoteUnconfiguredAlert = true
-                        }
-                    } label: {
-                        Label(NSLocalizedString("Servidor remoto", comment: "remote server footer button"), systemImage: "network")
-                    }
-                    .accessibilityHint(NSLocalizedString("Cambiar a la biblioteca de un servidor remoto Ecobox", comment: "switch to remote library hint"))
-                    Spacer(minLength: 0)
-                    let usedGB = Double(viewModel.usedBytes) / 1_000_000_000.0
-                    let freeGB = Double(viewModel.freeBytes) / 1_000_000_000.0
-                    Text(String(format: NSLocalizedString("🟥 %.1f GB   🟩 %.1f GB", comment: "used and free space footer"), usedGB, freeGB))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .accessibilityLabel("\(NSLocalizedString("Espacio usado", comment: "used space")): \(String(format: "%.1f", usedGB)) GB, \(NSLocalizedString("Espacio libre", comment: "free space")): \(String(format: "%.1f", freeGB)) GB")
-                        .contentShape(Rectangle())
-                        .onTapGesture {
-                            guard !DebugMode.shared.isEnabled else { return }
-                            let now = Date()
-                            // Restart the window if this tap is the first or lands
-                            // more than 1000 ms after the window opened.
-                            if let start = debugTapWindowStart, now.timeIntervalSince(start) <= 1.0 {
-                                debugTapCount += 1
-                            } else {
-                                debugTapWindowStart = now
-                                debugTapCount = 1
-                            }
-                            if debugTapCount >= 4 {
-                                DebugMode.shared.enable()
-                                showDebugModeAlert = true
-                                debugTapCount = 0
-                                debugTapWindowStart = nil
-                            }
-                        }
-                }
-                .padding(.horizontal)
-                .padding(.bottom, 6)
+                footer
+                    .padding(.horizontal)
+                    .padding(.bottom, 6)
             }
         }
         .onAppear { viewModel.load() }
@@ -386,6 +331,101 @@ struct MediaExplorer: View {
         return viewModel.currentURL.lastPathComponent
     }
 
+    // MARK: - Footer
+
+    /// One row where it fits (iPad), otherwise two, otherwise (large text) a column, so
+    /// that no label is broken across lines. The reading order is always the same.
+    private var footer: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                recordButtons
+                remoteServerButton
+                Spacer(minLength: 0)
+                storageLabel
+            }
+            VStack(spacing: 10) {
+                HStack(spacing: 16) {
+                    recordButtons
+                    Spacer(minLength: 0)
+                }
+                HStack {
+                    remoteServerButton
+                    Spacer(minLength: 12)
+                    storageLabel
+                }
+            }
+            VStack(alignment: .leading, spacing: 10) {
+                recordButtons
+                remoteServerButton
+                storageLabel
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    @ViewBuilder
+    private var recordButtons: some View {
+        Button {
+            recordingRequest = RecordingRequest(stereo: false)
+        } label: {
+            Label(NSLocalizedString("Grabar", comment: "record"), systemImage: "record.circle")
+        }
+        .accessibilityHint(NSLocalizedString("Comienza a grabar audio mono. Toque dos veces con dos dedos (magic tap) para detener.", comment: "record hint"))
+        if AudioRecorderService.deviceSupportsStereo {
+            Button {
+                recordingRequest = RecordingRequest(stereo: true)
+            } label: {
+                Label(NSLocalizedString("Grabar en estéreo", comment: "stereo record button"), systemImage: "record.circle.fill")
+            }
+            .accessibilityHint(NSLocalizedString("Comienza a grabar audio estéreo. Toque dos veces con dos dedos (magic tap) para detener.", comment: "stereo record hint"))
+        }
+    }
+
+    private var remoteServerButton: some View {
+        Button {
+            if RemoteServerStore.shared.config != nil {
+                remoteRoute = .library
+            } else if !RemoteServerStore.shared.savedSessions.isEmpty {
+                // The user has connected before — skip the explainer
+                // alert and go straight to the server list.
+                remoteRoute = .login
+            } else {
+                showRemoteUnconfiguredAlert = true
+            }
+        } label: {
+            Label(NSLocalizedString("Servidor remoto", comment: "remote server footer button"), systemImage: "network")
+        }
+        .accessibilityHint(NSLocalizedString("Cambiar a la biblioteca de un servidor remoto Ecobox", comment: "switch to remote library hint"))
+    }
+
+    private var storageLabel: some View {
+        let usedGB = Double(viewModel.usedBytes) / 1_000_000_000.0
+        let freeGB = Double(viewModel.freeBytes) / 1_000_000_000.0
+        return Text(String(format: NSLocalizedString("🟥 %.1f GB   🟩 %.1f GB", comment: "used and free space footer"), usedGB, freeGB))
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .accessibilityLabel("\(NSLocalizedString("Espacio usado", comment: "used space")): \(String(format: "%.1f", usedGB)) GB, \(NSLocalizedString("Espacio libre", comment: "free space")): \(String(format: "%.1f", freeGB)) GB")
+            .contentShape(Rectangle())
+            .onTapGesture {
+                guard !DebugMode.shared.isEnabled else { return }
+                let now = Date()
+                // Restart the window if this tap is the first or lands
+                // more than 1000 ms after the window opened.
+                if let start = debugTapWindowStart, now.timeIntervalSince(start) <= 1.0 {
+                    debugTapCount += 1
+                } else {
+                    debugTapWindowStart = now
+                    debugTapCount = 1
+                }
+                if debugTapCount >= 4 {
+                    DebugMode.shared.enable()
+                    showDebugModeAlert = true
+                    debugTapCount = 0
+                    debugTapWindowStart = nil
+                }
+            }
+    }
+
     @ViewBuilder
     private func row(for entry: FileSystemEntry) -> some View {
         switch entry.kind {
@@ -405,7 +445,7 @@ struct MediaExplorer: View {
             NavigationLink {
                 BookReaderView(provider: LocalBookReadingService(folderURL: entry.url, metadata: try? SwiftDataMetadataService()))
             } label: {
-                HStack(alignment: .firstTextBaseline) {
+                HStack {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(entry.name)
                             .lineLimit(1)
@@ -514,7 +554,7 @@ struct MediaExplorer: View {
                 Group {
                     if isChaptered {
                         NavigationLink(destination: FilePlaybackView(fileURL: entry.url)) {
-                            HStack(alignment: .firstTextBaseline) {
+                            HStack {
                                 VStack(alignment: .leading, spacing: 4) {
                                     DaisyBookTitle(url: entry.url)
                                         .lineLimit(1)
@@ -597,7 +637,7 @@ struct MediaExplorer: View {
                 }
             } else {
                 NavigationLink(destination: FilePlaybackView(fileURL: entry.url)) {
-                    HStack(alignment: .firstTextBaseline) {
+                    HStack {
                         VStack(alignment: .leading, spacing: 4) {
                             if isRadio(entry.url) {
                                 Text(entry.name)
@@ -685,7 +725,7 @@ struct MediaExplorer: View {
     private func iconName(for entry: FileSystemEntry) -> String {
         let ext = entry.url.pathExtension.lowercased()
         switch ext {
-        case "mp3", "m4a", "wav", "aac", "flac": return "waveform"
+        case _ where isAudio(entry.url): return "waveform"
         case "mp4", "mov", "m4v": return "film"
         case "png", "jpg", "jpeg", "heic", "gif": return "photo"
         case "pdf": return "doc.richtext"

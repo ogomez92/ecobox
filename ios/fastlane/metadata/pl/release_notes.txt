@@ -1,5 +1,7 @@
-Nowości w Ecobox 4.1.1:
+Nowości w Ecobox 4.2:
 
-• Przy importowaniu pliku ZIP zawierającego jeden folder (typowe dla audiobooków i książek DAISY) pliki trafiają teraz bezpośrednio do folderu książki, zamiast tworzyć folder, w którym był tylko kolejny folder.
-• Dotyczy to zarówno udostępniania pliku ZIP do Ecobox, jak i dodawania go z poziomu aplikacji.
-• Przy importowaniu pliku ZIP nie są już kopiowane ukryte pliki dodawane przez macOS.
+• Ecobox trafia na Apple Watch. Słuchaj zdalnej biblioteki bezpośrednio z zegarka, z pozycją, zakładkami i ostatnimi plikami synchronizowanymi z serwerem. Nie trzeba się logować: zegarek używa serwera, z którym połączony jest iPhone.
+• Kopiuj pliki audio z iPhone'a na zegarek i słuchaj ich nawet bez telefonu.
+• W odtwarzaczu na zegarku obróć Digital Crown, aby wybrać długość przeskoku: od 1 sekundy do 30 minut.
+• Aplikacja na zegarek działa z VoiceOver i wymaga systemu watchOS 11 lub nowszego.
+• Na iPhonie i iPadzie odtwarzacz i biblioteka mają bardziej przejrzysty układ.

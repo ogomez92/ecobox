@@ -80,6 +80,7 @@ platform :ios do
       scheme: SCHEME,
       export_method: "app-store",
       xcargs: "-allowProvisioningUpdates",
+      export_xcargs: "-allowProvisioningUpdates",
       export_options: { signingStyle: "automatic" }
     )
     upload_to_testflight(
@@ -108,6 +109,7 @@ platform :ios do
       scheme: SCHEME,
       export_method: "app-store",
       xcargs: "-allowProvisioningUpdates",
+      export_xcargs: "-allowProvisioningUpdates",
       export_options: { signingStyle: "automatic" }
     )
     upload_to_app_store(

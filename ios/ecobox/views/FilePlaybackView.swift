@@ -133,6 +133,8 @@ struct FilePlaybackView: View {
         return currentChapter
     }
 
+    private var artworkSide: CGFloat { hSizeClass == .compact ? 240 : 400 }
+
     /// - Parameter isChapteredBook: for remote books only — the library already knows
     ///   from the folder listing, and `ChapteredFolder` can't tell over HTTP.
     init(fileURL: URL,
@@ -164,15 +166,28 @@ struct FilePlaybackView: View {
                     description: Text(setupError)
                 )
             } else {
-                VStack(spacing: 8) {
-                    Image(systemName: "waveform")
-                        .font(.system(size: 44))
-                        .foregroundStyle(.primary)
-                        .accessibility(hidden: true)
+                Spacer(minLength: 0)
+
+                VStack(spacing: 16) {
+                    // Takes the height the controls leave free, up to a limit.
+                    RoundedRectangle(cornerRadius: 28)
+                        .fill(.tint.opacity(0.12))
+                        .aspectRatio(1, contentMode: .fit)
+                        .overlay {
+                            Image(systemName: "waveform")
+                                .resizable()
+                                .scaledToFit()
+                                .scaleEffect(0.6)
+                                .foregroundStyle(.tint)
+                        }
+                        .frame(maxWidth: artworkSide, maxHeight: artworkSide)
+                        .accessibilityHidden(true)
                     Text(displayTitle)
                         .font(.headline)
                         .lineLimit(2)
                         .multilineTextAlignment(.center)
+                        // On a small screen the artwork gives way, not the title.
+                        .fixedSize(horizontal: false, vertical: true)
                         .textSelection(.enabled)
                 }
                 
@@ -183,6 +198,7 @@ struct FilePlaybackView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.6)
                             .layoutPriority(1)
                             .accessibilityHidden(true)
                         Slider(
@@ -239,12 +255,8 @@ struct FilePlaybackView: View {
                     .disabled(isRadioStream)
                 }
                 
-                Spacer(minLength: 12)
-
                 // Sleep Timer Button
                 SleepTimerButton(sleepTimer: sleepTimer, isPlaying: isPlaying)
-
-                Spacer(minLength: 12)
 
                 // Bottom controls: back, play, forward, etc (larger hit areas)
                 HStack(alignment: .center, spacing: 40) {
@@ -252,8 +264,8 @@ struct FilePlaybackView: View {
                         Haptics.shared.twist()
                         seek(by: -seekInterval)
                     } label: {
-                        Text("⏪")
-                            .font(.system(size: 40))
+                        Image(systemName: "backward.fill")
+                            .font(.system(size: 28))
                     }
                     .accessibilityLabel("\(seekBackLabel)")
                     .buttonStyle(.bordered)
@@ -280,8 +292,8 @@ struct FilePlaybackView: View {
                         Haptics.shared.twist()
                         seek(by: seekInterval)
                     } label: {
-                        Text("⏩")
-                            .font(.system(size: 40))
+                        Image(systemName: "forward.fill")
+                            .font(.system(size: 28))
                     }
                     .accessibilityLabel("\(seekForwardLabel)")
                     .buttonStyle(.bordered)
@@ -300,9 +312,11 @@ struct FilePlaybackView: View {
                         .transition(.opacity)
                 }
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
+        .frame(maxWidth: 700)
         .padding()
+        .frame(maxWidth: .infinity)
         .navigationTitle(displayTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -467,11 +481,11 @@ struct FilePlaybackView: View {
                                 Text(title)
                                     .lineLimit(2)
                                     .multilineTextAlignment(.leading)
-                                    .foregroundStyle(.primary)
+                                    .foregroundStyle(Color.primary)
                                 Spacer(minLength: 12)
-                                Text(formatHMS(ch.start))
+                                Text(formatHMSVisual(ch.start))
                                     .font(.body.monospacedDigit())
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.secondary)
                             }
                         }
                         .accessibilityLabel(Text({
@@ -593,7 +607,7 @@ struct FilePlaybackView: View {
                         ))
                         .keyboardType(.numberPad)
                         .textFieldStyle(.roundedBorder)
-                        .frame(width: 56)
+                        .frame(maxWidth: 110)
                         .multilineTextAlignment(.center)
                         .focused($gotoFocusedField, equals: .hours)
                         .accessibilityLabel(Text(NSLocalizedString("Horas", comment: "hours")))
@@ -609,7 +623,7 @@ struct FilePlaybackView: View {
                         ))
                         .keyboardType(.numberPad)
                         .textFieldStyle(.roundedBorder)
-                        .frame(width: 56)
+                        .frame(maxWidth: 110)
                         .multilineTextAlignment(.center)
                         .focused($gotoFocusedField, equals: .minutes)
                         .accessibilityLabel(Text(NSLocalizedString("Minutos", comment: "minutes")))
@@ -625,7 +639,7 @@ struct FilePlaybackView: View {
                         ))
                         .keyboardType(.numberPad)
                         .textFieldStyle(.roundedBorder)
-                        .frame(width: 56)
+                        .frame(maxWidth: 110)
                         .multilineTextAlignment(.center)
                         .focused($gotoFocusedField, equals: .seconds)
                         .accessibilityLabel(Text(NSLocalizedString("Segundos", comment: "seconds")))

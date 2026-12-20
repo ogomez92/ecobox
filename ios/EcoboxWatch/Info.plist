@@ -4,10 +4,7 @@
 <dict>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>WKBackgroundModes</key>
-	<array>
-		<string>audio</string>
-	</array>
+	<!-- Audio goes here, not in WKBackgroundModes: App Store Connect rejects it there. -->
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

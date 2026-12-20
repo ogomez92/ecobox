@@ -35,12 +35,12 @@ struct WebServerView: View {
                                                     } else if ip.hasPrefix("192.168.") || ip.hasPrefix("10.") || ip.hasPrefix("172.") {
                                                         Text(NSLocalizedString("Red local", comment: "local network"))
                                                             .font(.caption)
-                                                            .foregroundStyle(.secondary)
+                                                            .foregroundStyle(Color.secondary)
                                                     }
                                                 }
                                                 Spacer()
                                                 Image(systemName: "doc.on.doc")
-                                                    .foregroundStyle(.secondary)
+                                                    .foregroundStyle(Color.secondary)
                                                     .accessibilityHidden(true)
                                             }
                                         }

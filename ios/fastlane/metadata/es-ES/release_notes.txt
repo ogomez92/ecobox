@@ -1,5 +1,7 @@
-Novedades de Ecobox 4.1.1:
+Novedades de Ecobox 4.2:
 
-• Al importar un archivo ZIP que contiene una sola carpeta (lo habitual en audiolibros y libros DAISY), los archivos quedan ahora directamente en la carpeta del libro, en lugar de crearse una carpeta que solo contenía otra carpeta.
-• Esto se aplica tanto al compartir un ZIP con Ecobox como al añadirlo desde la app.
-• Al importar un ZIP ya no se copian los archivos ocultos que añade macOS.
+• Ecobox llega al Apple Watch. Escucha tu biblioteca remota directamente desde el reloj, con tu posición, tus marcadores y los archivos recientes sincronizados con el servidor. No hay que iniciar sesión: el reloj usa el servidor al que esté conectado el iPhone.
+• Copia archivos de audio del iPhone al reloj para escucharlos aunque no lleves el teléfono.
+• En el reproductor del reloj, gira la corona digital para elegir cuánto saltan los botones, desde 1 segundo hasta 30 minutos.
+• La app del reloj funciona con VoiceOver y necesita watchOS 11 o posterior.
+• En el iPhone y el iPad, el reproductor y la biblioteca tienen un diseño más claro.

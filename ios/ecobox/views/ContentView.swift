@@ -7,12 +7,9 @@ struct ContentView: View {
 
     var body: some View {
         NavigationStack {
-            VStack {
-                MediaExplorer()
-            }
-            .padding()
-            .navigationTitle(NSLocalizedString("Ecobox", comment: "app name"))
-            .navigationBarTitleDisplayMode(.inline)
+            MediaExplorer()
+                .navigationTitle(NSLocalizedString("Ecobox", comment: "app name"))
+                .navigationBarTitleDisplayMode(.inline)
         }
         .fullScreenCover(
             isPresented: Binding(get: { importOverlay.isPresenting }, set: { importOverlay.isPresenting = $0 })

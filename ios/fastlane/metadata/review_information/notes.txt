@@ -1,0 +1,10 @@
+Version 4.2 adds an Apple Watch app. It needs no account.
+
+How to try it without a server:
+1. On the iPhone, add any audio file to Ecobox (Add content, or copy it into the Ecobox folder in the Files app).
+2. On the watch, open Ecobox, choose "iPhone files" and tap the file. It is copied to the watch.
+3. Tap it again to play it. Bluetooth headphones are needed, as for any long-form audio on Apple Watch.
+
+The "Remote server" section, on both devices, streams audio from a media server that users host themselves. The watch has no login of its own: it uses the server the iPhone app is signed in to. Without one, the watch shows a message explaining this.
+
+The audio background mode is used only to keep playing audio the user has started.

@@ -70,6 +70,7 @@ struct ICloudBackupView: View {
                 } label: {
                     HStack {
                         Label(NSLocalizedString("Eliminar copia de iCloud", comment: "delete icloud backup button"), systemImage: "trash")
+                            .foregroundStyle(.red)
                         Spacer()
                         if backupService.activeOperation == .delete {
                             ProgressView()
